@@ -1,4 +1,8 @@
-# Orion — Dashboard Analisis & Manajemen Inventori UMKM
+<div align="center">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=600&lines=Orion+—+Dashboard+Analisis+Dan+Manajemen+Inventori+UMKM" alt="Typing SVG" />
+</div>
+
+---
 
 > AXIS 2026 | Frontend Development Competition | GALAKSI 2026
 
