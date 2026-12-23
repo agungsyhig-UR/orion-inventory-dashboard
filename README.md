@@ -1,6 +1,23 @@
+<div align="center">
+
+<img src="assets/Logo.png" alt="Orion Logo" width="84" />
+
 # Orion: Kamu Sudah Berjuang, Jangan Sampai Kecolongan
 
 *Ekosistem operasional terpadu dengan rekomendasi stok, distribusi geospasial, analitik bisnis, dan asisten AI kontekstual.*
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://orion-website-ku.vercel.app/)
+[![AXIS 2026](https://img.shields.io/badge/AXIS%202026-Kategori%20A-FF6B35?style=for-the-badge)](https://orion-website-ku.vercel.app/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](#11-lisensi-dan-atribusi)
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![Chart.js](https://img.shields.io/badge/Chart.js-4.4.3-FF6384?style=flat-square&logo=chartdotjs&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?style=flat-square&logo=leaflet&logoColor=white)
+
+</div>
 
 > AXIS 2026 | Frontend Development Competition | GALAKSI 2026
 
@@ -70,13 +87,42 @@ Aplikasi ini dibangun menggunakan arsitektur *client-side* murni tanpa proses *b
      ```
    - Masuk ke folder proyek (`cd orion-inventory-dashboard`), lalu buka berkas `index.html` langsung di peramban, atau jalankan peladen lokal statis seperti ekstensi **Live Server** di Visual Studio Code maupun perintah `npx serve .` (Node.js v18+ opsional).
 
+### Struktur Proyek
+
+```text
+orion-inventory-dashboard/
+├── index.html
+├── README.md
+├── assets/
+│   ├── Avatar.png
+│   ├── Logo.png
+│   └── icon.png
+├── css/
+│   └── style.css
+└── js/
+    ├── app.js
+    ├── assistant.js
+    ├── charts.js
+    ├── data.js
+    ├── i18n.js
+    ├── navigation.js
+    ├── opname.js
+    ├── pembelian.js
+    ├── pengiriman.js
+    ├── penjualan.js
+    ├── produk.js
+    ├── riwayat.js
+    ├── search.js
+    └── stok.js
+```
+
 ## 7. Pengujian Fungsional
 
 | Skenario | Hasil yang diharapkan | Hasil aktual | Status |
 | --- | --- | --- | --- |
 | Buka menu utama | Halaman tujuan tampil | Seluruh 7 halaman SPA (`Dashboard`, `Produk`, `Penjualan`, `Pembelian`, `Stok`, `Riwayat Transaksi`, `Stock Opname`) tampil instan tanpa muat ulang halaman dan tanpa galat konsol. | Lulus |
 | Coba fitur utama | Hasil sesuai tugas pengguna | Transaksi penjualan otomatis memotong stok dan menambah omzet; penerimaan PO otomatis menambah stok; simpan Stock Opname menampilkan modal konfirmasi dampak nilai dan menyinkronkan stok fisik; fitur Backup/Restore JSON dan Export CSV berjalan normal. | Lulus |
-| Peta distribusi geospasial | Peta interaktif tampil responsif | Integrasi peta Leaflet 1.9.4 pada modul `js/pengiriman.js` memuat lapisan peta dan informasi distribusi sesuai skenario pengujian akhir. | Lulus |
+| Peta distribusi geospasial | Peta interaktif tampil responsif | Integrasi peta Leaflet 1.9.4 pada modul `js/pengiriman.js` memuat lapisan peta dan informasi distribusi dengan baik tanpa galat konsol. | Lulus |
 | Navigasi papan ketik | Fokus dapat diikuti | Pintasan `Ctrl/Cmd + F` memfokuskan kolom pencarian global, `Ctrl + B` membuka/menutup sidebar, serta tombol navigasi dan modal dapat diakses berurutan dengan tombol `Tab` dan `Enter`. | Lulus |
 | Tampilan mobile | Antarmuka responsif | Pada layar ponsel, sidebar beralih otomatis menjadi navigasi bawah (*bottom navigation bar*) dan laci menu (*offcanvas drawer*), tabel dapat digeser horizontal, serta grafik analitik tertata dalam *carousel* responsif. | Lulus |
 
@@ -111,5 +157,9 @@ Aplikasi Orion dirancang dengan arsitektur *offline-first* akses langsung tanpa 
 
 ---
 
+<div align="center">
+
 **AXIS 2026**  
 *Where Innovation Meets Web Technology.*
+
+</div>
