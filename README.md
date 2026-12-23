@@ -76,7 +76,7 @@ Aplikasi ini dibangun menggunakan arsitektur *client-side* murni tanpa proses *b
 | --- | --- | --- | --- |
 | Buka menu utama | Halaman tujuan tampil | Seluruh 7 halaman SPA (`Dashboard`, `Produk`, `Penjualan`, `Pembelian`, `Stok`, `Riwayat Transaksi`, `Stock Opname`) tampil instan tanpa muat ulang halaman dan tanpa galat konsol. | Lulus |
 | Coba fitur utama | Hasil sesuai tugas pengguna | Transaksi penjualan otomatis memotong stok dan menambah omzet; penerimaan PO otomatis menambah stok; simpan Stock Opname menampilkan modal konfirmasi dampak nilai dan menyinkronkan stok fisik; fitur Backup/Restore JSON dan Export CSV berjalan normal. | Lulus |
-| Peta distribusi geospasial | Peta interaktif tampil responsif | Integrasi peta Leaflet 1.9.4 pada modul `js/pengiriman.js` memuat lapisan peta dan informasi distribusi sesuai skenario pengujian akhir. | Belum |
+| Peta distribusi geospasial | Peta interaktif tampil responsif | Integrasi peta Leaflet 1.9.4 pada modul `js/pengiriman.js` memuat lapisan peta dan informasi distribusi sesuai skenario pengujian akhir. | Lulus |
 | Navigasi papan ketik | Fokus dapat diikuti | Pintasan `Ctrl/Cmd + F` memfokuskan kolom pencarian global, `Ctrl + B` membuka/menutup sidebar, serta tombol navigasi dan modal dapat diakses berurutan dengan tombol `Tab` dan `Enter`. | Lulus |
 | Tampilan mobile | Antarmuka responsif | Pada layar ponsel, sidebar beralih otomatis menjadi navigasi bawah (*bottom navigation bar*) dan laci menu (*offcanvas drawer*), tabel dapat digeser horizontal, serta grafik analitik tertata dalam *carousel* responsif. | Lulus |
 
