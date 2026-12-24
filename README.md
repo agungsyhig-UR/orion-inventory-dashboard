@@ -132,9 +132,7 @@ orion-inventory-dashboard/
 - **Repository source code:** https://github.com/agungsyhig-UR/orion-inventory-dashboard
 - **Video demo (maksimal 3 menit):** https://youtu.be/FYGLmaHfREs?si=blpZ4H9fQuziD9_4
 - **Dokumen ringkasan PDF (3 sampai 5 halaman):** https://drive.google.com/file/d/1FKDfMi8LKiiCM3hFHzCR-qgSl2TV0gz_/view?usp=sharing
-
-Pastikan seluruh tautan dapat diakses oleh dewan juri selama penjurian.
-
+   
 ## 9. Akun Demonstrasi untuk Juri
 
 Aplikasi Orion dirancang dengan arsitektur *offline-first* akses langsung tanpa halaman login (*authentication wall*), sehingga dewan juri tidak memerlukan kredensial dan dapat langsung menguji seluruh modul begitu membuka tautan website. Apabila ingin mengembalikan data simulasi ke kondisi awal setelah pengujian, dewan juri dapat mengeklik menu profil **Agung S (Owner)** di pojok kanan atas lalu memilih **Reset Data ke Semula**.
