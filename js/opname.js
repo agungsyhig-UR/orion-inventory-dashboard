@@ -1,16 +1,31 @@
-
-
 (function () {
   const HISTORY_STORAGE_KEY = 'orion_opname_history_v1';
   const origTextMap = new WeakMap();
 
+  // Ubah ke false kalau sudah selesai tes biar nggak muncul selisih contoh tiap refresh
+  const ENABLE_SAMPLE_DIFF = true;
+
+  const SAMPLE_OPNAME_DIFFS = {
+    'ORN-001': {
+      delta: -2,
+      noteId: '2 kemasan bocor di gudang',
+      noteEn: '2 damaged packs in warehouse'
+    },
+    'ORN-003': {
+      delta: 1,
+      noteId: 'Kelebihan 1 unit di rak display',
+      noteEn: '1 extra unit on display shelf'
+    }
+  };
+
   const state = {
-    drafts: {}, 
+    drafts: {},
     search: '',
     statusFilter: 'ALL',
     categoryFilter: 'ALL',
     history: [],
-    activeReport: null
+    activeReport: null,
+    pendingSave: null
   };
 
   function isEn() {
@@ -51,6 +66,7 @@
       'Export CSV': 'Export CSV',
       'Simpan Opname': 'Save Opname',
       'Simpan Hasil Opname': 'Save Opname Results',
+      'Simpan & Sesuaikan': 'Save & Adjust',
       'Total SKU Diaudit': 'Total Audited SKUs',
       'Stok Sesuai Sistem': 'Matched System Stock',
       'Item Berselisih': 'Variance Items',
@@ -296,15 +312,23 @@
     return String(prod.sku || prod.id || `ITEM-${index}`);
   }
 
-  function syncDraftWithProducts(forceReset = false) {
+  function syncDraftWithProducts(forceReset = false, withSample = false) {
     const products = getProductsList();
+    const en = isEn();
+
     products.forEach((prod, idx) => {
       const key = getItemKey(prod, idx);
       const sysStock = Number(prod.stok ?? prod.stock ?? 0);
       if (forceReset || !state.drafts[key]) {
+        const sample = withSample && ENABLE_SAMPLE_DIFF
+          ? SAMPLE_OPNAME_DIFFS[key.toUpperCase()]
+          : null;
+        const physical = sample ? Math.max(0, sysStock + sample.delta) : sysStock;
+        const note = sample ? (en ? sample.noteEn : sample.noteId) : '';
+
         state.drafts[key] = {
-          physical: sysStock,
-          note: ''
+          physical,
+          note
         };
       }
     });
@@ -566,26 +590,18 @@
     }).join('');
   }
 
-  function handleSaveOpname() {
+  function escapeHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[m]));
+  }
+
+  function executeSaveOpname(rows, changedItems) {
     const en = isEn();
-
-    document.querySelectorAll('.input-opname-physical').forEach((inp) => {
-      const key = inp.getAttribute('data-key');
-      if (key && state.drafts[key]) {
-        state.drafts[key].physical = Math.max(0, parseInt(inp.value, 10) || 0);
-      }
-    });
-    document.querySelectorAll('.input-opname-note').forEach((inp) => {
-      const key = inp.getAttribute('data-key');
-      if (key && state.drafts[key]) {
-        state.drafts[key].note = inp.value.trim();
-      }
-    });
-
-    const rows = getEvaluatedRows();
-    if (rows.length === 0) return;
-
-    const changedItems = rows.filter((r) => r.diff !== 0);
     persistAdjustedStocks(rows);
 
     const now = new Date();
@@ -624,16 +640,22 @@
     state.history.unshift(newReport);
     saveHistory();
 
+    // Balikin filter ke ALL biar tabel nggak kosong abis selisih disesuaikan
+    state.statusFilter = 'ALL';
+    const statusSelect = document.getElementById('filterStatusOpname');
+    if (statusSelect) statusSelect.value = 'ALL';
+    syncKpiActiveState();
+
     syncDraftWithProducts(true);
     renderAll();
 
     if (typeof OrionStok !== 'undefined' && OrionStok && typeof OrionStok.render === 'function') {
       OrionStok.render();
     }
-    if (typeof OrionProduk !== 'undefined' && OrionProduk && typeof OrionProduk.render === 'function') {
-      OrionProduk.render();
+    if (typeof OrionProduk !== 'undefined' && OrionProduk) {
+      if (typeof OrionProduk.renderAll === 'function') OrionProduk.renderAll();
+      else if (typeof OrionProduk.render === 'function') OrionProduk.render();
     }
-    document.dispatchEvent(new CustomEvent('orion:stock-updated', { detail: { source: 'stock-opname', report: newReport } }));
 
     const msg = changedItems.length > 0
       ? (en
@@ -643,6 +665,135 @@
           ? 'Stock Opname saved! All physical stock matches the system.'
           : 'Stock Opname disimpan! Seluruh stok fisik sesuai sistem.');
     notifyUser(msg, 'success');
+  }
+
+  function openConfirmOpnameModal(rows, changedItems) {
+    const en = isEn();
+    const modalEl = document.getElementById('modalKonfirmasiOpname');
+    if (!modalEl || typeof bootstrap === 'undefined') {
+      executeSaveOpname(rows, changedItems);
+      return;
+    }
+
+    state.pendingSave = { rows, changedItems };
+
+    const titleEl = document.getElementById('opnameConfirmTitle');
+    const subEl = document.getElementById('opnameConfirmSubtitle');
+    const descEl = document.getElementById('opnameConfirmDesc');
+    const listEl = document.getElementById('opnameConfirmList');
+    const netLabelEl = document.getElementById('opnameConfirmNetLabel');
+    const netValEl = document.getElementById('opnameConfirmNetValue');
+    const hintEl = document.getElementById('opnameConfirmHint');
+    const cancelBtn = document.getElementById('btnConfirmCancelOpname');
+    const confirmTextEl = document.getElementById('btnConfirmSaveOpnameText');
+
+    if (titleEl) {
+      titleEl.textContent = en ? 'Confirm Stock Adjustment' : 'Konfirmasi Penyesuaian Stok';
+    }
+    if (subEl) {
+      subEl.textContent = en
+        ? 'Review variance summary before applying'
+        : 'Cek ulang ringkasan selisih sebelum diterapkan';
+    }
+    if (descEl) {
+      descEl.innerHTML = en
+        ? `Adjust system stock for <strong>${changedItems.length} SKU</strong> to match your physical count?`
+        : `Sesuaikan stok sistem pada <strong>${changedItems.length} SKU</strong> mengikuti hitungan fisik kamu?`;
+    }
+
+    if (listEl) {
+      listEl.innerHTML = changedItems.map((it) => {
+        const badgeClass = it.diff < 0
+          ? 'bg-danger-subtle text-danger'
+          : 'bg-primary-subtle text-primary';
+        const sign = it.diff > 0 ? '+' : '';
+        const noteText = it.note && !['Sesuai', 'Matched'].includes(it.note)
+          ? `<div class="small text-secondary mt-1"><i class="bi bi-chat-left-text me-1"></i>${escapeHtml(it.note)}</div>`
+          : '';
+
+        return `
+          <div class="opname-confirm-item">
+            <div class="min-w-0">
+              <div class="fw-bold text-dark small text-truncate">${escapeHtml(it.nama)}</div>
+              <div class="text-muted" style="font-size: 0.74rem;">
+                ${escapeHtml(it.sku)} &bull; ${en ? `System: ${it.systemStock} → Physical: ${it.physicalStock}` : `Sistem: ${it.systemStock} → Fisik: ${it.physicalStock}`}
+              </div>
+              ${noteText}
+            </div>
+            <div class="text-end flex-shrink-0">
+              <span class="badge rounded-pill ${badgeClass} px-2 py-1">${sign}${it.diff} pcs</span>
+              <div class="small fw-semibold mt-1 ${it.diff < 0 ? 'text-danger' : 'text-primary'}">${formatRupiah(it.diffValue)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const netDiffValue = changedItems.reduce((acc, i) => acc + i.diffValue, 0);
+    if (netLabelEl) {
+      netLabelEl.textContent = en ? 'Total Value Impact' : 'Total Dampak Nilai';
+    }
+    if (netValEl) {
+      netValEl.textContent = formatRupiah(netDiffValue);
+      netValEl.className = 'fs-6 ' + (
+        netDiffValue < 0 ? 'text-danger' : netDiffValue > 0 ? 'text-success' : 'text-muted'
+      );
+    }
+    if (hintEl) {
+      hintEl.textContent = en
+        ? 'System stock will be updated right away and logged in Audit Report History.'
+        : 'Stok sistem bakal langsung diperbarui dan otomatis tercatat di Riwayat Berita Acara.';
+    }
+    if (cancelBtn) cancelBtn.textContent = en ? 'Cancel' : 'Batal';
+    if (confirmTextEl) confirmTextEl.textContent = en ? 'Yes, Adjust Stock' : 'Ya, Sesuaikan Stok';
+
+    bootstrap.Modal.getOrCreateInstance(modalEl).show();
+  }
+
+  function handleSaveOpname() {
+    const en = isEn();
+
+    let adaInputKosong = false;
+    document.querySelectorAll('.input-opname-physical').forEach((inp) => {
+      const key = inp.getAttribute('data-key');
+      if (!key || !state.drafts[key]) return;
+      if (inp.value.trim() === '') {
+        adaInputKosong = true;
+        return;
+      }
+      const parsed = parseInt(inp.value, 10);
+      if (!Number.isNaN(parsed)) {
+        state.drafts[key].physical = Math.max(0, parsed);
+      }
+    });
+
+    if (adaInputKosong) {
+      notifyUser(
+        en
+          ? 'Please fill in all physical stock fields before saving.'
+          : 'Lengkapi dulu kolom stok fisik yang masih kosong sebelum menyimpan.',
+        'info'
+      );
+      return;
+    }
+
+    document.querySelectorAll('.input-opname-note').forEach((inp) => {
+      const key = inp.getAttribute('data-key');
+      if (key && state.drafts[key]) {
+        state.drafts[key].note = inp.value.trim();
+      }
+    });
+
+    const rows = getEvaluatedRows();
+    if (rows.length === 0) return;
+
+    const changedItems = rows.filter((r) => r.diff !== 0);
+    if (changedItems.length === 0) {
+      executeSaveOpname(rows, changedItems);
+      return;
+    }
+
+    openConfirmOpnameModal(rows, changedItems);
   }
 
   function handleResetDraft() {
@@ -807,6 +958,7 @@
       tbody.addEventListener('input', (e) => {
         const physInput = e.target.closest('.input-opname-physical');
         if (physInput) {
+          if (physInput.value.trim() === '') return;
           const key = physInput.getAttribute('data-key');
           if (!state.drafts[key]) syncDraftWithProducts();
           state.drafts[key].physical = Math.max(0, parseInt(physInput.value, 10) || 0);
@@ -825,6 +977,7 @@
       tbody.addEventListener('change', (e) => {
         const physInput = e.target.closest('.input-opname-physical');
         if (physInput) {
+          if (physInput.value.trim() === '') return;
           const key = physInput.getAttribute('data-key');
           if (!state.drafts[key]) syncDraftWithProducts();
           state.drafts[key].physical = Math.max(0, parseInt(physInput.value, 10) || 0);
@@ -854,6 +1007,26 @@
     const btnSimpan = document.getElementById('btnSimpanOpname');
     if (btnSimpan) {
       btnSimpan.addEventListener('click', handleSaveOpname);
+    }
+
+    const btnConfirmSave = document.getElementById('btnConfirmSaveOpname');
+    const confirmModalEl = document.getElementById('modalKonfirmasiOpname');
+    if (btnConfirmSave) {
+      btnConfirmSave.addEventListener('click', () => {
+        const pending = state.pendingSave;
+        state.pendingSave = null;
+        if (confirmModalEl && typeof bootstrap !== 'undefined') {
+          bootstrap.Modal.getOrCreateInstance(confirmModalEl).hide();
+        }
+        if (pending) {
+          executeSaveOpname(pending.rows, pending.changedItems);
+        }
+      });
+    }
+    if (confirmModalEl) {
+      confirmModalEl.addEventListener('hidden.bs.modal', () => {
+        state.pendingSave = null;
+      });
     }
 
     const btnCopyReport = document.getElementById('btnCopyOpnameReport');
@@ -897,7 +1070,6 @@
       renderOpnameTable();
     });
 
-    
     document.addEventListener('click', (e) => {
       if (e.target.closest('.lang-option')) {
         setTimeout(() => {
@@ -929,7 +1101,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     loadHistory();
-    syncDraftWithProducts(true);
+    syncDraftWithProducts(true, true);
     bindEvents();
     renderAll();
   });

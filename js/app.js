@@ -1624,3 +1624,4 @@ document.addEventListener('DOMContentLoaded', () => {
   const savedLang = localStorage.getItem('orion_active_lang') || 'ID';
   applyLanguageUI(savedLang, false);
 });
+

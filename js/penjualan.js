@@ -652,6 +652,7 @@ const OrionPenjualan = {
 
     this.populateProductDropdown();
     this.renderCart();
+    if (window.OrionPengiriman) OrionPengiriman.resetPosPicker();
     if (this.modalBuat) this.modalBuat.show();
   },
 
@@ -823,6 +824,10 @@ const OrionPenjualan = {
     const now = new Date();
     const waktu = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':');
 
+    const pengiriman = window.OrionPengiriman
+      ? OrionPengiriman.getPosDeliveryPayload(channel)
+      : null;
+
     const newSale = {
       id: Date.now(),
       invoice: `INV-2026-${nextNum}`,
@@ -834,7 +839,8 @@ const OrionPenjualan = {
       status,
       diskon,
       items: JSON.parse(JSON.stringify(this.cart)),
-      total
+      total,
+      pengiriman
     };
 
     this.sales.unshift(newSale);
@@ -844,6 +850,9 @@ const OrionPenjualan = {
 
     if (this.modalBuat) this.modalBuat.hide();
     OrionNav.showToast(`Transaksi ${newSale.invoice} berhasil disimpan & stok diperbarui!`);
+    if (pengiriman && !pengiriman.isPickup && window.OrionPengiriman) {
+      setTimeout(() => OrionPengiriman.focusOrder(newSale.id, true), 300);
+    }
   },
 
   markAsPaid(id) {
@@ -884,6 +893,7 @@ const OrionPenjualan = {
     const sale = this.sales.find((s) => s.id === id);
     if (!sale) return;
 
+    const deliveryHtml = window.OrionPengiriman ? OrionPengiriman.getReceiptSectionHtml(sale) : '';
     const t = (k) => OrionModalI18n.t(k);
     this.activeReceiptId = id;
     const subEl = document.getElementById('receiptSubtitle');
@@ -922,6 +932,7 @@ const OrionPenjualan = {
         <div class="receipt-line"><span class="text-muted">${t('receipt.customer')}</span><span>${sale.customer}</span></div>
         <div class="receipt-line"><span class="text-muted">${t('receipt.chMethod')}</span><span>${sale.channel} • ${sale.metode}</span></div>
         <div class="receipt-line border-bottom pb-2 mb-2"><span class="text-muted">${t('receipt.status')}</span>${statusBadge}</div>
+        ${deliveryHtml}
         <div class="mb-2">${itemsHtml}</div>
         <div class="border-top pt-2">
           <div class="receipt-line"><span class="text-muted">${t('receipt.subtotal')}</span><span>Rp ${subtotal.toLocaleString('id-ID')}</span></div>
@@ -947,6 +958,7 @@ const OrionPenjualan = {
       `Tanggal: ${sale.tanggal} (${sale.waktu})`,
       `Pelanggan: ${sale.customer}`,
       `Metode: ${sale.metode} (${sale.status})`,
+      ...(window.OrionPengiriman ? OrionPengiriman.getReceiptTextLines(sale) : []),
       `--------------------------`,
       ...sale.items.map((i) => `• ${i.nama} (${i.qty}x) = Rp ${(i.qty * i.harga).toLocaleString('id-ID')}`),
       `--------------------------`,
@@ -957,7 +969,7 @@ const OrionPenjualan = {
     navigator.clipboard?.writeText(lines.join('\n'));
     OrionNav.showToast('Teks struk disalin ke clipboard!');
   },
-
+  
   renderAll() {
     this.renderKpis();
     this.renderTable();
@@ -965,6 +977,9 @@ const OrionPenjualan = {
     this.renderChart(chartSelect ? chartSelect.value : '7d');
     const secondSelect = document.getElementById('salesSecondChartSelect');
     this.renderSecondaryChart(secondSelect ? secondSelect.value : 'topProducts');
+    if (window.OrionPengiriman && OrionPengiriman.initialized) {
+      OrionPengiriman.render();
+    }
   },
 
   renderKpis() {
@@ -1039,6 +1054,9 @@ const OrionPenjualan = {
             ? `<button type="button" class="btn-quick-lunas" onclick="event.stopPropagation(); OrionPenjualan.markAsPaid(${s.id})" title="Tandai Lunas">Lunasi</button>`
             : '';
 
+        const shipBadge = window.OrionPengiriman ? OrionPengiriman.getTableBadgeHtml(s) : '';
+        const mapJumpBtn = window.OrionPengiriman ? OrionPengiriman.getMapButtonHtml(s) : '';
+
         return `
           <tr onclick="OrionPenjualan.openReceiptModal(${s.id})">
             <td><strong>${s.invoice}</strong></td>
@@ -1050,12 +1068,13 @@ const OrionPenjualan = {
             <td>
               <div class="small fw-semibold">${s.channel}</div>
               <small class="text-muted">${s.metode}</small>
+              ${shipBadge}
             </td>
             <td class="fw-bold">Rp ${s.total.toLocaleString('id-ID')}</td>
             <td>${statusBadge}</td>
             <td class="text-end">
               <div class="d-inline-flex align-items-center gap-1">
-                ${quickLunasBtn}
+                ${quickLunasBtn}${mapJumpBtn}
                 <button type="button" class="btn-delete-row text-primary" onclick="event.stopPropagation(); OrionPenjualan.openReceiptModal(${s.id})" title="Lihat Struk">
                   <i class="bi bi-receipt"></i>
                 </button>
