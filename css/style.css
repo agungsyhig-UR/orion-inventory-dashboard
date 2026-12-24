@@ -79,7 +79,6 @@ body {
   gap: 12px;
   padding-bottom: 14px;
 }
-
 .brand-logo {
   display: flex;
   align-items: center;
@@ -247,7 +246,7 @@ body {
   transition: var(--transition-smooth);
 }
 
-.orion-sidebar.collapsed~.orion-main {
+.orion-sidebar.collapsed ~ .orion-main {
   margin-left: var(--sidebar-collapsed-width);
 }
 
@@ -408,15 +407,8 @@ body {
 }
 
 @keyframes pageFadeSlide {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .page-header-row {
@@ -524,25 +516,10 @@ body {
   font-size: 0.92rem;
 }
 
-.badge-pink {
-  background: #FCE7F3;
-  color: #EC4899;
-}
-
-.badge-purple {
-  background: #EDE9FE;
-  color: #8B5CF6;
-}
-
-.badge-green {
-  background: #DCFCE7;
-  color: #22C55E;
-}
-
-.badge-coral {
-  background: #FFE4E6;
-  color: #F43F5E;
-}
+.badge-pink { background: #FCE7F3; color: #EC4899; }
+.badge-purple { background: #EDE9FE; color: #8B5CF6; }
+.badge-green { background: #DCFCE7; color: #22C55E; }
+.badge-coral { background: #FFE4E6; color: #F43F5E; }
 
 .kpi-value-row {
   display: flex;
@@ -634,15 +611,8 @@ body {
 }
 
 @keyframes popCardIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px) scale(0.95);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(6px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .floating-month {
@@ -754,17 +724,9 @@ body {
   display: inline-block;
 }
 
-.bg-orange {
-  background: var(--accent-orange);
-}
-
-.bg-mint {
-  background: var(--accent-mint);
-}
-
-.bg-cyan {
-  background: var(--accent-cyan);
-}
+.bg-orange { background: var(--accent-orange); }
+.bg-mint { background: var(--accent-mint); }
+.bg-cyan { background: var(--accent-cyan); }
 
 
 .orion-table thead th {
@@ -801,22 +763,10 @@ body {
   text-align: center;
 }
 
-.pill-instagram {
-  background: linear-gradient(90deg, #FF9A5A, #FF6B6B);
-}
-
-.pill-facebook {
-  background: #5CE18E;
-  color: #0F5132;
-}
-
-.pill-tiktok {
-  background: #E056FD;
-}
-
-.pill-linkedin {
-  background: #29C5F6;
-}
+.pill-instagram { background: linear-gradient(90deg, #FF9A5A, #FF6B6B); }
+.pill-facebook { background: #5CE18E; color: #0F5132; }
+.pill-tiktok { background: #E056FD; }
+.pill-linkedin { background: #29C5F6; }
 
 
 .heatmap-grid {
@@ -853,32 +803,14 @@ body {
   z-index: 2;
 }
 
-.heat-0 {
-  background: #FFF2EC;
-}
-
-.heat-1 {
-  background: #FFD6C4;
-}
-
-.heat-2 {
-  background: #FFAD8A;
-}
-
-.heat-3 {
-  background: #FF7A45;
-}
+.heat-0 { background: #FFF2EC; }
+.heat-1 { background: #FFD6C4; }
+.heat-2 { background: #FFAD8A; }
+.heat-3 { background: #FF7A45; }
 
 @keyframes cellPop {
-  from {
-    opacity: 0;
-    transform: scale(0.75);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 
@@ -1066,8 +998,8 @@ body {
 .quick-prompts {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 0;
+  gap: 7px;
+  margin-top: 2px;
 }
 
 .quick-chip {
@@ -1089,17 +1021,8 @@ body {
 }
 
 .assistant-modal-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-  padding: 10px 12px;
   background: #FFFFFF;
   border-top: 1px solid var(--border-subtle);
-}
-
-.assistant-modal-footer>* {
-  margin: 0;
 }
 
 .assistant-footer {
@@ -1174,7 +1097,7 @@ body {
 
   .orion-main {
     margin-left: 0 !important;
-    padding-bottom: 136px;
+    padding-bottom: 136px; 
   }
 
   .orion-topbar {
@@ -1189,7 +1112,7 @@ body {
     padding: 18px 16px 24px;
   }
 
-
+  
   .btn-tanya-orion {
     right: 16px;
     bottom: 82px;
@@ -1208,8 +1131,7 @@ body {
     width: 24px;
     height: 24px;
   }
-
-  .btn-close-assistant {
+.btn-close-assistant {
     height: 30px;
     width: 30px;
   }
@@ -1272,7 +1194,7 @@ body {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.seg-btn+.seg-btn {
+.seg-btn + .seg-btn {
   border-left: 1.5px solid #74777F;
 }
 
@@ -1769,7 +1691,7 @@ body {
     gap: 10px;
   }
 
-
+  
   .orion-topbar .topbar-actions {
     gap: 7px;
     margin-left: auto;
@@ -1802,7 +1724,7 @@ body {
     height: 34px;
   }
 
-
+  
   .topbar-search {
     display: block !important;
     order: 3;
@@ -1832,7 +1754,7 @@ body {
     width: 100%;
   }
 
-
+  
   .stok-kpi-filter {
     padding: 14px;
   }
@@ -2007,11 +1929,11 @@ body {
     gap: 8px;
   }
 
-  .pos-cart-item>div:first-child {
+  .pos-cart-item > div:first-child {
     width: 100%;
   }
 
-  .pos-cart-item>div:last-child {
+  .pos-cart-item > div:last-child {
     width: 100%;
     justify-content: space-between;
   }
@@ -2093,7 +2015,7 @@ body {
 }
 
 @media (max-width: 575.98px) {
-
+  
   .sales-filter-group {
     grid-template-columns: 1fr;
   }
@@ -2111,12 +2033,12 @@ body {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
 }
 
 .sales-carousel-track::-webkit-scrollbar {
-  display: none;
+  display: none; 
 }
 
 .sales-carousel-slide {
@@ -2351,7 +2273,7 @@ body {
     padding: 5px 10px;
   }
 
-
+  
   #poChartsScrollTrack .sales-carousel-slide .card-head {
     flex-wrap: wrap;
     align-items: flex-start;
@@ -2374,7 +2296,7 @@ body {
     grid-template-columns: 1fr;
   }
 
-
+  
   .po-kpi-card {
     padding: 12px !important;
   }
@@ -2402,8 +2324,8 @@ body {
     line-height: 1.3;
   }
 
-
-  #poSmartRestockBanner>div {
+  
+  #poSmartRestockBanner > div {
     flex-direction: column;
     align-items: stretch !important;
     gap: 10px !important;
@@ -3568,7 +3490,6 @@ body {
   from {
     transform: rotate(0deg);
   }
-
   to {
     transform: rotate(360deg);
   }
@@ -3593,7 +3514,7 @@ body {
   text-align: right;
 }
 
-#penjualanTableBody td:last-child>div {
+#penjualanTableBody td:last-child > div {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
@@ -3659,7 +3580,7 @@ body {
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
-#penjualanTableBody td:last-child>div button:last-child {
+#penjualanTableBody td:last-child > div button:last-child {
   margin-left: 0;
 }
 
@@ -3794,14 +3715,10 @@ body {
 }
 
 @keyframes orionTypingBounce {
-
-  0%,
-  80%,
-  100% {
+  0%, 80%, 100% {
     transform: scale(0.65);
     opacity: 0.45;
   }
-
   40% {
     transform: scale(1);
     opacity: 1;
@@ -3939,13 +3856,13 @@ body {
 }
 
 
-#stokUrgentBanner>div:first-child {
+#stokUrgentBanner > div:first-child {
   flex-wrap: wrap;
   gap: 8px 12px;
   margin-bottom: 12px !important;
 }
 
-#stokUrgentBanner>div:first-child>div:first-child {
+#stokUrgentBanner > div:first-child > div:first-child {
   flex: 1 1 210px;
   flex-wrap: wrap;
   gap: 6px 8px;
@@ -3985,7 +3902,7 @@ body {
   padding-bottom: 2px;
 }
 
-#stokUrgentList.urgent-restock-scroll>* {
+#stokUrgentList.urgent-restock-scroll > * {
   flex: 1 1 260px;
   min-width: 245px;
   max-width: 100%;
@@ -3996,13 +3913,13 @@ body {
   padding: 10px 14px;
 }
 
-#stokUrgentList.urgent-restock-scroll>*>div:first-child {
+#stokUrgentList.urgent-restock-scroll > * > div:first-child {
   min-width: 0;
   flex: 1;
 }
 
-#stokUrgentList.urgent-restock-scroll>* button,
-#stokUrgentList.urgent-restock-scroll>* .btn {
+#stokUrgentList.urgent-restock-scroll > * button,
+#stokUrgentList.urgent-restock-scroll > * .btn {
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -4079,7 +3996,7 @@ body {
 }
 
 
-.orion-modal .modal-content>form {
+.orion-modal .modal-content > form {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
@@ -4087,7 +4004,7 @@ body {
   overflow: hidden;
 }
 
-.orion-modal .modal-content>form .modal-body {
+.orion-modal .modal-content > form .modal-body {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -4135,14 +4052,14 @@ body {
   padding: 4px 0;
 }
 
-.receipt-line>span:last-child,
-.receipt-line>strong:last-child {
+.receipt-line > span:last-child,
+.receipt-line > strong:last-child {
   text-align: right;
   flex-shrink: 0;
 }
 
 @media (max-width: 575.98px) {
-
+  
   .orion-modal .modal-dialog.modal-fullscreen-sm-down {
     margin: 10px auto !important;
     width: calc(100vw - 20px) !important;
@@ -4167,18 +4084,18 @@ body {
     max-height: calc(100dvh - 20px) !important;
   }
 
-
+  
   .pos-cart-item {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
   }
 
-  .pos-cart-item>div:first-child {
+  .pos-cart-item > div:first-child {
     width: 100%;
   }
 
-  .pos-cart-item>div:last-child {
+  .pos-cart-item > div:last-child {
     width: 100%;
     display: flex;
     align-items: center;
@@ -4198,7 +4115,7 @@ body {
     font-size: 0.8rem;
   }
 
-
+  
   #modalDetailInvoice .modal-footer,
   #modalDetailPembelian .modal-footer,
   #modalDetailRiwayat .modal-footer {
@@ -4206,9 +4123,9 @@ body {
     align-items: stretch;
   }
 
-  #modalDetailInvoice .modal-footer>div,
-  #modalDetailPembelian .modal-footer>div,
-  #modalDetailRiwayat .modal-footer>div {
+  #modalDetailInvoice .modal-footer > div,
+  #modalDetailPembelian .modal-footer > div,
+  #modalDetailRiwayat .modal-footer > div {
     width: 100%;
     margin-left: 0 !important;
     justify-content: flex-end;
@@ -4221,8 +4138,8 @@ body {
   gap: 10px;
 }
 
-.assistant-modal-header>div,
-.assistant-modal-header>div>div {
+.assistant-modal-header > div,
+.assistant-modal-header > div > div {
   min-width: 0;
   flex: 1 1 auto;
 }
@@ -4245,7 +4162,7 @@ body {
   gap: 10px;
 }
 
-.orion-modal .modal-header>div,
+.orion-modal .modal-header > div,
 .orion-modal .modal-title {
   min-width: 0;
 }
@@ -4278,12 +4195,6 @@ body {
 
   .assistant-modal-footer {
     padding: 8px 10px;
-    gap: 6px;
-  }
-
-  .quick-chip {
-    padding: 5px 10px;
-    font-size: 0.72rem;
   }
 
   .assistant-footer {
@@ -4348,7 +4259,7 @@ body {
   justify-content: center;
 }
 
-.drop-feed-item>div {
+.drop-feed-item > div {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -4426,5 +4337,962 @@ body {
     height: 34px;
     padding: 2px;
     justify-content: center;
+  }
+}
+
+/* =========================================
+   PETA PENGIRIMAN PENJUALAN (LEAFLET)
+   ========================================= */
+.delivery-map-card {
+  margin-bottom: 1.25rem;
+}
+
+.delivery-map-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.delivery-header-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 122, 69, 0.14);
+  color: #FF7A45;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.delivery-toolbar-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.delivery-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.78rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #374151;
+  background: #F8F9FB;
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.delivery-tool-btn:hover {
+  background: #FFF3ED;
+  border-color: #FDBA9A;
+  color: #EA580C;
+}
+
+.delivery-tool-btn.is-active {
+  background: #FF7A45;
+  border-color: #FF7A45;
+  color: #FFFFFF;
+}
+
+.delivery-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.delivery-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.78rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #4B5563;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.delivery-pill-btn .pill-count {
+  min-width: 20px;
+  padding: 1px 6px;
+  font-size: 0.68rem;
+  border-radius: 999px;
+  background: #F3F4F6;
+  color: #374151;
+  text-align: center;
+}
+
+.delivery-pill-btn.active {
+  background: #181A20;
+  border-color: #181A20;
+  color: #FFFFFF;
+}
+
+.delivery-pill-btn.active .pill-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.delivery-pill-btn.active[data-del-filter="Dikemas"] {
+  background: #FF7A45;
+  border-color: #FF7A45;
+}
+
+.delivery-pill-btn.active[data-del-filter="Dalam Perjalanan"] {
+  background: #0284C7;
+  border-color: #0284C7;
+}
+
+.delivery-pill-btn.active[data-del-filter="Terkirim"] {
+  background: #16A34A;
+  border-color: #16A34A;
+}
+
+.delivery-store-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 0.75rem;
+  border-radius: 12px;
+  background: #FFF3ED;
+  border: 1px dashed #FF7A45;
+  color: #9A3412;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.delivery-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+@media (max-width: 991.98px) {
+  .delivery-map-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.delivery-map-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+/* isolation menjaga kontrol Leaflet tidak menutupi modal/dropdown Bootstrap */
+#deliveryMapCanvas {
+  width: 100%;
+  height: 385px;
+  border-radius: 14px;
+  border: 1px solid #E5E7EB;
+  background: #F1F5F9;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+#deliveryMapCanvas.is-picking-store {
+  cursor: crosshair !important;
+  outline: 2px solid #FF7A45;
+  outline-offset: 2px;
+}
+
+#posPickerMapCanvas {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+  background: #F1F5F9;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.delivery-route-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E5E7EB;
+  font-size: 0.78rem;
+}
+
+.delivery-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-height: 448px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+@media (max-width: 991.98px) {
+  .delivery-order-list {
+    max-height: 270px;
+  }
+}
+
+.delivery-order-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.72rem 0.85rem;
+  border-radius: 12px;
+  background: #FAFBFD;
+  border: 1px solid #EAECEF;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.delivery-order-item:hover {
+  border-color: #FDBA9A;
+  background: #FFF9F6;
+}
+
+.delivery-order-item.active {
+  background: #FFF3ED;
+  border-color: #FF7A45;
+  box-shadow: 0 4px 12px rgba(255, 122, 69, 0.14);
+}
+
+/* Status badges */
+.delivery-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.delivery-status-badge.is-dikemas {
+  background: #FFF3ED;
+  color: #C2410C;
+}
+
+.delivery-status-badge.is-perjalanan {
+  background: #E0F2FE;
+  color: #0369A1;
+}
+
+.delivery-status-badge.is-terkirim {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.delivery-status-badge.is-pickup {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+/* Custom pin marker di peta */
+.orion-map-marker {
+  background: transparent;
+  border: none;
+}
+
+.orion-pin-bubble {
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.28);
+  position: relative;
+}
+
+.orion-pin-bubble i {
+  transform: rotate(45deg);
+  font-size: 0.88rem;
+}
+
+.orion-pin-bubble.is-store {
+  background: linear-gradient(135deg, #181A20, #374151);
+  width: 38px;
+  height: 38px;
+}
+
+.orion-pin-bubble.is-dikemas {
+  background: linear-gradient(135deg, #FF9A5A, #FF6B35);
+}
+
+.orion-pin-bubble.is-perjalanan {
+  background: linear-gradient(135deg, #29C5F6, #0284C7);
+}
+
+.orion-pin-bubble.is-perjalanan::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(41, 197, 246, 0.55);
+  animation: orionPinPulse 1.8s ease-out infinite;
+}
+
+.orion-pin-bubble.is-terkirim {
+  background: linear-gradient(135deg, #34D399, #16A34A);
+}
+
+@keyframes orionPinPulse {
+  0% { transform: scale(0.75); opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.orion-popup-card {
+  min-width: 225px;
+  font-family: inherit;
+}
+
+.orion-popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #E5E7EB;
+}
+
+.orion-popup-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  background: #F8FAFC;
+  color: #1F2937;
+  cursor: pointer;
+}
+
+.orion-popup-btn:hover {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+}
+
+.orion-popup-btn.is-primary {
+  background: #FF7A45;
+  border-color: #FF7A45;
+  color: #FFFFFF;
+}
+
+.orion-popup-btn.is-success {
+  background: #16A34A;
+  border-color: #16A34A;
+  color: #FFFFFF;
+}
+
+.btn-table-map {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid #DBEAFE;
+  background: #EFF6FF;
+  color: #0284C7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-table-map:hover {
+  background: #0284C7;
+  color: #FFFFFF;
+}
+
+/* Kotak pilih titik pengiriman di modal Buat Penjualan */
+.pos-delivery-box {
+  background: #F8FAFC;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.leaflet-popup-content {
+  margin: 11px 13px;
+}
+
+.delivery-city-select {
+  padding: 0.36rem 0.72rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #374151;
+  background: #F8F9FB;
+  border: 1px solid #E5E7EB;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+}
+
+.delivery-city-select:focus {
+  border-color: #FF7A45;
+}
+
+.delivery-layer-group {
+  display: inline-flex;
+  align-items: center;
+  background: #F3F4F6;
+  padding: 3px;
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.delivery-layer-btn {
+  border: none;
+  background: transparent;
+  color: #4B5563;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.delivery-layer-btn.active {
+  background: #FFFFFF;
+  color: #181A20;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.leaflet-tile-pane .orion-tile-minimal {
+  filter: grayscale(0.9) brightness(1.05) contrast(0.92);
+}
+
+/* =========================================
+   RESPONSIF MOBILE — PETA PENGIRIMAN RIAU
+   ========================================= */
+.delivery-map-frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.delivery-map-lock-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  color: #181A20;
+  font-size: 0.73rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.delivery-map-lock-btn.is-unlocked {
+  background: #FF7A45;
+  border-color: #FF7A45;
+  color: #FFFFFF;
+}
+
+#deliveryMapCanvas.is-touch-locked,
+#deliveryMapCanvas.is-touch-locked .leaflet-grab {
+  touch-action: pan-y !important;
+  cursor: default;
+}
+
+.delivery-order-list > div {
+  flex: 1 1 100%;
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+  #deliveryMapCanvas {
+    height: 340px;
+  }
+
+  .delivery-map-header {
+    gap: 0.65rem;
+  }
+}
+
+/* HP & Layar Kecil */
+@media (max-width: 767.98px) {
+  .delivery-map-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Toolbar 1 baris geser horizontal agar tidak makan ruang vertikal */
+  .delivery-toolbar-btns {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    gap: 0.45rem;
+  }
+
+  .delivery-toolbar-btns::-webkit-scrollbar,
+  .delivery-filter-pills::-webkit-scrollbar,
+  .delivery-order-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .delivery-toolbar-btns > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .delivery-city-select,
+  .delivery-tool-btn,
+  .delivery-layer-btn {
+    min-height: 34px;
+  }
+
+  /* Filter status 1 baris geser horizontal */
+  .delivery-filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    margin-bottom: 0.7rem;
+  }
+
+  .delivery-pill-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 34px;
+  }
+
+  #deliveryMapCanvas {
+    height: 300px;
+    height: clamp(260px, 44svh, 330px);
+    border-radius: 12px;
+  }
+
+  /* Daftar pesanan berubah jadi carousel geser samping */
+  .delivery-order-list {
+    flex-direction: row;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 2px 6px;
+    gap: 0.65rem;
+  }
+
+  .delivery-order-item {
+    flex: 0 0 84%;
+    max-width: 285px;
+    scroll-snap-align: start;
+  }
+
+  .delivery-order-item:only-child {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}
+
+/* HP Lebar Sempit (320px – 575px) */
+@media (max-width: 575.98px) {
+  .delivery-map-card {
+    padding: 0.85rem;
+  }
+
+  .delivery-header-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+
+  #deliveryMapCanvas {
+    height: 270px;
+    height: clamp(240px, 40svh, 290px);
+  }
+
+  /* Ringkasan rute & tombol aksi rapi bertumpuk penuh */
+  .delivery-route-summary {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .delivery-route-summary > div:last-child {
+    display: flex;
+    width: 100%;
+    gap: 0.45rem;
+  }
+
+  .delivery-route-summary .orion-popup-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    min-height: 36px;
+    font-size: 0.74rem;
+  }
+
+  /* Popup anti-terpotong di layar sempit */
+  .leaflet-popup-content {
+    margin: 9px 11px;
+  }
+
+  .orion-popup-card {
+    min-width: 0;
+    width: min(228px, calc(100vw - 110px));
+  }
+
+  .orion-popup-btn {
+    min-height: 32px;
+    padding: 0.3rem 0.65rem;
+  }
+
+  .leaflet-touch .leaflet-bar a {
+    width: 34px;
+    height: 34px;
+    line-height: 34px;
+  }
+
+  /* Banner mode ubah lokasi toko */
+  .delivery-store-banner {
+    font-size: 0.73rem;
+    padding: 0.5rem 0.7rem;
+  }
+
+  /* Picker peta di dalam modal Buat Penjualan */
+  .pos-delivery-box {
+    padding: 0.72rem;
+  }
+
+  #posPickerMapCanvas {
+    height: 205px;
+  }
+
+  /* font-size 16px mencegah auto-zoom di iOS Safari saat fokus input */
+  .pos-delivery-box .form-control,
+  .pos-delivery-box .form-select {
+    font-size: 16px;
+    min-height: 38px;
+  }
+
+  #posDeliveryFields .row > .col-6 {
+    width: 100%;
+  }
+}
+
+/* Wrapper utama panel Tanya Orion */
+.orion-chat-shell {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 180px); /* sesuaikan dengan tinggi header/card kamu */
+  height: calc(100dvh - 180px);
+  min-height: 420px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+/* Hanya bagian pesan ini yang ikut ter-scroll */
+.orion-chat-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Dock bawah: shortcut + input selalu tetap di posisi */
+.orion-chat-footer {
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border-top: 1px solid #EEF0F4;
+  padding: 0.45rem 0.75rem 0.7rem;
+  position: relative;
+  z-index: 5;
+}
+
+/* Shortcut jadi 1 baris ringkas, bisa digeser ke samping di layar sempit */
+.orion-shortcut-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0.1rem 0 0.45rem;
+}
+
+.orion-shortcut-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.orion-shortcut-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid #FAD2C0;
+  background: #FFF1EB;
+  color: #C24D1D;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.orion-shortcut-chip i {
+  font-size: 0.78rem;
+}
+
+.orion-shortcut-chip:hover {
+  background: #FFE5D9;
+  border-color: #F6B89D;
+}
+
+.orion-shortcut-chip:active {
+  transform: scale(0.97);
+}
+
+.orion-shortcut-chip.active {
+  background: #F56E37;
+  border-color: #F56E37;
+  color: #FFFFFF;
+}
+
+/* Responsif HP */
+@media (max-width: 575.98px) {
+  .orion-chat-footer {
+    padding: 0.4rem 0.6rem calc(0.55rem + env(safe-area-inset-bottom));
+  }
+
+  .orion-shortcut-chip {
+    padding: 0.34rem 0.68rem;
+    font-size: 0.73rem;
+  }
+}
+
+/* =========================================
+   PRODUK: TOMBOL EDIT & PREVIEW FOTO MODAL
+   ========================================= */
+.btn-edit-produk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid #BFDBFE;
+  background-color: #EFF6FF;
+  color: #1D4ED8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-edit-produk i {
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.btn-edit-produk:hover {
+  background-color: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+}
+
+.btn-edit-produk:active {
+  transform: scale(0.96);
+}
+
+/* Rapikan foto lama/baru di kotak preview modal Tambah & Edit Produk */
+#modalTambahProduk .product-upload-preview {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  border: 1px dashed #CBD5E1;
+}
+
+#modalTambahProduk .product-upload-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Biar di HP tidak auto-zoom saat ketik harga / nama */
+@media (max-width: 575.98px) {
+  .btn-edit-produk {
+    min-height: 34px;
+    padding: 0.35rem 0.62rem;
+    font-size: 0.75rem;
+  }
+
+  #modalTambahProduk .form-control,
+  #modalTambahProduk .form-select {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   PRODUK CARD: GARIS PEMBATAS & HARGA SEJAJAR
+   ========================================= */
+#produkGridContainer .product-grid-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#produkGridContainer .product-card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+#produkGridContainer .product-card-note {
+  margin-bottom: 0.65rem;
+}
+
+#produkGridContainer .product-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+#produkGridContainer .product-card-price,
+#produkGridContainer .product-card-stock {
+  white-space: nowrap;
+}
+
+/* Di dalam card jadi ikon aja biar harga nggak kejepit */
+#produkGridContainer .btn-edit-produk {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+#produkGridContainer .btn-edit-produk span {
+  display: none !important;
+}
+
+@media (max-width: 575.98px) {
+  #produkGridContainer .product-card-price {
+    font-size: 0.88rem;
+  }
+
+  #produkGridContainer .btn-edit-produk {
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+}
+
+/* =========================================
+   OPNAME: MODAL KONFIRMASI PENYESUAIAN STOK
+   ========================================= */
+#modalKonfirmasiOpname .modal-dialog {
+  max-width: 460px;
+}
+
+#modalKonfirmasiOpname .opname-confirm-list {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid #E5E7EB;
+  border-radius: 14px;
+  background: #F8FAFC;
+}
+
+#modalKonfirmasiOpname .opname-confirm-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+#modalKonfirmasiOpname .opname-confirm-item:last-child {
+  border-bottom: none;
+}
+
+#modalKonfirmasiOpname .opname-confirm-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+}
+
+#modalKonfirmasiOpname .opname-confirm-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #64748B;
+}
+
+@media (max-width: 575.98px) {
+  #modalKonfirmasiOpname .opname-confirm-list {
+    max-height: 200px;
+  }
+
+  #modalKonfirmasiOpname .opname-confirm-item {
+    padding: 0.65rem 0.75rem;
   }
 }
