@@ -1,55 +1,47 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orion — Dashboard & Manajemen Inventori</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Orion — Dashboard &amp; Manajemen Inventori</title>
 
-
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-
+  <!-- Bootstrap 5 & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-
-
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
 
-
+  <!-- Custom Style & Leaflet -->
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
 </head>
-
 <body>
 
   <div class="orion-app" id="orionApp">
 
+    <!-- SIDEBAR -->
     <aside class="orion-sidebar" id="orionSidebar">
-
       <div class="sidebar-header">
         <a href="#" class="brand-logo" data-nav="dashboard">
           <img src="assets/Logo.png" alt="Orion Logo" class="brand-icon" />
           <span class="brand-text">Orion</span>
         </a>
 
-
-        <button class="btn-book-toggle" id="sidebarBookToggle" title="Tutup / Buka Sidebar (Ctrl+B)"
-          aria-label="Toggle Sidebar">
-          <svg class="icon-book-open" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button class="btn-book-toggle" id="sidebarBookToggle" title="Tutup / Buka Sidebar (Ctrl+B)" aria-label="Toggle Sidebar">
+          <svg class="icon-book-open" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
           </svg>
-          <svg class="icon-book-closed d-none" width="19" height="19" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-book-closed d-none" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
           </svg>
         </button>
       </div>
-
 
       <div class="sidebar-scroll">
         <div class="menu-section">
@@ -108,14 +100,20 @@
       </div>
     </aside>
 
-
+    <!-- MAIN -->
     <div class="orion-main">
 
+      <!-- TOPBAR -->
       <header class="orion-topbar">
-
         <div class="d-flex align-items-center gap-2 d-lg-none flex-shrink-0">
-          <button type="button" class="btn-mobile-menu" data-bs-toggle="offcanvas" data-bs-target="#mobileMenuDrawer"
-            aria-controls="mobileMenuDrawer" aria-label="Buka Menu Lainnya">
+          <button
+            type="button"
+            class="btn-mobile-menu"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#mobileMenuDrawer"
+            aria-controls="mobileMenuDrawer"
+            aria-label="Buka Menu Lainnya"
+          >
             <i class="bi bi-list"></i>
           </button>
           <a href="#" class="d-flex align-items-center gap-2 text-decoration-none" data-nav="dashboard">
@@ -127,27 +125,48 @@
         <div class="topbar-search">
           <i class="bi bi-search search-left-icon" aria-hidden="true"></i>
 
-          <input type="text" id="globalSearchInput" placeholder="Cari produk, transaksi, channel..."
-            autocomplete="off" />
+          <input
+            type="text"
+            id="globalSearchInput"
+            placeholder="Cari produk, transaksi, channel..."
+            autocomplete="off"
+          />
 
-          <button type="button" class="btn-search-clear" id="btnClearGlobalSearch" title="Hapus pencarian"
-            aria-label="Hapus pencarian" hidden>
+          <button
+            type="button"
+            class="btn-search-clear"
+            id="btnClearGlobalSearch"
+            title="Hapus pencarian"
+            aria-label="Hapus pencarian"
+            hidden
+          >
             <i class="bi bi-x-lg"></i>
           </button>
 
           <kbd class="shortcut-badge" id="globalSearchKbd">⌘ F</kbd>
 
-          <button type="button" class="search-submit-btn" id="btnGlobalSearch" title="Cari" aria-label="Tombol Cari">
+          <button
+            type="button"
+            class="search-submit-btn"
+            id="btnGlobalSearch"
+            title="Cari"
+            aria-label="Tombol Cari"
+          >
             <i class="bi bi-search"></i>
           </button>
         </div>
 
-
         <div class="topbar-actions">
-
+          <!-- Pesan -->
           <div class="dropdown">
-            <button type="button" class="icon-circle-btn position-relative" id="btnMessages" data-bs-toggle="dropdown"
-              aria-expanded="false" title="Pesan">
+            <button
+              type="button"
+              class="icon-circle-btn position-relative"
+              id="btnMessages"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              title="Pesan"
+            >
               <i class="bi bi-envelope"></i>
               <span class="msg-badge-count" id="msgUnreadBadge">3</span>
             </button>
@@ -155,15 +174,13 @@
             <div class="dropdown-menu dropdown-menu-end orion-topbar-dropdown" aria-labelledby="btnMessages">
               <div class="topbar-drop-header">
                 <div>
-                  <div class="fw-bold text-dark" style="font-size: 0.9rem;">Pesan & Koordinasi</div>
+                  <div class="fw-bold text-dark" style="font-size: 0.9rem;">Pesan &amp; Koordinasi</div>
                   <div class="text-muted" style="font-size: 0.72rem;" id="msgSubHeader">3 pesan belum dibaca</div>
                 </div>
                 <button type="button" class="btn-drop-action" id="btnMarkAllMsgRead">Tandai dibaca</button>
               </div>
 
-              <div class="topbar-drop-list" id="messagesDropdownList">
-
-              </div>
+              <div class="topbar-drop-list" id="messagesDropdownList"></div>
 
               <div class="topbar-drop-footer">
                 <button type="button" class="btn-drop-footer-link" id="btnOpenChatFromMsg">
@@ -173,10 +190,16 @@
             </div>
           </div>
 
-
+          <!-- Notifikasi -->
           <div class="dropdown">
-            <button type="button" class="icon-circle-btn position-relative" id="btnNotifications"
-              data-bs-toggle="dropdown" aria-expanded="false" title="Notifikasi">
+            <button
+              type="button"
+              class="icon-circle-btn position-relative"
+              id="btnNotifications"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              title="Notifikasi"
+            >
               <i class="bi bi-bell"></i>
               <span class="notif-dot" id="notifUnreadDot"></span>
             </button>
@@ -185,28 +208,31 @@
               <div class="topbar-drop-header">
                 <div>
                   <div class="fw-bold text-dark" style="font-size: 0.9rem;">Notifikasi Sistem</div>
-                  <div class="text-muted" style="font-size: 0.72rem;" id="notifSubHeader">Memantau stok & transaksi
-                  </div>
+                  <div class="text-muted" style="font-size: 0.72rem;" id="notifSubHeader">Memantau stok &amp; transaksi</div>
                 </div>
                 <button type="button" class="btn-drop-action" id="btnMarkAllNotifRead">Tandai Dibaca</button>
               </div>
 
-              <div class="topbar-drop-list" id="notificationsDropdownList">
-
-              </div>
+              <div class="topbar-drop-list" id="notificationsDropdownList"></div>
 
               <div class="topbar-drop-footer">
                 <button type="button" class="btn-drop-footer-link" data-nav="riwayat-transaksi">
-                  Lihat Semua Log & Riwayat Transaksi <i class="bi bi-arrow-right ms-1"></i>
+                  Lihat Semua Log &amp; Riwayat Transaksi <i class="bi bi-arrow-right ms-1"></i>
                 </button>
               </div>
             </div>
           </div>
 
-
+          <!-- Bahasa -->
           <div class="dropdown">
-            <button class="lang-selector-btn dropdown-toggle" type="button" id="btnLangSelector"
-              data-bs-toggle="dropdown" aria-expanded="false" title="Pilih Bahasa">
+            <button
+              class="lang-selector-btn dropdown-toggle"
+              type="button"
+              id="btnLangSelector"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              title="Pilih Bahasa"
+            >
               <span class="flag-circle" id="activeFlag">
                 <svg class="flag-svg" viewBox="0 0 24 24" aria-hidden="true">
                   <rect width="24" height="12" y="0" fill="#E70011" />
@@ -216,8 +242,7 @@
               <span id="activeLangText">ID</span>
             </button>
 
-            <ul class="dropdown-menu dropdown-menu-end orion-lang-menu shadow-sm border-0 rounded-4"
-              aria-labelledby="btnLangSelector">
+            <ul class="dropdown-menu dropdown-menu-end orion-lang-menu shadow-sm border-0 rounded-4" aria-labelledby="btnLangSelector">
               <li>
                 <button type="button" class="dropdown-item lang-option active" data-lang="ID">
                   <span class="flag-circle">
@@ -235,8 +260,7 @@
                   <span class="flag-circle">
                     <svg class="flag-svg" viewBox="0 0 24 24" aria-hidden="true">
                       <rect width="24" height="24" fill="#FFFFFF" />
-                      <path d="M0 0h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0z"
-                        fill="#B22234" />
+                      <path d="M0 0h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0z" fill="#B22234" />
                       <rect width="12" height="13" fill="#3C3B6E" />
                       <circle cx="3" cy="3" r="0.85" fill="#FFFFFF" />
                       <circle cx="6" cy="3" r="0.85" fill="#FFFFFF" />
@@ -257,10 +281,15 @@
             </ul>
           </div>
 
-
+          <!-- Profil & Backup -->
           <div class="dropdown">
-            <button type="button" class="user-profile-box user-profile-trigger" data-bs-toggle="dropdown"
-              aria-expanded="false" title="Akun & Pengaturan Data">
+            <button
+              type="button"
+              class="user-profile-box user-profile-trigger"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              title="Akun & Pengaturan Data"
+            >
               <img src="assets/Avatar.png" alt="Orion Team" class="user-avatar" />
               <div class="user-info d-none d-sm-block text-start">
                 <div class="user-name">Agung S</div>
@@ -268,7 +297,6 @@
               </div>
               <i class="bi bi-chevron-down text-muted small d-none d-sm-inline ms-1"></i>
             </button>
-
 
             <div class="dropdown-menu dropdown-menu-end orion-profile-card">
               <div class="profile-card-header">
@@ -282,8 +310,7 @@
               <div class="profile-card-divider"></div>
 
               <div class="px-2 pb-1">
-                <div class="profile-card-label">CADANGKAN & PULIHKAN DATA</div>
-
+                <div class="profile-card-label">CADANGKAN &amp; PULIHKAN DATA</div>
 
                 <button type="button" class="profile-card-item" id="btnBackupLocalStorage">
                   <span class="profile-item-icon bg-green-soft">
@@ -291,11 +318,9 @@
                   </span>
                   <div class="text-start flex-grow-1 min-w-0">
                     <div class="fw-semibold text-dark" style="font-size: 0.83rem;">Backup Data (JSON)</div>
-                    <div class="text-muted text-truncate" style="font-size: 0.71rem;">Unduh salinan seluruh data toko
-                    </div>
+                    <div class="text-muted text-truncate" style="font-size: 0.71rem;">Unduh salinan seluruh data toko</div>
                   </div>
                 </button>
-
 
                 <button type="button" class="profile-card-item" id="btnTriggerRestoreLocalStorage">
                   <span class="profile-item-icon bg-blue-soft">
@@ -303,11 +328,9 @@
                   </span>
                   <div class="text-start flex-grow-1 min-w-0">
                     <div class="fw-semibold text-dark" style="font-size: 0.83rem;">Restore Data (JSON)</div>
-                    <div class="text-muted text-truncate" style="font-size: 0.71rem;">Pulihkan data dari file backup
-                    </div>
+                    <div class="text-muted text-truncate" style="font-size: 0.71rem;">Pulihkan data dari file backup</div>
                   </div>
                 </button>
-
 
                 <input type="file" id="inputRestoreJsonFile" accept=".json,application/json" hidden />
 
@@ -315,15 +338,13 @@
 
                 <div class="profile-card-label">PENGATURAN SISTEM</div>
 
-
                 <button type="button" class="profile-card-item danger-item btn-open-reset-setting">
                   <span class="profile-item-icon bg-orange-soft">
                     <i class="bi bi-arrow-counterclockwise"></i>
                   </span>
                   <div class="text-start flex-grow-1 min-w-0">
                     <div class="fw-semibold text-danger" style="font-size: 0.83rem;">Reset Data ke Semula</div>
-                    <div class="text-muted text-truncate" style="font-size: 0.71rem;">Hapus perubahan & muat data awal
-                    </div>
+                    <div class="text-muted text-truncate" style="font-size: 0.71rem;">Hapus perubahan &amp; muat data awal</div>
                   </div>
                 </button>
               </div>
@@ -332,18 +353,15 @@
         </div>
       </header>
 
-
+      <!-- CONTENT -->
       <main class="orion-content">
 
-
-
-
+        <!-- PAGE: DASHBOARD -->
         <section class="spa-page active" id="page-dashboard">
           <div class="page-header-row">
             <div>
               <h1 class="page-title">Dashboard Analisis</h1>
-              <p class="page-subtitle">Pantau performa penjualan, pergerakan stok, dan tren transaksi bisnis Anda dalam
-                satu layar.</p>
+              <p class="page-subtitle">Pantau performa penjualan, pergerakan stok, dan tren transaksi bisnis Anda dalam satu layar.</p>
             </div>
             <div class="page-header-buttons">
               <button class="btn-export-csv" id="btnExportCsv">
@@ -356,7 +374,6 @@
               </button>
             </div>
           </div>
-
 
           <div class="row g-2 g-sm-3 mb-3">
             <div class="col-6 col-xl-3">
@@ -415,7 +432,6 @@
               </div>
             </div>
           </div>
-
 
           <div class="row g-3 mb-3">
             <div class="col-12 col-lg-4">
@@ -500,7 +516,6 @@
             </div>
           </div>
 
-
           <div class="row g-3">
             <div class="col-12 col-xl-7">
               <div class="orion-card h-100">
@@ -543,19 +558,15 @@
           </div>
         </section>
 
-
-
-
+        <!-- PAGE: PRODUK -->
         <section class="spa-page" id="page-produk">
           <div class="page-header-row">
             <div>
               <h1 class="page-title">Katalog Produk</h1>
-              <p class="page-subtitle">Kelola daftar produk, foto, harga jual, dan stok dengan tampilan List atau Card.
-              </p>
+              <p class="page-subtitle">Kelola daftar produk, foto, harga jual, dan stok dengan tampilan List atau Card.</p>
             </div>
 
             <div class="toolbar-controls-wrap">
-
               <div class="orion-mini-search d-none d-md-flex">
                 <input type="text" id="searchProdukInput" placeholder="Cari nama / SKU..." autocomplete="off" />
                 <button type="button" id="btnSearchProduk" title="Cari Produk" aria-label="Cari Produk">
@@ -564,7 +575,6 @@
               </div>
 
               <div class="d-flex align-items-center gap-2 toolbar-sub-row">
-
                 <select class="orion-select flex-grow-1" id="filterKategoriProduk" style="height: 40px;">
                   <option value="ALL" selected>Semua Kategori</option>
                   <option value="Minuman">Minuman</option>
@@ -573,20 +583,17 @@
                   <option value="Alat Seduh">Alat Seduh</option>
                 </select>
 
-
                 <div class="view-segmented-toggle" role="group" aria-label="Pilih Tampilan Produk">
                   <button type="button" class="seg-btn" id="btnViewList" data-view="list" title="Tampilan List">
                     <i class="bi bi-check2 seg-check"></i>
                     <i class="bi bi-list seg-icon"></i>
                   </button>
-                  <button type="button" class="seg-btn active" id="btnViewGrid" data-view="grid"
-                    title="Tampilan Kotak Card">
+                  <button type="button" class="seg-btn active" id="btnViewGrid" data-view="grid" title="Tampilan Kotak Card">
                     <i class="bi bi-check2 seg-check"></i>
                     <i class="bi bi-grid seg-icon"></i>
                   </button>
                 </div>
               </div>
-
 
               <button class="btn-share-primary justify-content-center btn-full-mobile" id="btnOpenTambahProduk">
                 <i class="bi bi-plus-lg"></i>
@@ -595,11 +602,9 @@
             </div>
           </div>
 
-
           <div id="produkGridView">
             <div class="row g-3" id="produkGridContainer"></div>
           </div>
-
 
           <div id="produkListView" class="d-none">
             <div class="orion-card">
@@ -612,7 +617,7 @@
                       <th>Kategori</th>
                       <th>Harga Jual</th>
                       <th>Stok</th>
-                      <th class="text-end">Status & Aksi</th>
+                      <th class="text-end">Status &amp; Aksi</th>
                     </tr>
                   </thead>
                   <tbody id="produkTableBody"></tbody>
@@ -622,31 +627,24 @@
           </div>
         </section>
 
-
-
-
+        <!-- PAGE: PENJUALAN -->
         <section class="spa-page" id="page-penjualan">
           <div class="page-header-row">
             <div>
-              <h1 class="page-title">Data & Kasir Penjualan</h1>
-              <p class="page-subtitle">Catat transaksi penjualan, pantau status pembayaran, dan potong stok gudang
-                secara otomatis.</p>
+              <h1 class="page-title">Data &amp; Kasir Penjualan</h1>
+              <p class="page-subtitle">Catat transaksi penjualan, pantau status pembayaran, dan potong stok gudang secara otomatis.</p>
             </div>
 
             <div class="toolbar-controls-wrap">
-
               <div class="orion-mini-search d-none d-md-flex">
-                <input type="text" id="searchPenjualanInput" placeholder="Cari no. invoice / pelanggan..."
-                  autocomplete="off" />
+                <input type="text" id="searchPenjualanInput" placeholder="Cari no. invoice / pelanggan..." autocomplete="off" />
                 <button type="button" id="btnSearchPenjualan" title="Cari Penjualan" aria-label="Cari Penjualan">
                   <i class="bi bi-search"></i>
                 </button>
               </div>
 
-
               <div class="sales-action-group">
-                <button type="button" class="btn-export-csv" id="btnExportPenjualanCsv"
-                  title="Unduh Laporan Penjualan CSV">
+                <button type="button" class="btn-export-csv" id="btnExportPenjualanCsv" title="Unduh Laporan Penjualan CSV">
                   <i class="bi bi-download"></i>
                   <span>Export</span>
                 </button>
@@ -659,24 +657,20 @@
             </div>
           </div>
 
-
           <div class="row g-2 g-sm-3 mb-3">
             <div class="col-12 col-md-4">
-              <div class="orion-card sales-kpi-card sales-kpi-wide h-100 active" data-sales-filter="ALL" role="button"
-                title="Klik untuk menampilkan semua transaksi">
+              <div class="orion-card sales-kpi-card sales-kpi-wide h-100 active" data-sales-filter="ALL" role="button" title="Klik untuk menampilkan semua transaksi">
                 <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
                   <span class="kpi-label">Omzet Lunas Hari Ini</span>
                   <span class="kpi-icon-badge badge-green"><i class="bi bi-cash-stack"></i></span>
                 </div>
                 <div class="kpi-number" id="salesOmzetHariIni">Rp 0</div>
-                <div class="kpi-footer-text mt-1 text-success fw-semibold" id="salesOmzetSub">Dari 0 transaksi lunas
-                </div>
+                <div class="kpi-footer-text mt-1 text-success fw-semibold" id="salesOmzetSub">Dari 0 transaksi lunas</div>
               </div>
             </div>
 
             <div class="col-6 col-md-4">
-              <div class="orion-card sales-kpi-card h-100" data-sales-filter="Lunas" role="button"
-                title="Klik untuk menyaring invoice Lunas">
+              <div class="orion-card sales-kpi-card h-100" data-sales-filter="Lunas" role="button" title="Klik untuk menyaring invoice Lunas">
                 <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
                   <span class="kpi-label">Invoice Lunas</span>
                   <span class="kpi-icon-badge badge-purple"><i class="bi bi-check-circle-fill"></i></span>
@@ -687,8 +681,7 @@
             </div>
 
             <div class="col-6 col-md-4">
-              <div class="orion-card sales-kpi-card h-100" data-sales-filter="Menunggu" role="button"
-                title="Klik untuk menyaring invoice yang belum dibayar">
+              <div class="orion-card sales-kpi-card h-100" data-sales-filter="Menunggu" role="button" title="Klik untuk menyaring invoice yang belum dibayar">
                 <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
                   <span class="kpi-label">Menunggu Bayar</span>
                   <span class="kpi-icon-badge badge-coral"><i class="bi bi-hourglass-split"></i></span>
@@ -703,8 +696,7 @@
             <div class="card-head flex-wrap gap-2">
               <div>
                 <h5 class="card-title-sm mb-0">Daftar Invoice Penjualan</h5>
-                <small class="text-muted" style="font-size: 0.74rem;">Klik baris invoice untuk melihat struk, lunasi
-                  tagihan, atau batalkan pesanan</small>
+                <small class="text-muted" style="font-size: 0.74rem;">Klik baris invoice untuk melihat struk, lunasi tagihan, atau batalkan pesanan</small>
               </div>
               <div class="sales-filter-group">
                 <select class="orion-select" id="filterStatusPenjualan">
@@ -727,21 +719,18 @@
                 <thead>
                   <tr>
                     <th>No. Invoice</th>
-                    <th>Pelanggan & Waktu</th>
+                    <th>Pelanggan &amp; Waktu</th>
                     <th>Item Dibeli</th>
-                    <th>Channel & Metode</th>
+                    <th>Channel &amp; Metode</th>
                     <th>Total</th>
                     <th>Status</th>
                     <th class="text-end">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="penjualanTableBody">
-
-                </tbody>
+                <tbody id="penjualanTableBody"></tbody>
               </table>
             </div>
           </div>
-
 
           <div class="sales-analytics-carousel mt-1">
             <div class="d-flex align-items-center justify-content-between mb-2">
@@ -749,26 +738,20 @@
                 <span class="small fw-bold text-dark">
                   <i class="bi bi-bar-chart-line-fill me-1 text-warning"></i>Analitik Penjualan
                 </span>
-                <span class="badge rounded-pill bg-light text-secondary border d-lg-none" id="salesCarouselCounter"
-                  style="font-size: 0.7rem;">1 / 2</span>
+                <span class="badge rounded-pill bg-light text-secondary border d-lg-none" id="salesCarouselCounter" style="font-size: 0.7rem;">1 / 2</span>
               </div>
 
-
               <div class="d-flex align-items-center gap-1 d-lg-none">
-                <button type="button" class="btn-scroll-chart" id="btnScrollChartLeft" title="Grafik Sebelumnya"
-                  aria-label="Grafik Sebelumnya">
+                <button type="button" class="btn-scroll-chart" id="btnScrollChartLeft" title="Grafik Sebelumnya" aria-label="Grafik Sebelumnya">
                   <i class="bi bi-chevron-left"></i>
                 </button>
-                <button type="button" class="btn-scroll-chart" id="btnScrollChartRight" title="Grafik Berikutnya"
-                  aria-label="Grafik Berikutnya">
+                <button type="button" class="btn-scroll-chart" id="btnScrollChartRight" title="Grafik Berikutnya" aria-label="Grafik Berikutnya">
                   <i class="bi bi-chevron-right"></i>
                 </button>
               </div>
             </div>
 
-
             <div class="sales-carousel-track" id="salesChartsScrollTrack">
-
               <div class="orion-card sales-carousel-slide">
                 <div class="card-head">
                   <div>
@@ -785,11 +768,10 @@
                 </div>
               </div>
 
-
               <div class="orion-card sales-carousel-slide">
                 <div class="card-head">
                   <div>
-                    <h5 class="card-title-sm mb-0">Performa Item & Pembayaran</h5>
+                    <h5 class="card-title-sm mb-0">Performa Item &amp; Pembayaran</h5>
                     <small class="text-muted" style="font-size: 0.74rem;">Berdasarkan volume transaksi tercatat</small>
                   </div>
                   <select class="orion-select" id="salesSecondChartSelect">
@@ -803,7 +785,6 @@
               </div>
             </div>
 
-
             <div class="sales-carousel-dots d-lg-none" id="salesCarouselDots">
               <button type="button" class="sales-dot-btn active" data-slide="0" aria-label="Grafik 1"></button>
               <button type="button" class="sales-dot-btn" data-slide="1" aria-label="Grafik 2"></button>
@@ -811,30 +792,24 @@
           </div>
         </section>
 
-
-
+        <!-- PAGE: PEMBELIAN -->
         <section class="spa-page" id="page-pembelian">
           <div class="page-header-row">
             <div>
-              <h1 class="page-title">Pembelian & Restock Supplier</h1>
-              <p class="page-subtitle">Kelola Purchase Order (PO), lacak pengiriman pemasok, dan tambah stok gudang
-                otomatis saat barang tiba.</p>
+              <h1 class="page-title">Pembelian &amp; Restock Supplier</h1>
+              <p class="page-subtitle">Kelola Purchase Order (PO), lacak pengiriman pemasok, dan tambah stok gudang otomatis saat barang tiba.</p>
             </div>
 
             <div class="toolbar-controls-wrap">
-
               <div class="orion-mini-search d-none d-md-flex">
-                <input type="text" id="searchPembelianInput" placeholder="Cari no. PO / supplier..."
-                  autocomplete="off" />
+                <input type="text" id="searchPembelianInput" placeholder="Cari no. PO / supplier..." autocomplete="off" />
                 <button type="button" id="btnSearchPembelian" title="Cari PO" aria-label="Cari PO">
                   <i class="bi bi-search"></i>
                 </button>
               </div>
 
-
               <div class="po-action-group">
-                <button type="button" class="btn-export-csv" id="btnExportPembelianCsv"
-                  title="Unduh Laporan Pembelian CSV">
+                <button type="button" class="btn-export-csv" id="btnExportPembelianCsv" title="Unduh Laporan Pembelian CSV">
                   <i class="bi bi-download"></i>
                   <span>Export</span>
                 </button>
@@ -847,11 +822,9 @@
             </div>
           </div>
 
-
           <div class="row g-2 g-sm-3 mb-3">
             <div class="col-6 col-xl-3">
-              <div class="orion-card po-kpi-card h-100 active" data-po-filter="ALL" role="button"
-                title="Tampilkan semua PO">
+              <div class="orion-card po-kpi-card h-100 active" data-po-filter="ALL" role="button" title="Tampilkan semua PO">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Total Belanja PO</span>
                   <span class="kpi-icon-badge badge-purple"><i class="bi bi-bag-plus-fill"></i></span>
@@ -862,8 +835,7 @@
             </div>
 
             <div class="col-6 col-xl-3">
-              <div class="orion-card po-kpi-card h-100" data-po-filter="Dalam Perjalanan" role="button"
-                title="Filter PO yang sedang dikirim">
+              <div class="orion-card po-kpi-card h-100" data-po-filter="Dalam Perjalanan" role="button" title="Filter PO yang sedang dikirim">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Dalam Perjalanan</span>
                   <span class="kpi-icon-badge badge-cyan"><i class="bi bi-truck"></i></span>
@@ -874,8 +846,7 @@
             </div>
 
             <div class="col-6 col-xl-3">
-              <div class="orion-card po-kpi-card h-100" data-po-filter="Diterima" role="button"
-                title="Filter PO yang sudah masuk gudang">
+              <div class="orion-card po-kpi-card h-100" data-po-filter="Diterima" role="button" title="Filter PO yang sudah masuk gudang">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Sudah Diterima</span>
                   <span class="kpi-icon-badge badge-green"><i class="bi bi-box-seam-fill"></i></span>
@@ -886,8 +857,7 @@
             </div>
 
             <div class="col-6 col-xl-3">
-              <div class="orion-card po-kpi-card h-100" data-po-filter="UNPAID" role="button"
-                title="Filter tagihan supplier belum lunas">
+              <div class="orion-card po-kpi-card h-100" data-po-filter="UNPAID" role="button" title="Filter tagihan supplier belum lunas">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Tagihan Tempo</span>
                   <span class="kpi-icon-badge badge-coral"><i class="bi bi-receipt"></i></span>
@@ -914,13 +884,11 @@
             </div>
           </div>
 
-
           <div class="orion-card mb-3">
             <div class="card-head flex-wrap gap-2">
               <div>
                 <h5 class="card-title-sm mb-0">Daftar Purchase Order (PO)</h5>
-                <small class="text-muted" style="font-size: 0.74rem;">Klik baris PO untuk melihat rincian, konfirmasi
-                  barang tiba, atau salin ke supplier</small>
+                <small class="text-muted" style="font-size: 0.74rem;">Klik baris PO untuk melihat rincian, konfirmasi barang tiba, atau salin ke supplier</small>
               </div>
               <div class="po-filter-group">
                 <select class="orion-select" id="filterStatusPembelian">
@@ -943,7 +911,7 @@
                 <thead>
                   <tr>
                     <th>No. PO</th>
-                    <th>Supplier & ETA</th>
+                    <th>Supplier &amp; ETA</th>
                     <th>Item Restock</th>
                     <th>Total Tagihan</th>
                     <th>Pembayaran</th>
@@ -951,44 +919,36 @@
                     <th class="text-end">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="pembelianTableBody">
-
-                </tbody>
+                <tbody id="pembelianTableBody"></tbody>
               </table>
             </div>
           </div>
-
 
           <div class="sales-analytics-carousel mt-1">
             <div class="d-flex align-items-center justify-content-between mb-2">
               <div class="d-flex align-items-center gap-2">
                 <span class="small fw-bold text-dark">
-                  <i class="bi bi-pie-chart-fill me-1 text-warning"></i>Analitik Pembelian & Supplier
+                  <i class="bi bi-pie-chart-fill me-1 text-warning"></i>Analitik Pembelian &amp; Supplier
                 </span>
-                <span class="badge rounded-pill bg-light text-secondary border d-lg-none" id="poCarouselCounter"
-                  style="font-size: 0.7rem;">1 / 2</span>
+                <span class="badge rounded-pill bg-light text-secondary border d-lg-none" id="poCarouselCounter" style="font-size: 0.7rem;">1 / 2</span>
               </div>
 
               <div class="d-flex align-items-center gap-1 d-lg-none">
-                <button type="button" class="btn-scroll-chart" id="btnScrollPoLeft" title="Grafik Sebelumnya"
-                  aria-label="Grafik Sebelumnya">
+                <button type="button" class="btn-scroll-chart" id="btnScrollPoLeft" title="Grafik Sebelumnya" aria-label="Grafik Sebelumnya">
                   <i class="bi bi-chevron-left"></i>
                 </button>
-                <button type="button" class="btn-scroll-chart" id="btnScrollPoRight" title="Grafik Berikutnya"
-                  aria-label="Grafik Berikutnya">
+                <button type="button" class="btn-scroll-chart" id="btnScrollPoRight" title="Grafik Berikutnya" aria-label="Grafik Berikutnya">
                   <i class="bi bi-chevron-right"></i>
                 </button>
               </div>
             </div>
 
             <div class="sales-carousel-track" id="poChartsScrollTrack">
-
               <div class="orion-card sales-carousel-slide">
                 <div class="card-head">
                   <div>
                     <h5 class="card-title-sm mb-0">Tren Pengeluaran Pembelian</h5>
-                    <small class="text-muted" style="font-size: 0.74rem;">Total nilai PO berdasarkan tanggal
-                      transaksi</small>
+                    <small class="text-muted" style="font-size: 0.74rem;">Total nilai PO berdasarkan tanggal transaksi</small>
                   </div>
                   <select class="orion-select" id="poSpendChartSelect">
                     <option value="recent" selected>PO Terbaru</option>
@@ -1000,13 +960,11 @@
                 </div>
               </div>
 
-
               <div class="orion-card sales-carousel-slide">
                 <div class="card-head">
                   <div>
                     <h5 class="card-title-sm mb-0">Alokasi Belanja Supplier</h5>
-                    <small class="text-muted" style="font-size: 0.74rem;">Pemasok dengan kontribusi stok
-                      terbesar</small>
+                    <small class="text-muted" style="font-size: 0.74rem;">Pemasok dengan kontribusi stok terbesar</small>
                   </div>
                   <select class="orion-select" id="poSupplierChartSelect">
                     <option value="supplier" selected>Per Supplier</option>
@@ -1026,19 +984,15 @@
           </div>
         </section>
 
-
-
-
+        <!-- PAGE: STOK -->
         <section class="spa-page" id="page-stok">
           <div class="page-header-row">
             <div>
-              <h1 class="page-title">Monitoring & Estimasi Stok</h1>
-              <p class="page-subtitle">Klik kartu ringkasan untuk menyaring cepat atau ubah jumlah stok secara langsung.
-              </p>
+              <h1 class="page-title">Monitoring &amp; Estimasi Stok</h1>
+              <p class="page-subtitle">Klik kartu ringkasan untuk menyaring cepat atau ubah jumlah stok secara langsung.</p>
             </div>
 
             <div class="toolbar-controls-wrap">
-
               <div class="orion-mini-search">
                 <input type="text" id="searchStokInput" placeholder="Cari produk / SKU..." autocomplete="off" />
                 <button type="button" id="btnSearchStok" title="Cari Stok" aria-label="Cari Stok">
@@ -1054,7 +1008,6 @@
                   <option value="OVER">Stok Berlebih</option>
                 </select>
 
-
                 <div class="view-segmented-toggle" role="group" aria-label="Mode Tampilan Stok">
                   <button type="button" class="seg-btn active" id="btnStokTableMode" title="Tampilan Tabel Padat">
                     <i class="bi bi-check2 seg-check"></i>
@@ -1069,11 +1022,9 @@
             </div>
           </div>
 
-
           <div class="row g-2 g-sm-3 mb-3">
             <div class="col-6 col-md-4">
-              <div class="orion-card stok-kpi-filter h-100 active" data-stok-filter="ALL" role="button"
-                title="Tampilkan semua stok">
+              <div class="orion-card stok-kpi-filter h-100 active" data-stok-filter="ALL" role="button" title="Tampilkan semua stok">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Total Unit Fisik</span>
                   <span class="kpi-icon-badge badge-purple"><i class="bi bi-boxes"></i></span>
@@ -1084,8 +1035,7 @@
             </div>
 
             <div class="col-6 col-md-4">
-              <div class="orion-card stok-kpi-filter h-100" data-stok-filter="LOW" role="button"
-                title="Klik untuk melihat produk yang perlu restock">
+              <div class="orion-card stok-kpi-filter h-100" data-stok-filter="LOW" role="button" title="Klik untuk melihat produk yang perlu restock">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Perlu Restock</span>
                   <span class="badge rounded-pill bg-danger-subtle text-danger stok-filter-pill">Filter</span>
@@ -1096,8 +1046,7 @@
             </div>
 
             <div class="col-12 col-md-4">
-              <div class="orion-card stok-kpi-filter stok-kpi-wide h-100" data-stok-filter="IDEAL" role="button"
-                title="Klik untuk melihat produk dengan stok aman">
+              <div class="orion-card stok-kpi-filter stok-kpi-wide h-100" data-stok-filter="IDEAL" role="button" title="Klik untuk melihat produk dengan stok aman">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Estimasi Nilai Aset Stok</span>
                   <span class="kpi-icon-badge badge-green"><i class="bi bi-cash-coin"></i></span>
@@ -1111,8 +1060,7 @@
           <div class="orion-card mb-3 d-none" id="stokUrgentBanner">
             <div class="d-flex align-items-center justify-content-between mb-2">
               <div class="d-flex align-items-center gap-2">
-                <span class="badge rounded-pill bg-danger"><i class="bi bi-exclamation-triangle-fill me-1"></i>Prioritas
-                  Restock</span>
+                <span class="badge rounded-pill bg-danger"><i class="bi bi-exclamation-triangle-fill me-1"></i>Prioritas Restock</span>
                 <span class="small text-muted" id="stokUrgentSubtitle">Produk menipis yang perlu segera ditambah</span>
               </div>
               <button type="button" class="btn-set-ideal" id="btnRestockAllUrgent">
@@ -1122,31 +1070,24 @@
             <div class="urgent-restock-scroll" id="stokUrgentList"></div>
           </div>
 
-
           <div id="stokListContainer"></div>
         </section>
 
-
-
-
+        <!-- PAGE: RIWAYAT TRANSAKSI -->
         <section class="spa-page" id="page-riwayat-transaksi">
           <div class="page-header-row">
             <div>
-              <h1 class="page-title">Riwayat Transaksi & Arus Kas</h1>
-              <p class="page-subtitle">Log terpadu seluruh pemasukan penjualan, pengeluaran PO supplier, dan biaya
-                operasional.</p>
+              <h1 class="page-title">Riwayat Transaksi &amp; Arus Kas</h1>
+              <p class="page-subtitle">Log terpadu seluruh pemasukan penjualan, pengeluaran PO supplier, dan biaya operasional.</p>
             </div>
 
             <div class="toolbar-controls-wrap">
-
               <div class="orion-mini-search d-none d-md-flex">
-                <input type="text" id="searchRiwayatInput" placeholder="Cari ID, pelanggan, supplier..."
-                  autocomplete="off" />
+                <input type="text" id="searchRiwayatInput" placeholder="Cari ID, pelanggan, supplier..." autocomplete="off" />
                 <button type="button" id="btnSearchRiwayat" title="Cari Riwayat" aria-label="Cari Riwayat">
                   <i class="bi bi-search"></i>
                 </button>
               </div>
-
 
               <div class="riwayat-action-group">
                 <button type="button" class="btn-export-csv" id="btnExportRiwayatCsv" title="Unduh Buku Besar CSV">
@@ -1162,11 +1103,9 @@
             </div>
           </div>
 
-
           <div class="row g-2 g-sm-3 mb-3">
             <div class="col-6 col-xl-3">
-              <div class="orion-card riwayat-kpi-card h-100" data-riwayat-filter="MASUK" role="button"
-                title="Tampilkan transaksi masuk">
+              <div class="orion-card riwayat-kpi-card h-100" data-riwayat-filter="MASUK" role="button" title="Tampilkan transaksi masuk">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Total Pemasukan</span>
                   <span class="kpi-icon-badge badge-green"><i class="bi bi-arrow-down-left-circle-fill"></i></span>
@@ -1177,8 +1116,7 @@
             </div>
 
             <div class="col-6 col-xl-3">
-              <div class="orion-card riwayat-kpi-card h-100" data-riwayat-filter="KELUAR" role="button"
-                title="Tampilkan transaksi keluar">
+              <div class="orion-card riwayat-kpi-card h-100" data-riwayat-filter="KELUAR" role="button" title="Tampilkan transaksi keluar">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Total Pengeluaran</span>
                   <span class="kpi-icon-badge badge-coral"><i class="bi bi-arrow-up-right-circle-fill"></i></span>
@@ -1189,8 +1127,7 @@
             </div>
 
             <div class="col-6 col-xl-3">
-              <div class="orion-card riwayat-kpi-card h-100 active" data-riwayat-filter="ALL" role="button"
-                title="Tampilkan semua mutasi">
+              <div class="orion-card riwayat-kpi-card h-100 active" data-riwayat-filter="ALL" role="button" title="Tampilkan semua mutasi">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Selisih Arus Kas</span>
                   <span class="kpi-icon-badge badge-purple"><i class="bi bi-wallet2"></i></span>
@@ -1201,8 +1138,7 @@
             </div>
 
             <div class="col-6 col-xl-3">
-              <div class="orion-card riwayat-kpi-card h-100" data-riwayat-filter="PENDING" role="button"
-                title="Tampilkan transaksi tempo / belum lunas">
+              <div class="orion-card riwayat-kpi-card h-100" data-riwayat-filter="PENDING" role="button" title="Tampilkan transaksi tempo / belum lunas">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Belum Lunas / Tempo</span>
                   <span class="kpi-icon-badge badge-pink"><i class="bi bi-hourglass-split"></i></span>
@@ -1213,13 +1149,11 @@
             </div>
           </div>
 
-
           <div class="orion-card mb-3">
             <div class="card-head flex-wrap gap-2">
               <div>
                 <h5 class="card-title-sm mb-0">Log Mutasi Transaksi</h5>
-                <small class="text-muted" style="font-size: 0.74rem;">Otomatis tersinkron dari Penjualan & Pembelian •
-                  Klik baris untuk bukti audit</small>
+                <small class="text-muted" style="font-size: 0.74rem;">Otomatis tersinkron dari Penjualan &amp; Pembelian • Klik baris untuk bukti audit</small>
               </div>
 
               <div class="riwayat-filter-group">
@@ -1251,8 +1185,8 @@
               <table class="table orion-table align-middle mb-0" id="riwayatTable">
                 <thead>
                   <tr>
-                    <th>ID & Waktu</th>
-                    <th>Jenis & Pihak</th>
+                    <th>ID &amp; Waktu</th>
+                    <th>Jenis &amp; Pihak</th>
                     <th>Keterangan</th>
                     <th>Metode</th>
                     <th>Status</th>
@@ -1260,42 +1194,35 @@
                     <th class="text-end">Bukti</th>
                   </tr>
                 </thead>
-                <tbody id="riwayatTableBody">
-
-                </tbody>
+                <tbody id="riwayatTableBody"></tbody>
               </table>
             </div>
           </div>
-
 
           <div class="sales-analytics-carousel mt-1">
             <div class="d-flex align-items-center justify-content-between mb-2">
               <div class="d-flex align-items-center gap-2">
                 <span class="small fw-bold text-dark">
-                  <i class="bi bi-bar-chart-steps me-1 text-warning"></i>Analitik Arus Kas & Metode
+                  <i class="bi bi-bar-chart-steps me-1 text-warning"></i>Analitik Arus Kas &amp; Metode
                 </span>
-                <span class="badge rounded-pill bg-light text-secondary border d-lg-none" id="riwayatCarouselCounter"
-                  style="font-size: 0.7rem;">1 / 2</span>
+                <span class="badge rounded-pill bg-light text-secondary border d-lg-none" id="riwayatCarouselCounter" style="font-size: 0.7rem;">1 / 2</span>
               </div>
 
               <div class="d-flex align-items-center gap-1 d-lg-none">
-                <button type="button" class="btn-scroll-chart" id="btnScrollRiwayatLeft" title="Grafik Sebelumnya"
-                  aria-label="Grafik Sebelumnya">
+                <button type="button" class="btn-scroll-chart" id="btnScrollRiwayatLeft" title="Grafik Sebelumnya" aria-label="Grafik Sebelumnya">
                   <i class="bi bi-chevron-left"></i>
                 </button>
-                <button type="button" class="btn-scroll-chart" id="btnScrollRiwayatRight" title="Grafik Berikutnya"
-                  aria-label="Grafik Berikutnya">
+                <button type="button" class="btn-scroll-chart" id="btnScrollRiwayatRight" title="Grafik Berikutnya" aria-label="Grafik Berikutnya">
                   <i class="bi bi-chevron-right"></i>
                 </button>
               </div>
             </div>
 
             <div class="sales-carousel-track" id="riwayatChartsScrollTrack">
-
               <div class="orion-card sales-carousel-slide">
                 <div class="card-head">
                   <div>
-                    <h5 class="card-title-sm mb-0">Perbandingan Pemasukan & Pengeluaran</h5>
+                    <h5 class="card-title-sm mb-0">Perbandingan Pemasukan &amp; Pengeluaran</h5>
                     <small class="text-muted" style="font-size: 0.74rem;">Akumulasi arus kas masuk vs keluar</small>
                   </div>
                   <select class="orion-select" id="riwayatFlowChartSelect">
@@ -1307,7 +1234,6 @@
                   <canvas id="riwayatCashflowChart"></canvas>
                 </div>
               </div>
-
 
               <div class="orion-card sales-carousel-slide">
                 <div class="card-head">
@@ -1333,19 +1259,15 @@
           </div>
         </section>
 
-
-
-
+        <!-- PAGE: STOCK OPNAME -->
         <section class="spa-page" id="page-stock-opname">
           <div class="page-header-row">
             <div>
-              <h1 class="page-title">Stock Opname & Audit Fisik</h1>
-              <p class="page-subtitle">Cocokkan jumlah stok fisik gudang dengan catatan sistem Orion dan simpan berita
-                acara penyesuaian.</p>
+              <h1 class="page-title">Stock Opname &amp; Audit Fisik</h1>
+              <p class="page-subtitle">Cocokkan jumlah stok fisik gudang dengan catatan sistem Orion dan simpan berita acara penyesuaian.</p>
             </div>
 
             <div class="toolbar-controls-wrap">
-
               <div class="orion-mini-search d-none d-md-flex">
                 <input type="text" id="searchOpnameInput" placeholder="Cari produk / SKU..." autocomplete="off" />
                 <button type="button" id="btnSearchOpname" title="Cari Produk Opname" aria-label="Cari Produk Opname">
@@ -1353,33 +1275,28 @@
                 </button>
               </div>
 
-
               <div class="opname-action-group">
-                <button type="button" class="btn-export-csv" id="btnResetOpnameDraft"
-                  title="Samakan semua stok fisik dengan stok sistem">
+                <button type="button" class="btn-export-csv" id="btnResetOpnameDraft" title="Samakan semua stok fisik dengan stok sistem">
                   <i class="bi bi-arrow-repeat"></i>
                   <span>Reset</span>
                 </button>
 
-                <button type="button" class="btn-export-csv" id="btnExportOpnameCsv"
-                  title="Unduh Laporan Stock Opname CSV">
+                <button type="button" class="btn-export-csv" id="btnExportOpnameCsv" title="Unduh Laporan Stock Opname CSV">
                   <i class="bi bi-download"></i>
                   <span>Export</span>
                 </button>
 
                 <button type="button" class="btn-share-primary" id="btnSimpanOpname">
                   <i class="bi bi-check2-all"></i>
-                  <span>Simpan Opname</span>
+                  <span>Simpan &amp; Sesuaikan</span>
                 </button>
               </div>
             </div>
           </div>
 
-
           <div class="row g-2 g-sm-3 mb-3">
             <div class="col-6 col-xl-3">
-              <div class="orion-card opname-kpi-card h-100 active" data-opname-filter="ALL" role="button"
-                title="Tampilkan semua produk">
+              <div class="orion-card opname-kpi-card h-100 active" data-opname-filter="ALL" role="button" title="Tampilkan semua produk">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Total SKU Diaudit</span>
                   <span class="kpi-icon-badge badge-purple"><i class="bi bi-clipboard-check"></i></span>
@@ -1390,8 +1307,7 @@
             </div>
 
             <div class="col-6 col-xl-3">
-              <div class="orion-card opname-kpi-card h-100" data-opname-filter="MATCH" role="button"
-                title="Filter produk dengan stok sesuai">
+              <div class="orion-card opname-kpi-card h-100" data-opname-filter="MATCH" role="button" title="Filter produk dengan stok sesuai">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Stok Sesuai</span>
                   <span class="kpi-icon-badge badge-green"><i class="bi bi-check-circle-fill"></i></span>
@@ -1402,8 +1318,7 @@
             </div>
 
             <div class="col-6 col-xl-3">
-              <div class="orion-card opname-kpi-card h-100" data-opname-filter="DIFF" role="button"
-                title="Filter produk yang memiliki selisih">
+              <div class="orion-card opname-kpi-card h-100" data-opname-filter="DIFF" role="button" title="Filter produk yang memiliki selisih">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Terdapat Selisih</span>
                   <span class="kpi-icon-badge badge-coral"><i class="bi bi-exclamation-triangle-fill"></i></span>
@@ -1414,8 +1329,7 @@
             </div>
 
             <div class="col-6 col-xl-3">
-              <div class="orion-card opname-kpi-card h-100" data-opname-filter="DIFF" role="button"
-                title="Estimasi nilai selisih aset">
+              <div class="orion-card opname-kpi-card h-100" data-opname-filter="DIFF" role="button" title="Estimasi nilai selisih aset">
                 <div class="d-flex justify-content-between align-items-start gap-1 mb-1">
                   <span class="kpi-label">Nilai Selisih Aset</span>
                   <span class="kpi-icon-badge badge-cyan"><i class="bi bi-calculator-fill"></i></span>
@@ -1426,13 +1340,11 @@
             </div>
           </div>
 
-
           <div class="orion-card mb-3">
             <div class="card-head flex-wrap gap-2">
               <div>
                 <h5 class="card-title-sm mb-0">Lembar Kerja Stock Opname</h5>
-                <small class="text-muted" style="font-size: 0.74rem;">Ubah angka <strong>Stok Fisik</strong> sesuai
-                  hitungan gudang, lalu klik <strong>Simpan Opname</strong> untuk memperbarui stok</small>
+                <small class="text-muted" style="font-size: 0.74rem;">Ubah angka <strong>Stok Fisik</strong> sesuai hitungan gudang, lalu klik <strong>Simpan Opname</strong> untuk memperbarui stok</small>
               </div>
 
               <div class="opname-filter-group">
@@ -1458,7 +1370,7 @@
               <table class="table orion-table align-middle mb-0" id="opnameTable">
                 <thead>
                   <tr>
-                    <th>Produk & SKU</th>
+                    <th>Produk &amp; SKU</th>
                     <th class="text-center">Stok Sistem</th>
                     <th class="text-center">Stok Fisik</th>
                     <th class="text-center">Selisih</th>
@@ -1466,13 +1378,10 @@
                     <th>Catatan / Penyebab</th>
                   </tr>
                 </thead>
-                <tbody id="opnameTableBody">
-
-                </tbody>
+                <tbody id="opnameTableBody"></tbody>
               </table>
             </div>
           </div>
-
 
           <div class="orion-card">
             <div class="card-head flex-wrap gap-2">
@@ -1480,8 +1389,7 @@
                 <h5 class="card-title-sm mb-0">
                   <i class="bi bi-clock-history me-1 text-warning"></i>Riwayat Berita Acara Stock Opname
                 </h5>
-                <small class="text-muted" style="font-size: 0.74rem;">Catatan audit stok yang telah disinkronkan ke
-                  inventori Orion</small>
+                <small class="text-muted" style="font-size: 0.74rem;">Catatan audit stok yang telah disinkronkan ke inventori Orion</small>
               </div>
             </div>
 
@@ -1489,7 +1397,7 @@
               <table class="table orion-table align-middle mb-0" id="opnameHistoryTable">
                 <thead>
                   <tr>
-                    <th>No. Audit & Waktu</th>
+                    <th>No. Audit &amp; Waktu</th>
                     <th>Petugas</th>
                     <th>SKU Diaudit</th>
                     <th>Penyesuaian</th>
@@ -1497,9 +1405,7 @@
                     <th class="text-end">Detail</th>
                   </tr>
                 </thead>
-                <tbody id="opnameHistoryBody">
-
-                </tbody>
+                <tbody id="opnameHistoryBody"></tbody>
               </table>
             </div>
           </div>
@@ -1508,7 +1414,7 @@
       </main>
     </div>
 
-
+    <!-- BOTTOM NAV MOBILE -->
     <nav class="orion-bottom-nav d-lg-none" id="orionBottomNav" aria-label="Navigasi Bawah HP">
       <button class="bottom-nav-item active" data-nav="dashboard">
         <i class="bi bi-speedometer2"></i>
@@ -1534,15 +1440,14 @@
     </nav>
   </div>
 
-  <div class="offcanvas offcanvas-start orion-mobile-drawer d-lg-none" tabindex="-1" id="mobileMenuDrawer"
-    aria-labelledby="mobileMenuDrawerLabel">
+  <!-- MOBILE MENU DRAWER -->
+  <div class="offcanvas offcanvas-start orion-mobile-drawer d-lg-none" tabindex="-1" id="mobileMenuDrawer" aria-labelledby="mobileMenuDrawerLabel">
     <div class="offcanvas-header border-bottom">
       <div class="d-flex align-items-center gap-2">
         <img src="assets/Logo.png" alt="Orion Logo" class="brand-icon" />
         <div>
-          <h5 class="offcanvas-title fw-bold text-dark mb-0" id="mobileMenuDrawerLabel" style="font-size: 1.05rem;">
-            Orion Menu</h5>
-          <small class="text-muted" style="font-size: 0.72rem;">Navigasi Lengkap & Operasional</small>
+          <h5 class="offcanvas-title fw-bold text-dark mb-0" id="mobileMenuDrawerLabel" style="font-size: 1.05rem;">Orion Menu</h5>
+          <small class="text-muted" style="font-size: 0.72rem;">Navigasi Lengkap &amp; Operasional</small>
         </div>
       </div>
       <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
@@ -1550,31 +1455,24 @@
 
     <div class="offcanvas-body d-flex flex-column justify-content-between p-3">
       <div>
-
-        <div class="menu-label px-2 mb-1">OPERASIONAL & AUDIT</div>
+        <div class="menu-label px-2 mb-1">OPERASIONAL &amp; AUDIT</div>
         <div class="d-flex flex-column gap-1 mb-4">
-          <button type="button" class="nav-item-btn mobile-drawer-link" data-nav="riwayat-transaksi"
-            data-bs-dismiss="offcanvas">
+          <button type="button" class="nav-item-btn mobile-drawer-link" data-nav="riwayat-transaksi" data-bs-dismiss="offcanvas">
             <i class="bi bi-clock-history"></i>
             <span>Riwayat Transaksi</span>
-            <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis ms-auto"
-              style="font-size: 0.68rem;">Arus Kas</span>
+            <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis ms-auto" style="font-size: 0.68rem;">Arus Kas</span>
           </button>
 
-          <button type="button" class="nav-item-btn mobile-drawer-link" data-nav="stock-opname"
-            data-bs-dismiss="offcanvas">
+          <button type="button" class="nav-item-btn mobile-drawer-link" data-nav="stock-opname" data-bs-dismiss="offcanvas">
             <i class="bi bi-clipboard-check"></i>
             <span>Stock Opname</span>
-            <span class="badge rounded-pill bg-primary-subtle text-primary ms-auto" style="font-size: 0.68rem;">Audit
-              Fisik</span>
+            <span class="badge rounded-pill bg-primary-subtle text-primary ms-auto" style="font-size: 0.68rem;">Audit Fisik</span>
           </button>
         </div>
 
-
         <div class="menu-label px-2 mb-1">MENU UTAMA</div>
         <div class="d-flex flex-column gap-1">
-          <button type="button" class="nav-item-btn mobile-drawer-link" data-nav="dashboard"
-            data-bs-dismiss="offcanvas">
+          <button type="button" class="nav-item-btn mobile-drawer-link" data-nav="dashboard" data-bs-dismiss="offcanvas">
             <i class="bi bi-speedometer2"></i>
             <span>Dashboard</span>
           </button>
@@ -1582,13 +1480,11 @@
             <i class="bi bi-box-seam"></i>
             <span>Produk</span>
           </button>
-          <button type="button" class="nav-item-btn mobile-drawer-link" data-nav="penjualan"
-            data-bs-dismiss="offcanvas">
+          <button type="button" class="nav-item-btn mobile-drawer-link" data-nav="penjualan" data-bs-dismiss="offcanvas">
             <i class="bi bi-cash-coin"></i>
             <span>Penjualan</span>
           </button>
-          <button type="button" class="nav-item-btn mobile-drawer-link" data-nav="pembelian"
-            data-bs-dismiss="offcanvas">
+          <button type="button" class="nav-item-btn mobile-drawer-link" data-nav="pembelian" data-bs-dismiss="offcanvas">
             <i class="bi bi-truck"></i>
             <span>Pembelian</span>
           </button>
@@ -1605,97 +1501,90 @@
     </div>
   </div>
 
+  <!-- MODAL: TAMBAH / EDIT PRODUK -->
+<div class="modal fade orion-modal" id="modalTambahProduk" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header assistant-modal-header">
+        <div class="d-flex align-items-center gap-2">
+          <span class="assistant-avatar">
+            <i class="bi bi-box-seam"></i>
+          </span>
+          <div>
+            <h5 class="modal-title fw-bold text-white mb-0" id="modalProdukTitle" style="font-size: 0.98rem;">Tambah Produk Baru</h5>
+            <div class="text-white-50" id="modalProdukSubtitle" style="font-size: 0.74rem;">Lengkapi foto, nama, harga &amp; detail produk</div>
+          </div>
+        </div>
+        <button type="button" class="btn-close-assistant" data-bs-dismiss="modal" aria-label="Tutup">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
 
+      <form id="formTambahProduk">
+        <!-- Penanda tersembunyi: kosong = mode Tambah, terisi = mode Edit -->
+        <input type="hidden" id="inputProdukEditId" value="" />
 
-  <div class="modal fade orion-modal" id="modalTambahProduk" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header assistant-modal-header">
-          <div class="d-flex align-items-center gap-2">
-            <span class="assistant-avatar">
-              <i class="bi bi-box-seam"></i>
-            </span>
-            <div>
-              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;">Tambah Produk Baru</h5>
-              <div class="text-white-50" style="font-size: 0.74rem;">Lengkapi foto, nama, harga & detail produk</div>
+        <div class="modal-body p-4">
+          <div class="d-flex align-items-center gap-3 mb-3 p-3 rounded-4 border bg-light">
+            <div class="product-upload-preview" id="produkPhotoPreview">
+              <i class="bi bi-camera text-muted fs-4"></i>
+            </div>
+            <div class="flex-grow-1">
+              <label class="form-label small fw-bold mb-1">Foto Produk <span class="text-muted fw-normal">(Opsional)</span></label>
+              <input type="file" class="form-control form-control-sm rounded-3" id="inputProdukFoto" accept="image/*" />
+              <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">Otomatis dikompresi agar ringan &amp; tersimpan.</small>
             </div>
           </div>
-          <button type="button" class="btn-close-assistant" data-bs-dismiss="modal" aria-label="Tutup">
-            <i class="bi bi-x-lg"></i>
-          </button>
+
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Nama Produk *</label>
+              <input type="text" class="form-control rounded-3" id="inputProdukNama" placeholder="Contoh: Es Kopi Susu Aren 1L" required />
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Kode SKU *</label>
+              <input type="text" class="form-control rounded-3" id="inputProdukSku" placeholder="ORN-005" required />
+              <div class="invalid-feedback" style="font-size: 0.72rem;">
+                Kode SKU ini sudah dipakai produk lain!
+              </div>
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Kategori</label>
+              <select class="form-select rounded-3" id="inputProdukKategori">
+                <option value="Minuman">Minuman</option>
+                <option value="Makanan">Makanan</option>
+                <option value="Merchandise">Merchandise</option>
+                <option value="Alat Seduh">Alat Seduh</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Harga Jual (Rp) *</label>
+              <input type="number" class="form-control rounded-3" id="inputProdukHarga" placeholder="95000" min="0" required />
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold" id="labelProdukStok">Stok Awal *</label>
+              <input type="number" class="form-control rounded-3" id="inputProdukStok" placeholder="50" min="0" required />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Catatan / Varian <span class="text-muted fw-normal">(Opsional)</span></label>
+              <input type="text" class="form-control rounded-3" id="inputProdukCatatan" placeholder="Contoh: Kemasan botol kaca / Medium Roast" />
+            </div>
+          </div>
         </div>
 
-        <form id="formTambahProduk">
-          <div class="modal-body p-4">
-
-            <div class="d-flex align-items-center gap-3 mb-3 p-3 rounded-4 border bg-light">
-              <div class="product-upload-preview" id="produkPhotoPreview">
-                <i class="bi bi-camera text-muted fs-4"></i>
-              </div>
-              <div class="flex-grow-1">
-                <label class="form-label small fw-bold mb-1">Foto Produk <span
-                    class="text-muted fw-normal">(Opsional)</span></label>
-                <input type="file" class="form-control form-control-sm rounded-3" id="inputProdukFoto"
-                  accept="image/*" />
-                <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">Otomatis dikompresi agar ringan &
-                  tersimpan.</small>
-              </div>
-            </div>
-
-            <div class="row g-3">
-              <div class="col-12">
-                <label class="form-label small fw-semibold">Nama Produk *</label>
-                <input type="text" class="form-control rounded-3" id="inputProdukNama"
-                  placeholder="Contoh: Es Kopi Susu Aren 1L" required />
-              </div>
-              <div class="col-6">
-                <label class="form-label small fw-semibold">Kode SKU *</label>
-                <input type="text" class="form-control rounded-3" id="inputProdukSku" placeholder="ORN-005" required />
-                <div class="invalid-feedback" style="font-size: 0.72rem;">
-                  Kode SKU ini sudah dipakai produk lain!
-                </div>
-              </div>
-              <div class="col-6">
-                <label class="form-label small fw-semibold">Kategori</label>
-                <select class="form-select rounded-3" id="inputProdukKategori">
-                  <option value="Minuman">Minuman</option>
-                  <option value="Makanan">Makanan</option>
-                  <option value="Merchandise">Merchandise</option>
-                  <option value="Alat Seduh">Alat Seduh</option>
-                </select>
-              </div>
-              <div class="col-6">
-                <label class="form-label small fw-semibold">Harga Jual (Rp) *</label>
-                <input type="number" class="form-control rounded-3" id="inputProdukHarga" placeholder="95000" min="0"
-                  required />
-              </div>
-              <div class="col-6">
-                <label class="form-label small fw-semibold">Stok Awal *</label>
-                <input type="number" class="form-control rounded-3" id="inputProdukStok" placeholder="50" min="0"
-                  required />
-              </div>
-              <div class="col-12">
-                <label class="form-label small fw-semibold">Catatan / Varian <span
-                    class="text-muted fw-normal">(Opsional)</span></label>
-                <input type="text" class="form-control rounded-3" id="inputProdukCatatan"
-                  placeholder="Contoh: Kemasan botol kaca / Medium Roast" />
-              </div>
-            </div>
-          </div>
-
-          <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
-            <button type="button" class="btn-export-csv" data-bs-dismiss="modal">Batal</button>
-            <button type="submit" class="btn-share-primary">
-              <i class="bi bi-check-lg"></i>
-              <span>Simpan Produk</span>
-            </button>
-          </div>
-        </form>
-      </div>
+        <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
+          <button type="button" class="btn-export-csv" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn-share-primary">
+            <i class="bi bi-check-lg"></i>
+            <span id="btnSubmitProdukText">Simpan Produk</span>
+          </button>
+        </div>
+      </form>
     </div>
   </div>
+</div>
 
-
+  <!-- MODAL: BUAT PENJUALAN -->
   <div class="modal fade orion-modal" id="modalBuatPenjualan" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -1705,10 +1594,8 @@
               <i class="bi bi-cart-check"></i>
             </span>
             <div>
-              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;" data-modal-i18n="pos.title">
-                Buat Transaksi Penjualan</h5>
-              <div class="text-white-50" style="font-size: 0.74rem;" data-modal-i18n="pos.subtitle">Pilih produk — stok
-                otomatis berkurang saat disimpan</div>
+              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;" data-modal-i18n="pos.title">Buat Transaksi Penjualan</h5>
+              <div class="text-white-50" style="font-size: 0.74rem;" data-modal-i18n="pos.subtitle">Pilih produk — stok otomatis berkurang saat disimpan</div>
             </div>
           </div>
           <button type="button" class="btn-close-assistant" data-bs-dismiss="modal" aria-label="Tutup">
@@ -1720,14 +1607,11 @@
           <div class="modal-body p-3 p-sm-4">
             <div class="row g-2 g-sm-3 mb-3">
               <div class="col-12 col-sm-6">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="pos.customerLabel">Nama
-                  Pelanggan</label>
-                <input type="text" class="form-control rounded-3" id="posCustomerName" placeholder="Pelanggan Umum"
-                  data-modal-i18n-placeholder="pos.customerPlaceholder" value="Pelanggan Umum" required />
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="pos.customerLabel">Nama Pelanggan</label>
+                <input type="text" class="form-control rounded-3" id="posCustomerName" placeholder="Pelanggan Umum" data-modal-i18n-placeholder="pos.customerPlaceholder" value="Pelanggan Umum" required />
               </div>
               <div class="col-12 col-sm-6">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="pos.channelLabel">Channel
-                  Penjualan</label>
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="pos.channelLabel">Channel Penjualan</label>
                 <select class="form-select rounded-3" id="posChannel">
                   <option value="Kasir Offline" data-modal-i18n="pos.chOffline">Kasir Offline</option>
                   <option value="WhatsApp">WhatsApp</option>
@@ -1736,8 +1620,7 @@
                 </select>
               </div>
               <div class="col-12 col-sm-6">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="pos.methodLabel">Metode
-                  Pembayaran</label>
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="pos.methodLabel">Metode Pembayaran</label>
                 <select class="form-select rounded-3" id="posPaymentMethod">
                   <option value="QRIS">QRIS</option>
                   <option value="Tunai" data-modal-i18n="pos.methodCash">Tunai (Cash)</option>
@@ -1746,26 +1629,22 @@
                 </select>
               </div>
               <div class="col-12 col-sm-6">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="pos.statusLabel">Status
-                  Pembayaran</label>
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="pos.statusLabel">Status Pembayaran</label>
                 <select class="form-select rounded-3" id="posPaymentStatus">
-                  <option value="Lunas" selected data-modal-i18n="pos.statusPaidOpt">Lunas (Langsung Masuk Omzet)
-                  </option>
+                  <option value="Lunas" selected data-modal-i18n="pos.statusPaidOpt">Lunas (Langsung Masuk Omzet)</option>
                   <option value="Menunggu" data-modal-i18n="pos.statusPendingOpt">Menunggu Pembayaran</option>
                 </select>
               </div>
             </div>
 
             <div class="p-3 rounded-4 border bg-light mb-3">
-              <label class="form-label small fw-bold mb-2" data-modal-i18n="pos.addProdTitle">Tambah Produk ke
-                Keranjang</label>
+              <label class="form-label small fw-bold mb-2" data-modal-i18n="pos.addProdTitle">Tambah Produk ke Keranjang</label>
               <div class="row g-2 align-items-center">
                 <div class="col-12 col-md-7">
                   <select class="form-select rounded-3" id="posProductSelect"></select>
                 </div>
                 <div class="col-4 col-md-2">
-                  <input type="number" class="form-control rounded-3 text-center fw-bold" id="posProductQty" value="1"
-                    min="1" aria-label="Jumlah beli" />
+                  <input type="number" class="form-control rounded-3 text-center fw-bold" id="posProductQty" value="1" min="1" aria-label="Jumlah beli" />
                 </div>
                 <div class="col-8 col-md-3">
                   <button type="button" class="btn-share-primary w-100 justify-content-center" id="btnPosAddItem">
@@ -1777,19 +1656,16 @@
             </div>
 
             <div class="pos-cart-box mb-3" id="posCartContainer">
-              <div class="text-center text-muted py-3 small" data-modal-i18n="pos.emptyCart">Keranjang masih kosong.
-                Pilih produk di atas lalu klik <strong>Tambah</strong>.</div>
+              <div class="text-center text-muted py-3 small" data-modal-i18n="pos.emptyCart">Keranjang masih kosong. Pilih produk di atas lalu klik <strong>Tambah</strong>.</div>
             </div>
 
             <div class="pos-summary-box">
               <div class="row g-3 align-items-center">
                 <div class="col-12 col-sm-6">
-                  <label for="posDiscountInput" class="form-label small fw-semibold mb-1"
-                    data-modal-i18n="pos.discountLabel">Potongan Diskon (Opsional)</label>
+                  <label for="posDiscountInput" class="form-label small fw-semibold mb-1" data-modal-i18n="pos.discountLabel">Potongan Diskon (Opsional)</label>
                   <div class="input-group">
                     <span class="input-group-text bg-white text-muted fw-semibold rounded-start-3">Rp</span>
-                    <input type="number" class="form-control rounded-end-3 fw-semibold" id="posDiscountInput" value="0"
-                      min="0" step="500" placeholder="0" />
+                    <input type="number" class="form-control rounded-end-3 fw-semibold" id="posDiscountInput" value="0" min="0" step="500" placeholder="0" />
                   </div>
                 </div>
                 <div class="col-12 col-sm-6">
@@ -1809,8 +1685,7 @@
           </div>
 
           <div class="modal-footer border-top bg-white px-3 px-sm-4 py-3 d-flex justify-content-between gap-2">
-            <button type="button" class="btn-export-csv flex-grow-1 flex-sm-grow-0 justify-content-center"
-              data-bs-dismiss="modal" data-modal-i18n="common.cancel">Batal</button>
+            <button type="button" class="btn-export-csv flex-grow-1 flex-sm-grow-0 justify-content-center" data-bs-dismiss="modal" data-modal-i18n="common.cancel">Batal</button>
             <button type="submit" class="btn-share-primary flex-grow-1 flex-sm-grow-0 justify-content-center">
               <i class="bi bi-check2-circle"></i>
               <span data-modal-i18n="pos.saveBtn">Simpan Penjualan</span>
@@ -1821,7 +1696,7 @@
     </div>
   </div>
 
-
+  <!-- MODAL: DETAIL STRUK PENJUALAN -->
   <div class="modal fade orion-modal" id="modalDetailInvoice" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -1831,8 +1706,7 @@
               <i class="bi bi-receipt-cutoff"></i>
             </span>
             <div>
-              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;"
-                data-modal-i18n="receipt.title">Detail Struk Penjualan</h5>
+              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;" data-modal-i18n="receipt.title">Detail Struk Penjualan</h5>
               <div class="text-white-50" style="font-size: 0.74rem;" id="receiptSubtitle">#INV-2026-001</div>
             </div>
           </div>
@@ -1847,8 +1721,7 @@
 
         <div class="modal-footer border-top bg-white px-3 px-sm-4 py-3 d-flex flex-wrap justify-content-between gap-2">
           <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3" id="btnReceiptCancel">
-            <i class="bi bi-arrow-counterclockwise me-1"></i><span data-modal-i18n="receipt.cancelStock">Batalkan &
-              Kembalikan Stok</span>
+            <i class="bi bi-arrow-counterclockwise me-1"></i><span data-modal-i18n="receipt.cancelStock">Batalkan &amp; Kembalikan Stok</span>
           </button>
           <div class="d-flex flex-wrap gap-2 ms-auto">
             <button type="button" class="btn-export-csv" id="btnReceiptCopy">
@@ -1865,9 +1738,9 @@
     </div>
   </div>
 
-
+  <!-- MODAL: BUAT PURCHASE ORDER -->
   <div class="modal fade orion-modal" id="modalBuatPembelian" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable ">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header assistant-modal-header">
           <div class="d-flex align-items-center gap-2">
@@ -1875,10 +1748,8 @@
               <i class="bi bi-truck"></i>
             </span>
             <div>
-              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;" data-modal-i18n="po.title">
-                Buat Purchase Order (PO)</h5>
-              <div class="text-white-50" style="font-size: 0.74rem;" data-modal-i18n="po.subtitle">Pesan stok ke
-                supplier — otomatis masuk gudang saat status Diterima</div>
+              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;" data-modal-i18n="po.title">Buat Purchase Order (PO)</h5>
+              <div class="text-white-50" style="font-size: 0.74rem;" data-modal-i18n="po.subtitle">Pesan stok ke supplier — otomatis masuk gudang saat status Diterima</div>
             </div>
           </div>
           <button type="button" class="btn-close-assistant" data-bs-dismiss="modal" aria-label="Tutup">
@@ -1890,28 +1761,24 @@
           <div class="modal-body p-3 p-sm-4">
             <div class="row g-2 g-sm-3 mb-3">
               <div class="col-12 col-sm-6">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="po.supplierLabel">Pilih Supplier
-                  *</label>
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="po.supplierLabel">Pilih Supplier *</label>
                 <select class="form-select rounded-3" id="poSupplierPreset">
-                  <option value="PT Nusantara Roastery">PT Nusantara Roastery (Kopi & Biji)</option>
-                  <option value="Kyoto Tea Importir">Kyoto Tea Importir (Teh & Bubuk)</option>
-                  <option value="CV Kemasan Prima">CV Kemasan Prima (Botol & Merch)</option>
+                  <option value="PT Nusantara Roastery">PT Nusantara Roastery (Kopi &amp; Biji)</option>
+                  <option value="Kyoto Tea Importir">Kyoto Tea Importir (Teh &amp; Bubuk)</option>
+                  <option value="CV Kemasan Prima">CV Kemasan Prima (Botol &amp; Merch)</option>
                   <option value="PT Alat Seduh Indonesia">PT Alat Seduh Indonesia (Equipment)</option>
                   <option value="CUSTOM" data-modal-i18n="po.customSupplierOpt">+ Ketik Nama Supplier Baru...</option>
                 </select>
-                <input type="text" class="form-control rounded-3 mt-2 d-none" id="poSupplierCustomInput"
-                  placeholder="Masukkan nama supplier baru..." data-modal-i18n-placeholder="po.customSupplierPh" />
+                <input type="text" class="form-control rounded-3 mt-2 d-none" id="poSupplierCustomInput" placeholder="Masukkan nama supplier baru..." data-modal-i18n-placeholder="po.customSupplierPh" />
               </div>
 
               <div class="col-6 col-sm-3">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="po.etaLabel">Estimasi Tiba
-                  (ETA)</label>
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="po.etaLabel">Estimasi Tiba (ETA)</label>
                 <input type="date" class="form-control rounded-3" id="poEtaDate" required />
               </div>
 
               <div class="col-6 col-sm-3">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="po.initStatusLabel">Status Awal
-                  PO</label>
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="po.initStatusLabel">Status Awal PO</label>
                 <select class="form-select rounded-3" id="poInitialStatus">
                   <option value="Diproses" selected data-modal-i18n="po.stProcessing">Diproses</option>
                   <option value="Dalam Perjalanan" data-modal-i18n="po.stInTransit">Dalam Perjalanan</option>
@@ -1920,8 +1787,7 @@
               </div>
 
               <div class="col-12 col-sm-6">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="po.methodLabel">Metode
-                  Pembayaran</label>
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="po.methodLabel">Metode Pembayaran</label>
                 <select class="form-select rounded-3" id="poPaymentMethod">
                   <option value="Transfer Bank" data-modal-i18n="pos.methodTransfer">Transfer Bank</option>
                   <option value="Virtual Account">Virtual Account</option>
@@ -1931,8 +1797,7 @@
               </div>
 
               <div class="col-12 col-sm-6">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="po.payStatusLabel">Status
-                  Pembayaran</label>
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="po.payStatusLabel">Status Pembayaran</label>
                 <select class="form-select rounded-3" id="poPaymentStatus">
                   <option value="Lunas" selected data-modal-i18n="common.paid">Lunas</option>
                   <option value="Belum Lunas" data-modal-i18n="po.unpaidCredit">Belum Lunas / Tempo</option>
@@ -1942,30 +1807,24 @@
 
             <div class="p-3 rounded-4 border bg-light mb-3">
               <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                <label class="form-label small fw-bold mb-0" data-modal-i18n="po.selectProdTitle">Pilih Produk untuk
-                  Di-restock</label>
+                <label class="form-label small fw-bold mb-0" data-modal-i18n="po.selectProdTitle">Pilih Produk untuk Di-restock</label>
                 <button type="button" class="btn-set-ideal" id="btnPoFillLowStock">
-                  <i class="bi bi-magic me-1"></i><span data-modal-i18n="po.autoFillLow">Isi Otomatis Stok
-                    Menipis</span>
+                  <i class="bi bi-magic me-1"></i><span data-modal-i18n="po.autoFillLow">Isi Otomatis Stok Menipis</span>
                 </button>
               </div>
 
               <div class="row g-2 align-items-end">
                 <div class="col-12 col-md-5">
-                  <label class="form-label text-muted mb-1" style="font-size: 0.72rem;"
-                    data-modal-i18n="po.catalogProdLabel">Produk Katalog</label>
+                  <label class="form-label text-muted mb-1" style="font-size: 0.72rem;" data-modal-i18n="po.catalogProdLabel">Produk Katalog</label>
                   <select class="form-select rounded-3" id="poProductSelect"></select>
                 </div>
                 <div class="col-12 col-sm-5 col-md-3">
-                  <label class="form-label text-muted mb-1" style="font-size: 0.72rem;"
-                    data-modal-i18n="po.unitCostLabel">Harga Beli / Unit (Rp)</label>
-                  <input type="number" class="form-control rounded-3 fw-semibold" id="poUnitCostInput" min="0"
-                    step="500" placeholder="45000" />
+                  <label class="form-label text-muted mb-1" style="font-size: 0.72rem;" data-modal-i18n="po.unitCostLabel">Harga Beli / Unit (Rp)</label>
+                  <input type="number" class="form-control rounded-3 fw-semibold" id="poUnitCostInput" min="0" step="500" placeholder="45000" />
                 </div>
                 <div class="col-5 col-sm-3 col-md-2">
                   <label class="form-label text-muted mb-1" style="font-size: 0.72rem;">Qty</label>
-                  <input type="number" class="form-control rounded-3 text-center fw-bold" id="poProductQty" value="20"
-                    min="1" />
+                  <input type="number" class="form-control rounded-3 text-center fw-bold" id="poProductQty" value="20" min="1" />
                 </div>
                 <div class="col-7 col-sm-4 col-md-2">
                   <button type="button" class="btn-share-primary w-100 justify-content-center px-2" id="btnPoAddItem">
@@ -1977,28 +1836,23 @@
             </div>
 
             <div class="pos-cart-box mb-3" id="poCartContainer">
-              <div class="text-center text-muted py-3 small" data-modal-i18n="po.emptyCart">Belum ada item PO. Pilih
-                produk di atas atau klik <strong>Isi Otomatis Stok Menipis</strong>.</div>
+              <div class="text-center text-muted py-3 small" data-modal-i18n="po.emptyCart">Belum ada item PO. Pilih produk di atas atau klik <strong>Isi Otomatis Stok Menipis</strong>.</div>
             </div>
 
             <div class="pos-summary-box">
               <div class="row g-3 align-items-center">
                 <div class="col-6 col-sm-3">
-                  <label for="poShippingInput" class="form-label small fw-semibold mb-1"
-                    data-modal-i18n="po.shippingLabel">Ongkir / Kirim</label>
+                  <label for="poShippingInput" class="form-label small fw-semibold mb-1" data-modal-i18n="po.shippingLabel">Ongkir / Kirim</label>
                   <div class="input-group input-group-sm">
                     <span class="input-group-text bg-white text-muted fw-semibold">Rp</span>
-                    <input type="number" class="form-control fw-semibold" id="poShippingInput" value="0" min="0"
-                      step="1000" />
+                    <input type="number" class="form-control fw-semibold" id="poShippingInput" value="0" min="0" step="1000" />
                   </div>
                 </div>
                 <div class="col-6 col-sm-3">
-                  <label for="poDiscountInput" class="form-label small fw-semibold mb-1"
-                    data-modal-i18n="po.discountLabel">Diskon Supplier</label>
+                  <label for="poDiscountInput" class="form-label small fw-semibold mb-1" data-modal-i18n="po.discountLabel">Diskon Supplier</label>
                   <div class="input-group input-group-sm">
                     <span class="input-group-text bg-white text-muted fw-semibold">Rp</span>
-                    <input type="number" class="form-control fw-semibold" id="poDiscountInput" value="0" min="0"
-                      step="1000" />
+                    <input type="number" class="form-control fw-semibold" id="poDiscountInput" value="0" min="0" step="1000" />
                   </div>
                 </div>
                 <div class="col-12 col-sm-6">
@@ -2018,8 +1872,7 @@
           </div>
 
           <div class="modal-footer border-top bg-white px-3 px-sm-4 py-3 d-flex justify-content-between gap-2">
-            <button type="button" class="btn-export-csv flex-grow-1 flex-sm-grow-0 justify-content-center"
-              data-bs-dismiss="modal" data-modal-i18n="common.cancel">Batal</button>
+            <button type="button" class="btn-export-csv flex-grow-1 flex-sm-grow-0 justify-content-center" data-bs-dismiss="modal" data-modal-i18n="common.cancel">Batal</button>
             <button type="submit" class="btn-share-primary flex-grow-1 flex-sm-grow-0 justify-content-center">
               <i class="bi bi-check2-circle"></i>
               <span data-modal-i18n="po.issueBtn">Terbitkan PO</span>
@@ -2030,7 +1883,7 @@
     </div>
   </div>
 
-
+  <!-- MODAL: DETAIL PURCHASE ORDER -->
   <div class="modal fade orion-modal" id="modalDetailPembelian" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -2040,8 +1893,7 @@
               <i class="bi bi-file-earmark-text"></i>
             </span>
             <div>
-              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;"
-                data-modal-i18n="poDetail.title">Detail Purchase Order</h5>
+              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;" data-modal-i18n="poDetail.title">Detail Purchase Order</h5>
               <div class="text-white-50" style="font-size: 0.74rem;" id="poDetailSubtitle">#PO-2026-881</div>
             </div>
           </div>
@@ -2065,19 +1917,17 @@
               <span data-modal-i18n="poDetail.copyPo">Salin PO</span>
             </button>
 
-            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold d-none"
-              id="btnPoMarkShipped">
+            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold d-none" id="btnPoMarkShipped">
               <i class="bi bi-truck me-1"></i><span data-modal-i18n="poDetail.ship">Kirim</span>
             </button>
 
-            <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold d-none"
-              id="btnPoMarkPaid">
+            <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold d-none" id="btnPoMarkPaid">
               <i class="bi bi-cash-coin me-1"></i><span data-modal-i18n="poDetail.markPaid">Lunasi</span>
             </button>
 
             <button type="button" class="btn-share-primary d-none" id="btnPoReceiveGoods">
               <i class="bi bi-box-arrow-in-down"></i>
-              <span data-modal-i18n="poDetail.receiveGoods">Terima & +Stok</span>
+              <span data-modal-i18n="poDetail.receiveGoods">Terima &amp; +Stok</span>
             </button>
           </div>
         </div>
@@ -2085,7 +1935,7 @@
     </div>
   </div>
 
-
+  <!-- MODAL: CATAT MUTASI MANUAL -->
   <div class="modal fade orion-modal" id="modalCatatMutasi" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -2095,10 +1945,8 @@
               <i class="bi bi-journal-plus"></i>
             </span>
             <div>
-              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;"
-                data-modal-i18n="mutasi.title">Catat Mutasi Kas Manual</h5>
-              <div class="text-white-50" style="font-size: 0.74rem;" data-modal-i18n="mutasi.subtitle">Tambahkan biaya
-                operasional, listrik, gaji, atau pemasukan lain</div>
+              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;" data-modal-i18n="mutasi.title">Catat Mutasi Kas Manual</h5>
+              <div class="text-white-50" style="font-size: 0.74rem;" data-modal-i18n="mutasi.subtitle">Tambahkan biaya operasional, listrik, gaji, atau pemasukan lain</div>
             </div>
           </div>
           <button type="button" class="btn-close-assistant" data-bs-dismiss="modal" aria-label="Tutup">
@@ -2110,39 +1958,29 @@
           <div class="modal-body p-3 p-sm-4">
             <div class="row g-3">
               <div class="col-6">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="mutasi.directionLabel">Arah Arus Kas
-                  *</label>
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="mutasi.directionLabel">Arah Arus Kas *</label>
                 <select class="form-select rounded-3" id="mutasiDirection">
                   <option value="KELUAR" selected data-modal-i18n="mutasi.outOpt">Pengeluaran (-)</option>
                   <option value="MASUK" data-modal-i18n="mutasi.inOpt">Pemasukan (+)</option>
                 </select>
               </div>
               <div class="col-6">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="mutasi.statusLabel">Status
-                  Pembayaran</label>
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="mutasi.statusLabel">Status Pembayaran</label>
                 <select class="form-select rounded-3" id="mutasiStatus">
                   <option value="Lunas" selected data-modal-i18n="mutasi.paidOpt">Lunas / Selesai</option>
                   <option value="Pending" data-modal-i18n="mutasi.pendingOpt">Menunggu / Tempo</option>
                 </select>
               </div>
               <div class="col-12">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="mutasi.partyLabel">Pihak / Penerima /
-                  Sumber *</label>
-                <input type="text" class="form-control rounded-3" id="mutasiParty"
-                  placeholder="Contoh: PLN / Sewa Ruko / Investor" data-modal-i18n-placeholder="mutasi.partyPh"
-                  required />
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="mutasi.partyLabel">Pihak / Penerima / Sumber *</label>
+                <input type="text" class="form-control rounded-3" id="mutasiParty" placeholder="Contoh: PLN / Sewa Ruko / Investor" data-modal-i18n-placeholder="mutasi.partyPh" required />
               </div>
-
               <div class="col-6">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="mutasi.amountLabel">Nominal (Rp)
-                  *</label>
-                <input type="text" inputmode="numeric" class="form-control rounded-3 fw-bold" id="mutasiAmount"
-                  placeholder="35.000" autocomplete="off" required />
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="mutasi.amountLabel">Nominal (Rp) *</label>
+                <input type="text" inputmode="numeric" class="form-control rounded-3 fw-bold" id="mutasiAmount" placeholder="35.000" autocomplete="off" required />
               </div>
-
               <div class="col-6">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="mutasi.methodLabel">Metode
-                  Pembayaran</label>
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="mutasi.methodLabel">Metode Pembayaran</label>
                 <select class="form-select rounded-3" id="mutasiMethod">
                   <option value="Transfer Bank" data-modal-i18n="pos.methodTransfer">Transfer Bank</option>
                   <option value="QRIS">QRIS</option>
@@ -2151,18 +1989,14 @@
                 </select>
               </div>
               <div class="col-12">
-                <label class="form-label small fw-semibold mb-1" data-modal-i18n="mutasi.noteLabel">Keterangan Transaksi
-                  *</label>
-                <input type="text" class="form-control rounded-3" id="mutasiNote"
-                  placeholder="Contoh: Tagihan listrik & internet toko bulan ini"
-                  data-modal-i18n-placeholder="mutasi.notePh" required />
+                <label class="form-label small fw-semibold mb-1" data-modal-i18n="mutasi.noteLabel">Keterangan Transaksi *</label>
+                <input type="text" class="form-control rounded-3" id="mutasiNote" placeholder="Contoh: Tagihan listrik & internet toko bulan ini" data-modal-i18n-placeholder="mutasi.notePh" required />
               </div>
             </div>
           </div>
 
           <div class="modal-footer border-top bg-white px-3 px-sm-4 py-3 d-flex justify-content-between gap-2">
-            <button type="button" class="btn-export-csv flex-grow-1 flex-sm-grow-0 justify-content-center"
-              data-bs-dismiss="modal" data-modal-i18n="common.cancel">Batal</button>
+            <button type="button" class="btn-export-csv flex-grow-1 flex-sm-grow-0 justify-content-center" data-bs-dismiss="modal" data-modal-i18n="common.cancel">Batal</button>
             <button type="submit" class="btn-share-primary flex-grow-1 flex-sm-grow-0 justify-content-center">
               <i class="bi bi-check2-circle"></i>
               <span data-modal-i18n="mutasi.saveBtn">Simpan Mutasi</span>
@@ -2173,7 +2007,7 @@
     </div>
   </div>
 
-
+  <!-- MODAL: DETAIL RIWAYAT -->
   <div class="modal fade orion-modal" id="modalDetailRiwayat" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -2183,8 +2017,7 @@
               <i class="bi bi-shield-check"></i>
             </span>
             <div>
-              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;" data-modal-i18n="audit.title">
-                Bukti & Detail Mutasi</h5>
+              <h5 class="modal-title fw-bold text-white mb-0" style="font-size: 0.98rem;" data-modal-i18n="audit.title">Bukti &amp; Detail Mutasi</h5>
               <div class="text-white-50" style="font-size: 0.74rem;" id="riwayatDetailSubtitle">#TRX-001</div>
             </div>
           </div>
@@ -2198,8 +2031,7 @@
         </div>
 
         <div class="modal-footer border-top bg-white px-3 px-sm-4 py-3 d-flex flex-wrap justify-content-between gap-2">
-          <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 d-none"
-            id="btnDeleteManualRiwayat">
+          <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 d-none" id="btnDeleteManualRiwayat">
             <i class="bi bi-trash me-1"></i><span data-modal-i18n="audit.delete">Hapus Catatan</span>
           </button>
           <div class="d-flex gap-2 ms-auto">
@@ -2216,7 +2048,7 @@
     </div>
   </div>
 
-
+  <!-- MODAL: DETAIL STOCK OPNAME -->
   <div class="modal fade orion-modal" id="modalDetailOpname" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -2252,19 +2084,72 @@
     </div>
   </div>
 
+  <!-- MODAL: KONFIRMASI SIMPAN STOCK OPNAME -->
+<div class="modal fade orion-modal" id="modalKonfirmasiOpname" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header assistant-modal-header">
+        <div class="d-flex align-items-center gap-2">
+          <span class="assistant-avatar">
+            <i class="bi bi-clipboard-check"></i>
+          </span>
+          <div>
+            <h5 class="modal-title fw-bold text-white mb-0" id="opnameConfirmTitle" style="font-size: 0.98rem;">
+              Konfirmasi Penyesuaian Stok
+            </h5>
+            <div class="text-white-50" id="opnameConfirmSubtitle" style="font-size: 0.74rem;">
+              Cek ulang ringkasan selisih sebelum diterapkan
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-close-assistant" data-bs-dismiss="modal" aria-label="Tutup">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
 
+      <div class="modal-body p-4">
+        <p class="small text-secondary mb-3" id="opnameConfirmDesc"></p>
+
+        <div class="opname-confirm-list mb-3" id="opnameConfirmList"></div>
+
+        <div class="opname-confirm-summary mb-3">
+          <span class="small fw-semibold text-dark" id="opnameConfirmNetLabel">Total Dampak Nilai</span>
+          <strong class="fs-6" id="opnameConfirmNetValue">Rp 0</strong>
+        </div>
+
+        <div class="opname-confirm-hint">
+          <i class="bi bi-info-circle flex-shrink-0 mt-1"></i>
+          <span id="opnameConfirmHint">
+            Stok sistem bakal langsung diperbarui dan otomatis tercatat di Riwayat Berita Acara.
+          </span>
+        </div>
+      </div>
+
+      <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
+        <button type="button" class="btn-export-csv" data-bs-dismiss="modal" id="btnConfirmCancelOpname">
+          Batal
+        </button>
+        <button type="button" class="btn-share-primary" id="btnConfirmSaveOpname">
+          <i class="bi bi-check-lg"></i>
+          <span id="btnConfirmSaveOpnameText">Ya, Sesuaikan Stok</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- TOMBOL FLOATING TANYA ORION -->
   <button class="btn-tanya-orion" id="btnTanyaOrion" title="Tanya Orion Asisten" aria-label="Tanya Orion Asisten">
     <svg class="sparkle-icon" width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M10 2L11.8 7.2L17 9L11.8 10.8L10 16L8.2 10.8L3 9L8.2 7.2L10 2Z" />
-      <path d="M18 13L18.9 15.6L21.5 16.5L18.9 17.4L18 20L17.1 17.4L14.5 16.5L17.1 15.6L18 13Z" />
-      <path d="M18.5 3L19.1 4.9L21 5.5L19.1 6.1L18.5 8L17.9 6.1L16 5.5L17.9 4.9L18.5 3Z" />
+      <path d="M10 2L11.8 7.2L17 9L11.8 10.8L10 16L8.2 10.8L3 9L8.2 7.2L10 2Z"/>
+      <path d="M18 13L18.9 15.6L21.5 16.5L18.9 17.4L18 20L17.1 17.4L14.5 16.5L17.1 15.6L18 13Z"/>
+      <path d="M18.5 3L19.1 4.9L21 5.5L19.1 6.1L18.5 8L17.9 6.1L16 5.5L17.9 4.9L18.5 3Z"/>
     </svg>
     <span class="tanya-orion-text">Tanya Orion</span>
   </button>
 
-
-  <div class="modal fade orion-modal" id="orionAssistantModal" tabindex="-1" aria-labelledby="orionModalLabel"
-    aria-hidden="true">
+  <!-- MODAL: TANYA ORION ASISTEN AI (SHORTCUT STICKY DI ATAS INPUT) -->
+  <div class="modal fade orion-modal" id="orionAssistantModal" tabindex="-1" aria-labelledby="orionModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header assistant-modal-header">
@@ -2274,12 +2159,10 @@
             </span>
             <div>
               <div class="d-flex align-items-center gap-2">
-                <h5 class="modal-title fw-bold text-white mb-0" id="orionModalLabel" style="font-size: 0.98rem;">Orion
-                  Asisten AI</h5>
+                <h5 class="modal-title fw-bold text-white mb-0" id="orionModalLabel" style="font-size: 0.98rem;">Orion Asisten AI</h5>
                 <span class="ai-status-pill is-online" id="aiModeBadge">AI Aktif</span>
               </div>
-              <div class="text-white-50" style="font-size: 0.74rem;">Cek stok, omzet & insight tanpa pindah halaman
-              </div>
+              <div class="text-white-50" style="font-size: 0.74rem;">Cek stok, omzet &amp; insight tanpa pindah halaman</div>
             </div>
           </div>
           <button type="button" class="btn-close-assistant" data-bs-dismiss="modal" aria-label="Tutup">
@@ -2287,33 +2170,34 @@
           </button>
         </div>
 
+        <!-- Hanya area pesan ini yang ikut ter-scroll -->
         <div class="modal-body assistant-modal-body" id="assistantChatBody">
           <div class="chat-bubble bot">
-            Halo! Saya <strong>Orion Asisten</strong>. Saya sudah terhubung dengan data stok, kasir, PO, dan stock
-            opname toko Anda. Silakan tanya apa saja atau pilih pintasan di bawah:
+            Halo! Saya <strong>Orion Asisten</strong>. Saya sudah terhubung dengan data stok, kasir, PO, dan stock opname toko Anda. Silakan tanya apa saja atau pilih pintasan di bawah:
           </div>
         </div>
 
-        <div class="modal-footer assistant-modal-footer">
-          <div class="quick-prompts" id="assistantQuickPrompts">
+        <!-- Dock bawah tetap menempel: Shortcut 1 baris + Input Chat -->
+        <div class="modal-footer assistant-modal-footer assistant-sticky-dock">
+          <div class="quick-prompts quick-prompts-dock" id="assistantQuickPrompts" role="toolbar" aria-label="Pintasan cepat Orion">
             <button type="button" class="quick-chip" data-prompt="Cek stok produk yang menipis dan saran restock-nya">
-              <i class="bi bi-exclamation-circle me-1"></i>Cek stok menipis
+              <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+              <span>Cek stok menipis</span>
             </button>
-            <button type="button" class="quick-chip"
-              data-prompt="Ringkasan penjualan hari ini dan invoice yang belum dibayar">
-              <i class="bi bi-graph-up-arrow me-1"></i>Omzet & tagihan
+            <button type="button" class="quick-chip" data-prompt="Ringkasan penjualan hari ini dan invoice yang belum dibayar">
+              <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+              <span>Omzet &amp; tagihan</span>
             </button>
-            <button type="button" class="quick-chip"
-              data-prompt="Buatkan draf pesan WhatsApp untuk menagih invoice yang menunggu bayar">
-              <i class="bi bi-whatsapp me-1"></i>Draf tagih WA
+            <button type="button" class="quick-chip" data-prompt="Buatkan draf pesan WhatsApp untuk menagih invoice yang menunggu bayar">
+              <i class="bi bi-whatsapp" aria-hidden="true"></i>
+              <span>Draf tagih WA</span>
             </button>
             <button type="button" class="quick-chip" data-prompt="Cek status stock opname dan PO yang sedang berjalan">
-              <i class="bi bi-clipboard-check me-1"></i>Status opname & PO
+              <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+              <span>Status opname &amp; PO</span>
             </button>
           </div>
-        </div>
 
-        <div class="modal-footer assistant-modal-footer p-2">
           <form class="assistant-footer w-100" id="assistantChatForm">
             <input type="text" id="assistantInput" placeholder="Ketik pertanyaan ke Orion..." autocomplete="off" />
             <button type="submit" aria-label="Kirim">
@@ -2325,7 +2209,7 @@
     </div>
   </div>
 
-
+  <!-- MODAL: RESTORE DATA -->
   <div class="modal fade orion-modal" id="modalRestoreData" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -2351,8 +2235,7 @@
             </div>
             <div class="d-flex justify-content-between small mb-1">
               <span class="text-muted">Nama File:</span>
-              <span class="fw-semibold text-dark text-truncate ms-2" id="restoreFileNameText"
-                style="max-width: 210px;">-</span>
+              <span class="fw-semibold text-dark text-truncate ms-2" id="restoreFileNameText" style="max-width: 210px;">-</span>
             </div>
             <div class="d-flex justify-content-between small mb-1">
               <span class="text-muted">Waktu Backup:</span>
@@ -2368,8 +2251,7 @@
             <div class="d-flex align-items-start gap-2">
               <i class="bi bi-info-circle-fill text-primary mt-1"></i>
               <p class="small text-secondary mb-0" style="line-height: 1.45;">
-                Data saat ini di browser akan digantikan dengan isi file backup di atas, lalu halaman akan dimuat ulang
-                otomatis.
+                Data saat ini di browser akan digantikan dengan isi file backup di atas, lalu halaman akan dimuat ulang otomatis.
               </p>
             </div>
           </div>
@@ -2386,7 +2268,7 @@
     </div>
   </div>
 
-
+  <!-- MODAL: RESET DATA -->
   <div class="modal fade orion-modal" id="modalResetData" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -2411,8 +2293,7 @@
               <span class="small fw-bold text-dark">
                 <i class="bi bi-hdd-stack me-1 text-warning"></i>Penyimpanan Lokal (LocalStorage)
               </span>
-              <span class="badge rounded-pill bg-white text-secondary border" id="storageKeyCountBadge">0 item
-                tersimpan</span>
+              <span class="badge rounded-pill bg-white text-secondary border" id="storageKeyCountBadge">0 item tersimpan</span>
             </div>
             <p class="small text-secondary mb-0" style="line-height: 1.5;">
               Disarankan mengunduh <strong>Backup Data (JSON)</strong> terlebih dahulu sebelum melakukan reset.
@@ -2425,8 +2306,7 @@
               <div>
                 <div class="fw-bold text-danger small mb-1">Perhatian</div>
                 <p class="small text-secondary mb-0" style="line-height: 1.45;">
-                  Seluruh perubahan produk, penjualan, PO pembelian, stok, dan riwayat audit di browser ini akan dihapus
-                  permanen.
+                  Seluruh perubahan produk, penjualan, PO pembelian, stok, dan riwayat audit di browser ini akan dihapus permanen.
                 </p>
               </div>
             </div>
@@ -2444,17 +2324,15 @@
     </div>
   </div>
 
-
+  <!-- TOAST -->
   <div class="orion-toast" id="orionToast">
     <i class="bi bi-check-circle-fill text-success"></i>
     <span id="orionToastMsg">Berhasil!</span>
   </div>
 
-
+  <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-
 
   <script src="js/data.js"></script>
   <script src="js/opname.js"></script>
@@ -2469,6 +2347,7 @@
   <script src="js/assistant.js"></script>
   <script src="js/produk.js"></script>
   <script src="js/app.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/pengiriman.js"></script>
 </body>
-
 </html>
