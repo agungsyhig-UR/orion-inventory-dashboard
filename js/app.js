@@ -1,5 +1,3 @@
-
-
 document.addEventListener('DOMContentLoaded', () => {
   
   OrionNav.init();
@@ -10,94 +8,150 @@ document.addEventListener('DOMContentLoaded', () => {
   OrionSearch.init();
   OrionPenjualan.init();
 
-  
-(function () {
-  const OriginalBlob = window.Blob;
+  const TOAST_ICONS = {
+    success: 'bi bi-check-circle-fill text-success',
+    warning: 'bi bi-exclamation-triangle-fill text-warning',
+    danger: 'bi bi-x-circle-fill text-danger',
+    info: 'bi bi-info-circle-fill text-info'
+  };
 
-  function formatCsvForExcel(rawCsv) {
-    if (typeof rawCsv !== 'string') return rawCsv;
-    const cleanText = rawCsv.replace(/^\uFEFF/, '');
-    const rows = [];
-    let currentRow = [];
-    let currentField = '';
-    let inQuotes = false;
+  function detectToastType(message) {
+    const text = String(message || '').toLowerCase();
 
-    for (let i = 0; i < cleanText.length; i++) {
-      const ch = cleanText[i];
-      const next = cleanText[i + 1];
-
-      if (ch === '"') {
-        if (inQuotes && next === '"') {
-          currentField += '"';
-          i++;
-        } else {
-          inQuotes = !inQuotes;
-        }
-      } else if (ch === ',' && !inQuotes) {
-        currentRow.push(currentField);
-        currentField = '';
-      } else if ((ch === '\r' || ch === '\n') && !inQuotes) {
-        if (ch === '\r' && next === '\n') i++;
-        currentRow.push(currentField);
-        rows.push(currentRow);
-        currentRow = [];
-        currentField = '';
-      } else {
-        currentField += ch;
-      }
+    if (/\b(gagal|failed|error|invalid|tidak valid)\b/.test(text)) {
+      return 'danger';
     }
 
-    if (currentField.length > 0 || currentRow.length > 0) {
-      currentRow.push(currentField);
-      rows.push(currentRow);
-    }
-
-    const excelCsv = rows
-      .map((cols) =>
-        cols
-          .map((val) => {
-            const str = String(val ?? '').trim();
-            if (/[;"\r\n]/.test(str)) {
-              return `"${str.replace(/"/g, '""')}"`;
-            }
-            return str;
-          })
-          .join(';')
+    if (
+      /minimal\s*1|minimum|belum ditambahkan|belum ada|belum dipilih|tidak ada sku|tidak boleh|cannot exceed|no products|terlebih dahulu|wajib|kosong|dihapus|removed/.test(
+        text
       )
-      .join('\r\n');
+    ) {
+      return 'warning';
+    }
 
-    return '\uFEFF' + excelCsv;
+    if (
+      /berhasil|diterbitkan|diterima|lunas|disalin|ditambahkan|dipulihkan|diperbarui|terkirim|diunduh/.test(
+        text
+      )
+    ) {
+      return 'success';
+    }
+
+    return 'info';
   }
 
-  window.Blob = function (parts, options) {
-    const mimeType = (options && options.type ? String(options.type) : '').toLowerCase();
-    if (mimeType.includes('text/csv') && Array.isArray(parts)) {
-      const formattedParts = parts.map((part) =>
-        typeof part === 'string' ? formatCsvForExcel(part) : part
-      );
-      return new OriginalBlob(formattedParts, options);
-    }
-    return new OriginalBlob(parts, options);
-  };
-  window.Blob.prototype = OriginalBlob.prototype;
+  if (
+    !window.__orionToastIconPatched &&
+    typeof OrionNav !== 'undefined' &&
+    typeof OrionNav.showToast === 'function'
+  ) {
+    window.__orionToastIconPatched = true;
+    const originalShowToast = OrionNav.showToast.bind(OrionNav);
+    OrionNav.showToast = (message, type) => {
+      const toastEl = document.getElementById('orionToast');
+      const iconEl = toastEl?.querySelector('i');
+      if (iconEl) {
+        const resolvedType = TOAST_ICONS[type] ? type : detectToastType(message);
+        iconEl.className = TOAST_ICONS[resolvedType];
+      }
+      originalShowToast(message);
+    };
+  }
 
-  const originalAnchorClick = HTMLAnchorElement.prototype.click;
-  HTMLAnchorElement.prototype.click = function () {
-    if (typeof this.href === 'string' && this.href.startsWith('data:text/csv')) {
-      try {
-        const commaIdx = this.href.indexOf(',');
-        if (commaIdx !== -1) {
-          const header = this.href.slice(0, commaIdx + 1);
-          const decoded = decodeURIComponent(this.href.slice(commaIdx + 1));
-          this.href = header + encodeURIComponent(formatCsvForExcel(decoded));
+  document.addEventListener('hide.bs.modal', (e) => {
+  const active = document.activeElement;
+  if (active && e.target.contains(active) && typeof active.blur === 'function') {
+    active.blur();
+  }
+});
+
+  (function () {
+    const OriginalBlob = window.Blob;
+
+    function formatCsvForExcel(rawCsv) {
+      if (typeof rawCsv !== 'string') return rawCsv;
+      const cleanText = rawCsv.replace(/^\uFEFF/, '');
+      const rows = [];
+      let currentRow = [];
+      let currentField = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        const next = cleanText[i + 1];
+
+        if (ch === '"') {
+          if (inQuotes && next === '"') {
+            currentField += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          currentRow.push(currentField);
+          currentField = '';
+        } else if ((ch === '\r' || ch === '\n') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          currentRow.push(currentField);
+          rows.push(currentRow);
+          currentRow = [];
+          currentField = '';
+        } else {
+          currentField += ch;
         }
-      } catch (e) {}
-    }
-    return originalAnchorClick.apply(this, arguments);
-  };
-})();
+      }
 
-  
+      if (currentField.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentField);
+        rows.push(currentRow);
+      }
+
+      const excelCsv = rows
+        .map((cols) =>
+          cols
+            .map((val) => {
+              const str = String(val ?? '').trim();
+              if (/[;"\r\n]/.test(str)) {
+                return `"${str.replace(/"/g, '""')}"`;
+              }
+              return str;
+            })
+            .join(';')
+        )
+        .join('\r\n');
+
+      return '\uFEFF' + excelCsv;
+    }
+
+    window.Blob = function (parts, options) {
+      const mimeType = (options && options.type ? String(options.type) : '').toLowerCase();
+      if (mimeType.includes('text/csv') && Array.isArray(parts)) {
+        const formattedParts = parts.map((part) =>
+          typeof part === 'string' ? formatCsvForExcel(part) : part
+        );
+        return new OriginalBlob(formattedParts, options);
+      }
+      return new OriginalBlob(parts, options);
+    };
+    window.Blob.prototype = OriginalBlob.prototype;
+
+    const originalAnchorClick = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = function () {
+      if (typeof this.href === 'string' && this.href.startsWith('data:text/csv')) {
+        try {
+          const commaIdx = this.href.indexOf(',');
+          if (commaIdx !== -1) {
+            const header = this.href.slice(0, commaIdx + 1);
+            const decoded = decodeURIComponent(this.href.slice(commaIdx + 1));
+            this.href = header + encodeURIComponent(formatCsvForExcel(decoded));
+          }
+        } catch (e) {}
+      }
+      return originalAnchorClick.apply(this, arguments);
+    };
+  })();
+
   const growthSelect = document.getElementById('growthPeriodSelect');
   if (growthSelect) {
     growthSelect.addEventListener('change', (e) => {
@@ -105,7 +159,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  
   const insightsSelect = document.getElementById('insightsPeriodSelect');
   if (insightsSelect) {
     insightsSelect.addEventListener('change', (e) => {
@@ -113,7 +166,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  
   const platformSelect = document.getElementById('platformPeriodSelect');
   if (platformSelect) {
     platformSelect.addEventListener('change', (e) => {
@@ -121,7 +173,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  
   const heatmapSelect = document.getElementById('heatmapPeriodSelect');
   if (heatmapSelect) {
     heatmapSelect.addEventListener('change', (e) => {
@@ -129,7 +180,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  
   const btnSentiment = document.getElementById('btnSentimentRefresh');
   if (btnSentiment) {
     btnSentiment.addEventListener('click', () => {
@@ -138,8 +188,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-
-  
   const searchInput = document.getElementById('globalSearchInput');
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
@@ -152,7 +200,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
-
 
 document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('globalSearchInput');
@@ -180,7 +227,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   syncSearchControls();
 });
-
 
 document.addEventListener('DOMContentLoaded', () => {
   const backupBtn = document.getElementById('btnBackupLocalStorage');
@@ -213,7 +259,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  
   if (backupBtn) {
     backupBtn.addEventListener('click', () => {
       const storageSnapshot = {};
@@ -252,7 +297,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  
   if (triggerRestoreBtn && restoreFileInput) {
     triggerRestoreBtn.addEventListener('click', () => {
       restoreFileInput.value = '';
@@ -268,7 +312,6 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
           const parsed = JSON.parse(event.target.result);
 
-          
           const extractedStorage =
             parsed && typeof parsed === 'object' && parsed.storage && typeof parsed.storage === 'object'
               ? parsed.storage
@@ -327,7 +370,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  
   if (resetModalEl) {
     resetModalEl.addEventListener('show.bs.modal', () => {
       if (storageBadgeEl) {
@@ -354,7 +396,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
-
 
 document.addEventListener('DOMContentLoaded', () => {
   const STORAGE_MSG_KEY = 'orion_inbox_messages_v1';
@@ -419,7 +460,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return isEn() ? `Today, ${hh}:${mm}` : `Hari ini, ${hh}:${mm}`;
   }
 
-  
   function ensureInboxModalsExist() {
     if (!document.getElementById('modalDetailNotif')) {
       const notifModalHtml = `
@@ -515,7 +555,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   ensureInboxModalsExist();
 
-  
   const defaultMessages = [
     {
       id: 'MSG-1',
@@ -779,7 +818,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => document.getElementById('inputReplyMessage')?.focus(), 250);
   }
 
-  
   const replyForm = document.getElementById('formReplyMessage');
   if (replyForm) {
     replyForm.addEventListener('submit', (e) => {
@@ -808,12 +846,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  
   function buildLiveNotifications() {
     const en = isEn();
     const alerts = [];
 
-    
     if (typeof OrionProduk !== 'undefined' && Array.isArray(OrionProduk.products)) {
       const lowStockItems = OrionProduk.products.filter((p) => Number(p.stok) <= 15);
       if (lowStockItems.length > 0) {
@@ -872,13 +908,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    
     if (typeof OrionPenjualan !== 'undefined' && Array.isArray(OrionPenjualan.sales)) {
       const pendingSales = OrionPenjualan.sales.filter(
         (s) => String(s.status || '').toLowerCase() === 'menunggu'
       );
       if (pendingSales.length > 0) {
-            const key = `inv-${pendingSales.length}-${pendingSales[0].invoice || pendingSales[0].id || ''}`;
+        const key = `inv-${pendingSales.length}-${pendingSales[0].invoice || pendingSales[0].id || ''}`;
         const totalPending = pendingSales.reduce(
           (sum, s) => sum + (Number(s.total || s.grandTotal) || 0),
           0
@@ -907,8 +942,7 @@ document.addEventListener('DOMContentLoaded', () => {
           desc: en
             ? `Invoice ${pendingSales[0].invoice || pendingSales[0].id || ''} has not been settled by the customer.`
             : `Tagihan ${pendingSales[0].invoice || pendingSales[0].id || ''} belum dilunasi pelanggan.`,
-        
-            fullBodyHtml: `
+          fullBodyHtml: `
             <p class="small text-secondary mb-3">
               ${
                 en
@@ -931,7 +965,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    
     if (typeof OrionPembelian !== 'undefined' && Array.isArray(OrionPembelian.orders)) {
       const inTransitPo = OrionPembelian.orders.filter(
         (o) => String(o.status || '').toLowerCase() === 'dalam perjalanan'
@@ -989,7 +1022,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    
     if (alerts.length === 0) {
       alerts.push({
         key: 'all-clear',
@@ -1029,7 +1061,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!notifItem) return;
     activeNotifKey = notifItem.key;
 
-    
     if (notifItem.key && notifItem.key !== 'all-clear') {
       readNotifKeys.add(notifItem.key);
       saveReadNotifKeys();
@@ -1131,7 +1162,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  
   const detailNotifModalEl = document.getElementById('modalDetailNotif');
   if (detailNotifModalEl) {
     detailNotifModalEl.addEventListener('hidden.bs.modal', () => {
@@ -1169,7 +1199,6 @@ document.addEventListener('DOMContentLoaded', () => {
     msgBtn.addEventListener('show.bs.dropdown', renderMessages);
   }
 
-  
   document.addEventListener('click', (e) => {
     if (e.target.closest('.lang-option')) {
       setTimeout(() => {
@@ -1197,13 +1226,11 @@ document.addEventListener('DOMContentLoaded', () => {
   renderNotifications(false);
 });
 
-
 const OrionDashboardSync = {
   init() {
     this.hookStorageEvents();
     this.bindNavigationSync();
 
-    
     setTimeout(() => this.syncAll(), 120);
   },
 
@@ -1211,7 +1238,6 @@ const OrionDashboardSync = {
     return 'Rp ' + Math.round(Number(angka) || 0).toLocaleString('id-ID');
   },
 
-  
   extractAmount(item, keys) {
     for (const key of keys) {
       if (item && item[key] !== undefined && item[key] !== null) {
@@ -1244,7 +1270,6 @@ const OrionDashboardSync = {
   syncAll() {
     const { products, sales, orders } = this.getLiveDatasets();
 
-    
     const totalRevenue = sales.reduce((sum, s) => {
       if (String(s.status || '').toLowerCase() === 'batal') return sum;
       return sum + this.extractAmount(s, ['total', 'grandTotal', 'nominal', 'subtotal', 'jumlah']);
@@ -1266,7 +1291,6 @@ const OrionDashboardSync = {
       return sum + this.extractAmount(o, ['total', 'grandTotal', 'nominal', 'biaya', 'jumlah']);
     }, 0);
 
-    
     const revEl = document.querySelector('[data-kpi="revenue"]');
     const ordEl = document.querySelector('[data-kpi="orders"]');
     const stkEl = document.querySelector('[data-kpi="stock"]');
@@ -1280,19 +1304,15 @@ const OrionDashboardSync = {
     }
     if (expEl) expEl.textContent = this.formatRupiah(totalPoExpense);
 
-  
     if (typeof OrionCharts !== 'undefined' && typeof OrionCharts.renderPlatformTable === 'function') {
       const periodSelect = document.getElementById('platformPeriodSelect');
       OrionCharts.renderPlatformTable(periodSelect ? periodSelect.value : 'thisMonth');
     }
 
-    
     this.syncCharts(sales, products);
   },
 
- 
   syncCharts(sales, products) {
-    
     if (typeof Chart === 'undefined' || !Chart.instances) return;
 
     Object.values(Chart.instances).forEach((chartInstance) => {
@@ -1303,7 +1323,6 @@ const OrionDashboardSync = {
   },
 
   bindNavigationSync() {
-    
     document.querySelectorAll('[data-nav="dashboard"]').forEach((btn) => {
       btn.addEventListener('click', () => {
         setTimeout(() => this.syncAll(), 50);
@@ -1312,7 +1331,6 @@ const OrionDashboardSync = {
   },
 
   hookStorageEvents() {
-    
     const originalSetItem = localStorage.setItem.bind(localStorage);
     let syncDebounce = null;
 
@@ -1332,18 +1350,15 @@ document.addEventListener('DOMContentLoaded', () => {
   OrionDashboardSync.init();
 });
 
-
 document.addEventListener('DOMContentLoaded', () => {
   const refreshUlasanBtn = document.getElementById('btnRefreshUlasan');
   if (!refreshUlasanBtn) return;
 
   refreshUlasanBtn.addEventListener('click', () => {
-    
     refreshUlasanBtn.classList.remove('is-refreshing');
     void refreshUlasanBtn.offsetWidth;
     refreshUlasanBtn.classList.add('is-refreshing');
 
-    
     if (typeof OrionDashboardSync !== 'undefined' && typeof OrionDashboardSync.syncAll === 'function') {
       OrionDashboardSync.syncAll();
     }
@@ -1357,201 +1372,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 680);
   });
 });
-
-
-document.addEventListener('DOMContentLoaded', () => {
-  window.__orionLastToastAt = 0;
-
-  
-  function showPurchaseToast(message, type = 'success') {
-    window.__orionLastToastAt = Date.now();
-
-    const toastEl = document.getElementById('orionToast');
-    const toastMsgEl = document.getElementById('orionToastMsg');
-    if (!toastEl || !toastMsgEl) return;
-
-    const iconEl = toastEl.querySelector('i');
-    if (iconEl) {
-      const iconMap = {
-        success: 'bi bi-check-circle-fill text-success',
-        info: 'bi bi-info-circle-fill text-info',
-        warning: 'bi bi-exclamation-triangle-fill text-warning',
-        danger: 'bi bi-x-circle-fill text-danger'
-      };
-      iconEl.className = iconMap[type] || iconMap.success;
-    }
-
-    toastMsgEl.textContent = message;
-    toastEl.classList.add('show');
-
-    clearTimeout(window.__orionPurchaseToastTimer);
-    window.__orionPurchaseToastTimer = setTimeout(() => {
-      toastEl.classList.remove('show');
-    }, 2800);
-  }
-
-  
-  if (typeof OrionNav !== 'undefined' && typeof OrionNav.showToast === 'function') {
-    const originalShowToast = OrionNav.showToast.bind(OrionNav);
-    OrionNav.showToast = (msg) => {
-      window.__orionLastToastAt = Date.now();
-      originalShowToast(msg);
-    };
-  }
-
-  
-  function triggerFallbackToast(message, type = 'success') {
-    const clickTimestamp = Date.now();
-    setTimeout(() => {
-      if (window.__orionLastToastAt < clickTimestamp) {
-        showPurchaseToast(message, type);
-      }
-    }, 60);
-  }
-
-  
-  const exportPoBtn = document.getElementById('btnExportPembelianCsv');
-  if (exportPoBtn) {
-    exportPoBtn.addEventListener('click', () => {
-      triggerFallbackToast('Laporan Purchase Order (CSV) berhasil diunduh.', 'success');
-    });
-  }
-
-  const autoRestockBannerBtn = document.getElementById('btnAutoCreateRestockPo');
-  if (autoRestockBannerBtn) {
-    autoRestockBannerBtn.addEventListener('click', () => {
-      triggerFallbackToast('Produk stok menipis otomatis dimuat ke form PO.', 'info');
-    });
-  }
-
-  const searchPoBtn = document.getElementById('btnSearchPembelian');
-  const searchPoInput = document.getElementById('searchPembelianInput');
-  if (searchPoBtn && searchPoInput) {
-    searchPoBtn.addEventListener('click', () => {
-      const q = searchPoInput.value.trim();
-      if (!q) {
-        searchPoInput.focus();
-        triggerFallbackToast('Ketik nomor PO atau nama supplier untuk mencari.', 'info');
-      } else {
-        triggerFallbackToast(`Menyaring PO dengan kata kunci "${q}".`, 'info');
-      }
-    });
-  }
-
-  
-  document.querySelectorAll('.po-kpi-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      const filter = card.getAttribute('data-po-filter');
-      const labelMap = {
-        ALL: 'Menampilkan semua Purchase Order.',
-        'Dalam Perjalanan': 'Filter aktif: PO Dalam Perjalanan.',
-        Diterima: 'Filter aktif: PO Sudah Diterima.',
-        UNPAID: 'Filter aktif: Tagihan Tempo / Belum Lunas.'
-      };
-      triggerFallbackToast(labelMap[filter] || 'Filter daftar PO diperbarui.', 'info');
-    });
-  });
-
-  
-  const pembelianTbody = document.getElementById('pembelianTableBody');
-  if (pembelianTbody) {
-    pembelianTbody.addEventListener('click', (e) => {
-      const quickBtn = e.target.closest('.btn-quick-receive, button');
-      if (!quickBtn || quickBtn.classList.contains('btn-po-eye')) return;
-
-      const btnText = quickBtn.textContent.trim().toLowerCase();
-      if (btnText.includes('terima')) {
-        triggerFallbackToast('Barang PO diterima! Stok gudang otomatis bertambah.', 'success');
-      } else if (btnText.includes('kirim')) {
-        triggerFallbackToast('Status PO diperbarui: Dalam Perjalanan.', 'info');
-      } else if (btnText.includes('lunasi')) {
-        triggerFallbackToast('Tagihan supplier berhasil dilunasi.', 'success');
-      }
-    });
-  }
-
-  
-  const fillLowStockBtn = document.getElementById('btnPoFillLowStock');
-  if (fillLowStockBtn) {
-    fillLowStockBtn.addEventListener('click', () => {
-      triggerFallbackToast('Produk dengan stok menipis ditambahkan ke keranjang PO.', 'info');
-    });
-  }
-
-  const addPoItemBtn = document.getElementById('btnPoAddItem');
-  if (addPoItemBtn) {
-    addPoItemBtn.addEventListener('click', () => {
-      const qtyInput = document.getElementById('poProductQty');
-      const qty = qtyInput ? Number(qtyInput.value) : 1;
-      if (qty > 0) {
-        triggerFallbackToast(`Item (${qty} unit) ditambahkan ke keranjang PO.`, 'success');
-      } else {
-        triggerFallbackToast('Jumlah unit PO minimal 1.', 'warning');
-      }
-    });
-  }
-
-  const poCartContainer = document.getElementById('poCartContainer');
-  if (poCartContainer) {
-    poCartContainer.addEventListener('click', (e) => {
-      const removeBtn = e.target.closest('button');
-      if (removeBtn) {
-        triggerFallbackToast('Item dihapus dari keranjang PO.', 'warning');
-      }
-    });
-  }
-
-  const formBuatPo = document.getElementById('formBuatPembelian');
-  if (formBuatPo) {
-    formBuatPo.addEventListener('submit', () => {
-      const statusSelect = document.getElementById('poInitialStatus');
-      const isDirectReceived = statusSelect && statusSelect.value === 'Diterima';
-      const msg = isDirectReceived
-        ? 'PO diterbitkan & stok gudang langsung bertambah!'
-        : 'Purchase Order (PO) baru berhasil diterbitkan.';
-      triggerFallbackToast(msg, 'success');
-    });
-  }
-
-  
-  const poDetailActions = [
-    {
-      id: 'btnPoCopyWhatsapp',
-      msg: 'Rincian PO disalin! Siap ditempel ke WhatsApp supplier.',
-      type: 'info'
-    },
-    {
-      id: 'btnPoMarkShipped',
-      msg: 'Status PO diperbarui menjadi Dalam Perjalanan.',
-      type: 'info'
-    },
-    {
-      id: 'btnPoMarkPaid',
-      msg: 'Tagihan PO ditandai Lunas & tercatat di Riwayat Transaksi.',
-      type: 'success'
-    },
-    {
-      id: 'btnPoReceiveGoods',
-      msg: 'Barang diterima! Stok gudang otomatis bertambah.',
-      type: 'success'
-    },
-    {
-      id: 'btnPoCancelOrder',
-      msg: 'Purchase Order telah dibatalkan.',
-      type: 'danger'
-    }
-  ];
-
-  poDetailActions.forEach(({ id, msg, type }) => {
-    const btn = document.getElementById(id);
-    if (btn) {
-      btn.addEventListener('click', () => {
-        triggerFallbackToast(msg, type);
-      });
-    }
-  });
-});
-
 
 document.addEventListener('DOMContentLoaded', () => {
   const activeFlagEl = document.getElementById('activeFlag');
@@ -1600,7 +1420,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     localStorage.setItem('orion_active_lang', code);
 
-    
     if (typeof OrionI18n !== 'undefined' && typeof OrionI18n.setLanguage === 'function') {
       OrionI18n.setLanguage(code);
     }
@@ -1620,8 +1439,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  
   const savedLang = localStorage.getItem('orion_active_lang') || 'ID';
   applyLanguageUI(savedLang, false);
 });
-
