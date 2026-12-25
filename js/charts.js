@@ -163,10 +163,10 @@ const OrionCharts = {
 
     
     const computedTargets = [
-      132540 + snap.uniqueCustomers, 
-      48920 + snap.validSales.length, 
-      Number((1.8 + (snap.validSales.length * 0.01 + snap.products.length * 0.005)).toFixed(2)), 
-      Number((3.2 + snap.liveUnitsSold * 0.001).toFixed(2)) 
+      132540 + snap.uniqueCustomers,          // Total Pelanggan
+      48920 + snap.validSales.length,         // Total Transaksi
+      1800000 + snap.validSales.length * 45,  // Total Kunjungan (+45/transaksi, sama dgn reach channel)
+      142800 + snap.liveUnitsSold             // Produk Terjual (+qty asli terjual)
     ];
 
     kpiEls.forEach((el, idx) => {
@@ -177,6 +177,7 @@ const OrionCharts = {
 
       el.dataset.target = String(nextTarget);
       el.dataset.currentValue = String(nextTarget);
+      el.title = Math.round(nextTarget).toLocaleString(this.isEn() ? 'en-US' : 'id-ID');
 
       if (!animateFromZero && this.hasAnimatedInitialKpi) {
         this.formatKpiElement(el, nextTarget, format);
@@ -207,12 +208,25 @@ const OrionCharts = {
     this.hasAnimatedInitialKpi = true;
   },
 
+  // Tambahkan helper ini tepat di atas formatKpiElement()
+  formatCompact(num) {
+    const val = Number(num) || 0;
+    const dec = this.isEn() ? '.' : ',';
+    const formatNum = (n) => n.toFixed(1).replace(/\.0$/, '').replace('.', dec);
+
+    if (val >= 1000000) {
+      return `${formatNum(val / 1000000)}${this.isEn() ? 'M' : ' jt'}`;
+    }
+    if (val >= 1000) {
+      return `${formatNum(val / 1000)}${this.isEn() ? 'K' : ' rb'}`;
+    }
+    return Math.round(val).toLocaleString(this.isEn() ? 'en-US' : 'id-ID');
+  },
+
   formatKpiElement(el, value, format) {
     const locale = this.isEn() ? 'en-US' : 'id-ID';
-    if (format === 'comma') {
-      el.textContent = Math.round(value).toLocaleString(locale);
-    } else if (format === 'million') {
-      el.textContent = value.toFixed(1) + 'M';
+    if (format === 'compact' || format === 'million') {
+      el.textContent = this.formatCompact(value);
     } else {
       el.textContent = Math.round(value).toLocaleString(locale);
     }
@@ -220,26 +234,33 @@ const OrionCharts = {
 
   
   getMergedGrowthDataset(periodKey) {
-    const base = ORION_DATA.growthTrend[periodKey];
+    const base12 = ORION_DATA.growthTrend['12m'];
     const snap = this.getStoreSnapshot();
 
-    const gained = [...base.gained];
-    const lost = [...base.lost];
-    const lastIdx = gained.length - 1;
+    const count = periodKey === '12m' ? 12 : 6;
+    const currentMonthIdx = new Date().getMonth();
 
+    const labels = [];
+    const fullMonths = [];
+    const gained = [];
+    const lost = [];
+
+    for (let i = count - 1; i >= 0; i--) {
+      const monthIdx = (currentMonthIdx - i + 12) % 12;
+      labels.push(this.trLabel(base12.labels[monthIdx]));
+      fullMonths.push(this.trLabel(base12.fullMonths[monthIdx]));
+      gained.push(base12.gained[monthIdx]);
+      lost.push(base12.lost[monthIdx]);
+    }
+
+    const lastIdx = gained.length - 1;
     if (lastIdx >= 0) {
       gained[lastIdx] += snap.liveUnitsSold * 12 + snap.receivedPoUnits * 5;
       lost[lastIdx] += snap.cancelledUnits * 10;
     }
 
-    return {
-      labels: base.labels.map((l) => this.trLabel(l)),
-      fullMonths: base.fullMonths.map((m) => this.trLabel(m)),
-      gained,
-      lost
-    };
+    return { labels, fullMonths, gained, lost };
   },
-
   
   renderGrowthTrendChart(periodKey) {
     const ctx = document.getElementById('growthTrendChart');
@@ -566,9 +587,7 @@ const OrionCharts = {
     const baseRows = ORION_DATA.platforms[periodKey] || [];
     const lastMonthRows = ORION_DATA.platforms.lastMonth || [];
     const snap = this.getStoreSnapshot();
-    const locale = this.isEn() ? 'en-US' : 'id-ID';
 
-    
     const liveChannelStats = {
       'kasir offline': { count: 0, customers: new Set() },
       whatsapp: { count: 0, customers: new Set() },
@@ -591,12 +610,6 @@ const OrionCharts = {
       return val;
     };
 
-    const formatCompact = (num) => {
-      if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
-      if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
-      return Math.round(num).toLocaleString(locale);
-    };
-
     const isThisMonth = periodKey === 'thisMonth';
 
     const mergedRows = baseRows.map((row) => {
@@ -611,7 +624,6 @@ const OrionCharts = {
       const totalOrders = isThisMonth ? baseOrders + stat.count : baseOrders;
       const totalReach = isThisMonth ? baseReach + stat.count * 45 : baseReach;
 
-      
       let growthText = String(row.growth || '0%').trim();
       if (!growthText.endsWith('%')) growthText += '%';
 
@@ -629,9 +641,9 @@ const OrionCharts = {
       return {
         name: this.trLabel(row.name),
         badgeClass: row.badgeClass,
-        followers: formatCompact(totalFollowers),
-        engagement: formatCompact(totalOrders),
-        reach: formatCompact(totalReach),
+        followers: this.formatCompact(totalFollowers),
+        engagement: this.formatCompact(totalOrders),
+        reach: this.formatCompact(totalReach),
         growth: growthText,
         growthClass: isNegative ? 'text-danger' : 'text-success'
       };
