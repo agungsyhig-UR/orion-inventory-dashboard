@@ -11,6 +11,7 @@ const OrionPembelian = {
   eventsBound: false,
   spendChart: null,
   supplierChart: null,
+  toastTimer: null,
 
   init() {
     this.loadOrders();
@@ -63,6 +64,13 @@ const OrionPembelian = {
     return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
   },
 
+  getSafeStock(product) {
+    const raw = product?.stok;
+    if (raw === '' || raw === null || raw === undefined) return 0;
+    const num = Number(raw);
+    return Number.isFinite(num) ? Math.max(0, num) : 0;
+  },
+
   getLocalIsoDate(offsetDays = 0) {
     const d = new Date();
     d.setDate(d.getDate() + offsetDays);
@@ -84,9 +92,41 @@ const OrionPembelian = {
     });
   },
 
-  showToast(message) {
-    if (window.OrionNav && typeof OrionNav.showToast === 'function') {
-      OrionNav.showToast(message);
+  showToast(message, type = 'success') {
+    const toast = document.getElementById('orionToast');
+    const msgEl = document.getElementById('orionToastMsg');
+    if (!toast || !msgEl) {
+      if (window.OrionNav && typeof OrionNav.showToast === 'function') {
+        OrionNav.showToast(message);
+      }
+      return;
+    }
+
+    const iconMap = {
+      success: 'bi bi-check-circle-fill text-success',
+      info: 'bi bi-info-circle-fill text-primary',
+      warning: 'bi bi-exclamation-triangle-fill text-warning',
+      danger: 'bi bi-x-circle-fill text-danger'
+    };
+
+    const iconEl = toast.querySelector('i');
+    if (iconEl) iconEl.className = iconMap[type] || iconMap.success;
+
+    toast.style.zIndex = '1090';
+    msgEl.textContent = message;
+    toast.classList.add('show');
+
+    clearTimeout(this.toastTimer);
+    if (window.OrionNav && window.OrionNav.toastTimer) {
+      clearTimeout(window.OrionNav.toastTimer);
+    }
+
+    this.toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3200);
+
+    if (window.OrionNav) {
+      window.OrionNav.toastTimer = this.toastTimer;
     }
   },
 
@@ -149,6 +189,12 @@ const OrionPembelian = {
       { id: 3, nama: 'Tumbler Stainless Orion 500ml', sku: 'ORN-003', kategori: 'Merchandise', harga: 165000, stok: 64 },
       { id: 4, nama: 'Dripper V60 Ceramic Putih', sku: 'ORN-004', kategori: 'Alat Seduh', harga: 120000, stok: 12 }
     ];
+  },
+
+  getLowStockProducts() {
+    return this.getCatalogProducts().filter(
+      (p) => this.getSafeStock(p) <= this.LOW_STOCK_THRESHOLD
+    );
   },
 
   /* ==================== STORAGE ==================== */
@@ -250,8 +296,8 @@ const OrionPembelian = {
     });
 
     document.getElementById('btnPoFillLowStock')?.addEventListener('click', () => {
-      this.fillLowStockToCart();
-      this.renderCart();
+      const changed = this.fillLowStockToCart();
+      if (changed) this.renderCart();
     });
 
     const supplierSelect = document.getElementById('poSupplierPreset');
@@ -366,6 +412,21 @@ const OrionPembelian = {
       if (e.detail && e.detail.source === 'pembelian') return;
       this.renderSmartRestockBanner();
     });
+    document.getElementById('modalBuatPembelian')?.addEventListener('shown.bs.modal', () => {
+      this.syncLowStockButtonState();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.lang-option')) {
+        setTimeout(() => this.syncLowStockButtonState(), 40);
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'orion_active_lang' || e.key === this.CATALOG_KEY) {
+        this.renderSmartRestockBanner();
+      }
+    });
   },
 
   initChartCarousel() {
@@ -436,6 +497,56 @@ const OrionPembelian = {
     });
   },
 
+  syncLowStockButtonState() {
+    const btn = document.getElementById('btnPoFillLowStock');
+    if (!btn) return;
+
+    const isEn = this.isEnglish();
+    const products = this.getCatalogProducts();
+    const lowCount = this.getLowStockProducts().length;
+    const isAllSafe = products.length > 0 && lowCount === 0;
+
+    btn.classList.toggle('is-all-safe', isAllSafe);
+
+    const iconEl = btn.querySelector('i');
+    const labelEl = btn.querySelector('span');
+    if (labelEl && labelEl.hasAttribute('data-modal-i18n')) {
+      labelEl.removeAttribute('data-modal-i18n');
+    }
+
+    if (isAllSafe) {
+      const safeLabel = isEn ? 'Stock Sufficient' : 'Stok Sudah Cukup';
+      if (iconEl) iconEl.className = 'bi bi-check-circle-fill me-1';
+      if (labelEl) {
+        labelEl.textContent = safeLabel;
+      } else {
+        btn.textContent = safeLabel;
+      }
+      btn.title = isEn
+        ? 'All product stock levels are currently sufficient'
+        : 'Semua stok produk saat ini sudah cukup';
+      return;
+    }
+
+    const defaultLabel = this.t(
+      'po.autoFillLow',
+      isEn ? 'Auto-Fill Low Stock' : 'Isi Otomatis Stok Menipis'
+    );
+    if (iconEl) iconEl.className = 'bi bi-magic me-1';
+    if (labelEl) {
+      labelEl.textContent = defaultLabel;
+    } else {
+      btn.textContent = defaultLabel;
+    }
+    btn.title = lowCount > 0
+      ? isEn
+        ? `Add ${lowCount} low-stock products to this PO`
+        : `Masukkan ${lowCount} produk stok menipis ke PO`
+      : isEn
+        ? 'Product catalog is empty'
+        : 'Katalog produk masih kosong';
+  },
+
   /* ==================== RENDERING ==================== */
 
   renderAll() {
@@ -480,13 +591,13 @@ const OrionPembelian = {
   },
 
   renderSmartRestockBanner() {
+    this.syncLowStockButtonState();
+
     const banner = document.getElementById('poSmartRestockBanner');
     const textEl = document.getElementById('poSmartRestockText');
     if (!banner || !textEl) return;
 
-    const lowProducts = this.getCatalogProducts().filter(
-      (p) => Number(p.stok) <= this.LOW_STOCK_THRESHOLD
-    );
+    const lowProducts = this.getLowStockProducts();
     if (!lowProducts.length) {
       banner.classList.add('d-none');
       return;
@@ -495,7 +606,7 @@ const OrionPembelian = {
     banner.classList.remove('d-none');
     const names = lowProducts
       .slice(0, 2)
-      .map((p) => `${this.escapeHtml(p.nama)} (${Number(p.stok) || 0} pcs)`)
+      .map((p) => `${this.escapeHtml(p.nama)} (${this.getSafeStock(p)} pcs)`)
       .join(', ');
     const extra = lowProducts.length > 2 ? ` & ${lowProducts.length - 2} produk lainnya` : '';
     textEl.innerHTML = `Stok menipis pada <strong>${names}${extra}</strong>. Siap dibuatkan PO otomatis.`;
@@ -525,12 +636,14 @@ const OrionPembelian = {
     const filtered = this.orders.filter((o) => {
       const matchStatus = statusFilter === 'ALL' || o.status === statusFilter;
       const matchBayar = bayarFilter === 'ALL' || o.bayarStatus === bayarFilter;
-      const itemNames = (o.items || []).map((i) => String(i.nama || '').toLowerCase()).join(' ');
+      const itemText = (o.items || [])
+        .map((i) => `${String(i.nama || '')} ${String(i.sku || '')}`.toLowerCase())
+        .join(' ');
       const matchQuery =
         !keyword ||
         o.id.toLowerCase().includes(keyword) ||
         o.supplier.toLowerCase().includes(keyword) ||
-        itemNames.includes(keyword);
+        itemText.includes(keyword);
       return matchStatus && matchBayar && matchQuery;
     });
 
@@ -564,7 +677,7 @@ const OrionPembelian = {
 
         const quickReceiveBtn =
           o.status !== 'Diterima' && o.status !== 'Dibatalkan'
-            ? `<button type="button" class="btn-quick-receive" data-quick-receive="${safeId}" title="Konfirmasi barang tiba & tambah stok">
+            ? `<button type="button" class="btn-quick-receive" data-quick-receive="${safeId}" title="Konfirmasi barang tiba &amp; tambah stok">
                  <i class="bi bi-box-arrow-in-down"></i>
                  <span>Terima</span>
                </button>`
@@ -642,13 +755,19 @@ const OrionPembelian = {
     if (etaInput) etaInput.value = this.getLocalIsoDate(2);
 
     const statusInput = document.getElementById('poInitialStatus');
+    const methodInput = document.getElementById('poPaymentMethod');
+    const payStatusInput = document.getElementById('poPaymentStatus');
     const qtyInput = document.getElementById('poProductQty');
     const shipInput = document.getElementById('poShippingInput');
     const discInput = document.getElementById('poDiscountInput');
     if (statusInput) statusInput.value = 'Diproses';
+    if (methodInput) methodInput.selectedIndex = 0;
+    if (payStatusInput) payStatusInput.value = 'Lunas';
     if (qtyInput) qtyInput.value = '10';
     if (shipInput) shipInput.value = '0';
     if (discInput) discInput.value = '0';
+
+    this.syncLowStockButtonState();
 
     if (autoFillLowStock) {
       this.fillLowStockToCart();
@@ -680,7 +799,7 @@ const OrionPembelian = {
       .map(
         (p) =>
           `<option value="${this.escapeHtml(p.sku)}" data-harga="${Number(p.harga) || 0}" data-nama="${this.escapeHtml(p.nama)}">
-            ${this.escapeHtml(p.nama)} (${this.escapeHtml(remLabel)}: ${Number(p.stok) || 0})
+            ${this.escapeHtml(p.nama)} (${this.escapeHtml(remLabel)}: ${this.getSafeStock(p)})
           </option>`
       )
       .join('');
@@ -695,29 +814,49 @@ const OrionPembelian = {
 
     const opt = select.options[select.selectedIndex];
     const sellPrice = Number(opt?.getAttribute('data-harga')) || 50000;
-    costInput.value = Math.round((sellPrice * 0.6) / 500) * 500;
+    costInput.value = Math.max(0, Math.round((sellPrice * 0.6) / 500) * 500);
   },
 
   fillLowStockToCart() {
     const products = this.getCatalogProducts();
-    const lowItems = products.filter((p) => Number(p.stok) <= this.LOW_STOCK_THRESHOLD);
-
-    if (!lowItems.length) {
+    if (!products.length) {
+      this.syncLowStockButtonState();
       this.showToast(
         this.isEnglish()
-          ? 'All product stock levels are currently safe!'
-          : 'Semua stok produk saat ini dalam kondisi aman!'
+          ? 'Product catalog is empty. Add a product first.'
+          : 'Katalog produk masih kosong. Tambahkan produk terlebih dahulu.',
+        'warning'
       );
-      return;
+      return false;
     }
 
+    const lowItems = this.getLowStockProducts();
+    if (!lowItems.length) {
+      this.syncLowStockButtonState();
+      this.showToast(
+        this.isEnglish()
+          ? 'All product stock is already sufficient! No low-stock items right now.'
+          : 'Semua stok produk sudah cukup! Tidak ada stok yang menipis saat ini.',
+        'info'
+      );
+      return false;
+    }
+
+    let addedCount = 0;
+    let updatedCount = 0;
+
     lowItems.forEach((p) => {
-      const neededQty = Math.max(10, this.IDEAL_STOCK_TARGET - Number(p.stok || 0));
-      const estCost = Math.round((Number(p.harga || 50000) * 0.6) / 500) * 500;
-      const existing = this.cart.find((c) => c.sku === p.sku);
+      const currentStock = this.getSafeStock(p);
+      const neededQty = Math.max(10, this.IDEAL_STOCK_TARGET - currentStock);
+      const estCost = Math.max(0, Math.round((Number(p.harga || 50000) * 0.6) / 500) * 500);
+      const pSku = String(p.sku || '').toLowerCase();
+      const existing = this.cart.find((c) => pSku && String(c.sku || '').toLowerCase() === pSku);
 
       if (existing) {
-        existing.qty = Math.max(existing.qty, neededQty);
+        if (existing.qty < neededQty) {
+          existing.qty = neededQty;
+          updatedCount += 1;
+        }
       } else {
         this.cart.push({
           sku: p.sku,
@@ -725,15 +864,39 @@ const OrionPembelian = {
           qty: neededQty,
           hargaBeli: estCost
         });
+        addedCount += 1;
       }
     });
 
+    if (addedCount === 0 && updatedCount === 0) {
+      this.showToast(
+        this.isEnglish()
+          ? 'All low-stock products are already in the PO list with sufficient quantity.'
+          : 'Semua produk menipis sudah masuk ke daftar PO dengan jumlah cukup.',
+        'info'
+      );
+      return false;
+    }
+
     this.cartError = false;
-    this.showToast(
-      this.isEnglish()
-        ? `${lowItems.length} low-stock products added to the PO list!`
-        : `${lowItems.length} produk menipis otomatis dimasukkan ke daftar PO!`
-    );
+    const isEn = this.isEnglish();
+    let msg;
+    if (addedCount > 0 && updatedCount > 0) {
+      msg = isEn
+        ? `${addedCount} low-stock products added & ${updatedCount} quantities updated!`
+        : `${addedCount} produk menipis ditambahkan & ${updatedCount} jumlah diperbarui!`;
+    } else if (addedCount > 0) {
+      msg = isEn
+        ? `${addedCount} low-stock products added to the PO list!`
+        : `${addedCount} produk menipis otomatis dimasukkan ke daftar PO!`;
+    } else {
+      msg = isEn
+        ? `Updated quantities for ${updatedCount} low-stock products to ideal target!`
+        : `Jumlah ${updatedCount} produk menipis diperbarui ke target stok ideal!`;
+    }
+
+    this.showToast(msg, 'success');
+    return true;
   },
 
   handleAddCartItem() {
@@ -747,7 +910,8 @@ const OrionPembelian = {
       this.showToast(
         this.isEnglish()
           ? 'Select a valid product first.'
-          : 'Pilih produk yang valid terlebih dahulu.'
+          : 'Pilih produk yang valid terlebih dahulu.',
+        'warning'
       );
       return;
     }
@@ -756,16 +920,18 @@ const OrionPembelian = {
     if (!Number.isFinite(parsedQty) || parsedQty < 1) {
       qtyInput.focus();
       this.showToast(
-        this.isEnglish() ? 'Minimum PO quantity is 1.' : 'Jumlah unit PO minimal 1.'
+        this.isEnglish() ? 'Minimum PO quantity is 1.' : 'Jumlah unit PO minimal 1.',
+        'warning'
       );
       return;
     }
 
     const opt = select.options[select.selectedIndex];
     const nama = opt?.getAttribute('data-nama') || sku;
-    const hargaBeli = Math.max(0, parseInt(costInput.value, 10) || 0);
+    const hargaBeli = Math.max(0, Math.round(Number(costInput.value) || 0));
+    const skuLower = String(sku).toLowerCase();
 
-    const existing = this.cart.find((c) => c.sku === sku);
+    const existing = this.cart.find((c) => String(c.sku || '').toLowerCase() === skuLower);
     if (existing) {
       existing.qty += parsedQty;
       existing.hargaBeli = hargaBeli;
@@ -779,7 +945,8 @@ const OrionPembelian = {
     this.showToast(
       this.isEnglish()
         ? `${nama} (${parsedQty} pcs) added to the PO list.`
-        : `${nama} (${parsedQty} unit) ditambahkan ke keranjang PO.`
+        : `${nama} (${parsedQty} unit) ditambahkan ke keranjang PO.`,
+      'success'
     );
   },
 
@@ -830,11 +997,11 @@ const OrionPembelian = {
           <div class="d-flex align-items-center gap-2">
             <div class="stock-stepper">
               <button type="button" class="stock-step-btn" data-po-dec="${idx}" aria-label="Kurangi jumlah">-</button>
-              <input type="number" class="stock-step-input" value="${item.qty}" min="1" data-po-qty="${idx}" aria-label="Jumlah item" />
+              <input type="number" class="stock-step-input" value="${Number(item.qty) || 1}" min="1" data-po-qty="${idx}" aria-label="Jumlah item" />
               <button type="button" class="stock-step-btn" data-po-inc="${idx}" aria-label="Tambah jumlah">+</button>
             </div>
             <strong class="text-dark" style="text-align: right; font-size: 0.84rem;">
-              ${this.formatRupiah(item.qty * item.hargaBeli)}
+              ${this.formatRupiah((Number(item.qty) || 0) * (Number(item.hargaBeli) || 0))}
             </strong>
             <button type="button" class="btn-delete-row" data-po-del="${idx}" aria-label="Hapus item">
               <i class="bi bi-trash"></i>
@@ -884,7 +1051,8 @@ const OrionPembelian = {
           this.showToast(
             this.isEnglish()
               ? `${removed.nama} removed from the PO list.`
-              : `${removed.nama} dihapus dari keranjang PO.`
+              : `${removed.nama} dihapus dari keranjang PO.`,
+            'info'
           );
         }
       });
@@ -894,7 +1062,10 @@ const OrionPembelian = {
   },
 
   updateCartSummary() {
-    const subtotal = this.cart.reduce((s, it) => s + it.qty * it.hargaBeli, 0);
+    const subtotal = this.cart.reduce(
+      (s, it) => s + (Number(it.qty) || 0) * (Number(it.hargaBeli) || 0),
+      0
+    );
     const ongkir = Math.max(0, Number(document.getElementById('poShippingInput')?.value) || 0);
     const rawDiskon = Math.max(0, Number(document.getElementById('poDiscountInput')?.value) || 0);
     const diskon = Math.min(rawDiskon, subtotal + ongkir);
@@ -915,7 +1086,8 @@ const OrionPembelian = {
       this.showToast(
         this.isEnglish()
           ? 'No products added yet! Add at least 1 product to this Purchase Order.'
-          : 'Produk belum ditambahkan! Tambahkan minimal 1 produk ke dalam Purchase Order.'
+          : 'Produk belum ditambahkan! Tambahkan minimal 1 produk ke dalam Purchase Order.',
+        'warning'
       );
       return;
     }
@@ -926,12 +1098,18 @@ const OrionPembelian = {
     if (preset === 'CUSTOM' && !customName) {
       customInput?.classList.add('is-invalid');
       customInput?.focus();
-      this.showToast(this.isEnglish() ? 'Please enter the supplier name.' : 'Isi nama supplier terlebih dahulu.');
+      this.showToast(
+        this.isEnglish() ? 'Please enter the supplier name.' : 'Isi nama supplier terlebih dahulu.',
+        'warning'
+      );
       return;
     }
     const supplier = preset === 'CUSTOM' ? customName : preset;
 
-    const subtotal = this.cart.reduce((s, it) => s + it.qty * it.hargaBeli, 0);
+    const subtotal = this.cart.reduce(
+      (s, it) => s + (Number(it.qty) || 0) * (Number(it.hargaBeli) || 0),
+      0
+    );
     const ongkir = Math.max(0, Number(document.getElementById('poShippingInput')?.value) || 0);
     const discInput = document.getElementById('poDiscountInput');
     const diskon = Math.max(0, Number(discInput?.value) || 0);
@@ -941,7 +1119,8 @@ const OrionPembelian = {
       this.showToast(
         this.isEnglish()
           ? 'Discount cannot exceed subtotal + shipping.'
-          : 'Diskon tidak boleh melebihi total subtotal + ongkos kirim.'
+          : 'Diskon tidak boleh melebihi total subtotal + ongkos kirim.',
+        'warning'
       );
       return;
     }
@@ -977,7 +1156,8 @@ const OrionPembelian = {
       this.showToast(
         this.isEnglish()
           ? 'Failed to save Purchase Order to browser storage.'
-          : 'Gagal menyimpan Purchase Order ke penyimpanan browser.'
+          : 'Gagal menyimpan Purchase Order ke penyimpanan browser.',
+        'danger'
       );
       return;
     }
@@ -996,13 +1176,20 @@ const OrionPembelian = {
     }
 
     this.renderAll();
-    const msg =
-      status === 'Diterima'
-        ? addedInfo.addedUnits > 0
-          ? `PO #${newPo.id} disimpan & +${addedInfo.addedUnits} unit masuk ke stok gudang!`
-          : `PO #${newPo.id} disimpan, tapi tidak ada SKU yang cocok di katalog (stok tidak berubah).`
-        : `Purchase Order #${newPo.id} berhasil diterbitkan!`;
-    this.showToast(msg);
+
+    if (status === 'Diterima' && addedInfo.addedUnits === 0) {
+      this.showToast(
+        `PO #${newPo.id} disimpan, tapi tidak ada SKU yang cocok di katalog (stok tidak berubah).`,
+        'warning'
+      );
+    } else if (status === 'Diterima') {
+      this.showToast(
+        `PO #${newPo.id} disimpan & +${addedInfo.addedUnits} unit masuk ke stok gudang!`,
+        'success'
+      );
+    } else {
+      this.showToast(`Purchase Order #${newPo.id} berhasil diterbitkan!`, 'success');
+    }
   },
 
   /* ==================== STOCK SYNC & ACTIONS ==================== */
@@ -1027,13 +1214,13 @@ const OrionPembelian = {
       const itSku = String(it.sku || '').toLowerCase();
       const itNama = String(it.nama || '').toLowerCase();
       const qty = Math.max(0, Number(it.qty || 0));
-      const prod = products.find(
-        (p) =>
-          (itSku && String(p.sku || '').toLowerCase() === itSku) ||
-          (itNama && String(p.nama || '').toLowerCase() === itNama)
-      );
+      const prod =
+        (itSku && products.find((p) => String(p.sku || '').toLowerCase() === itSku)) ||
+        (itNama && products.find((p) => String(p.nama || '').toLowerCase() === itNama)) ||
+        null;
+
       if (prod) {
-        prod.stok = Math.max(0, Number(prod.stok || 0)) + qty;
+        prod.stok = this.getSafeStock(prod) + qty;
         matched += 1;
         addedUnits += qty;
       }
@@ -1075,7 +1262,7 @@ const OrionPembelian = {
     po.status = 'Diterima';
     if (!this.saveOrders()) {
       po.status = prevStatus;
-      this.showToast('Gagal menyimpan perubahan status PO.');
+      this.showToast('Gagal menyimpan perubahan status PO.', 'danger');
       return;
     }
 
@@ -1086,7 +1273,8 @@ const OrionPembelian = {
     this.showToast(
       addedUnits > 0
         ? `Barang #${po.id} diterima! +${addedUnits} unit ditambahkan ke stok gudang.`
-        : `Status #${po.id} diubah ke Diterima, tapi tidak ada SKU cocok di katalog (stok tidak bertambah).`
+        : `Status #${po.id} diubah ke Diterima, tapi tidak ada SKU cocok di katalog (stok tidak bertambah).`,
+      addedUnits > 0 ? 'success' : 'warning'
     );
   },
 
@@ -1103,13 +1291,16 @@ const OrionPembelian = {
     po.status = newStatus;
     if (!this.saveOrders()) {
       po.status = prevStatus;
-      this.showToast('Gagal menyimpan perubahan status PO.');
+      this.showToast('Gagal menyimpan perubahan status PO.', 'danger');
       return;
     }
 
     this.renderAll();
     this.refreshDetailIfOpen(poId);
-    this.showToast(`Status #${po.id} diperbarui menjadi "${newStatus}".`);
+    this.showToast(
+      `Status #${po.id} diperbarui menjadi "${newStatus}".`,
+      newStatus === 'Dibatalkan' ? 'warning' : 'info'
+    );
   },
 
   markPoPaid(poId) {
@@ -1120,13 +1311,13 @@ const OrionPembelian = {
     po.bayarStatus = 'Lunas';
     if (!this.saveOrders()) {
       po.bayarStatus = prevBayar;
-      this.showToast('Gagal menyimpan perubahan status pembayaran.');
+      this.showToast('Gagal menyimpan perubahan status pembayaran.', 'danger');
       return;
     }
 
     this.renderAll();
     this.refreshDetailIfOpen(poId);
-    this.showToast(`Tagihan #${po.id} telah ditandai Lunas!`);
+    this.showToast(`Tagihan #${po.id} telah ditandai Lunas!`, 'success');
   },
 
   /* ==================== DETAIL MODAL ==================== */
@@ -1189,10 +1380,25 @@ const OrionPembelian = {
     }
 
     const isDone = po.status === 'Diterima' || po.status === 'Dibatalkan';
-    document.getElementById('btnPoReceiveGoods')?.classList.toggle('d-none', isDone);
-    document.getElementById('btnPoMarkShipped')?.classList.toggle('d-none', po.status !== 'Diproses');
-    document.getElementById('btnPoMarkPaid')?.classList.toggle('d-none', po.bayarStatus === 'Lunas' || po.status === 'Dibatalkan');
-    document.getElementById('btnPoCancelOrder')?.classList.toggle('d-none', isDone);
+    const canReceive = !isDone;
+    const canShip = po.status === 'Diproses';
+    const canPay = po.bayarStatus !== 'Lunas' && po.status !== 'Dibatalkan';
+    const canCancel = !isDone;
+
+    document.getElementById('poDetailPrimaryWrap')?.classList.toggle('d-none', !canReceive);
+    document.getElementById('btnPoReceiveGoods')?.classList.toggle('d-none', !canReceive);
+    document.getElementById('btnPoMarkShipped')?.classList.toggle('d-none', !canShip);
+    document.getElementById('btnPoMarkPaid')?.classList.toggle('d-none', !canPay);
+    document.getElementById('btnPoCancelOrder')?.classList.toggle('d-none', !canCancel);
+    document.getElementById('poDetailDangerWrap')?.classList.toggle('d-none', !canCancel);
+
+    const secondaryGrid = document.getElementById('poDetailSecondaryGrid');
+    if (secondaryGrid) {
+      const visibleCount = Array.from(secondaryGrid.querySelectorAll('button')).filter(
+        (btn) => !btn.classList.contains('d-none')
+      ).length;
+      secondaryGrid.dataset.count = String(Math.max(1, visibleCount));
+    }
   },
 
   openDetailModal(poId) {
@@ -1221,7 +1427,10 @@ const OrionPembelian = {
       `Tanggal: ${po.tanggal} | Target Tiba: ${po.eta || '-'}`,
       `--------------------------------`,
       ...(po.items || []).map(
-        (it) => `• ${it.nama} (${it.qty} pcs) = ${this.formatRupiah(it.qty * it.hargaBeli)}`
+        (it) =>
+          `• ${it.nama} (${Number(it.qty) || 0} pcs) = ${this.formatRupiah(
+            (Number(it.qty) || 0) * (Number(it.hargaBeli) || 0)
+          )}`
       ),
       `--------------------------------`,
       `*Total Tagihan: ${this.formatRupiah(total)}* (${po.metode} - ${po.bayarStatus})`,
@@ -1240,7 +1449,9 @@ const OrionPembelian = {
       try {
         const ta = document.createElement('textarea');
         ta.value = text;
+        ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
@@ -1252,7 +1463,8 @@ const OrionPembelian = {
     this.showToast(
       copied
         ? `Format PO #${po.id} disalin! Siap ditempel ke WhatsApp supplier.`
-        : `Gagal menyalin format PO #${po.id} secara otomatis.`
+        : `Gagal menyalin format PO #${po.id} secara otomatis.`,
+      copied ? 'success' : 'danger'
     );
   },
 
@@ -1296,9 +1508,9 @@ const OrionPembelian = {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-    this.showToast('Laporan Pembelian CSV berhasil diunduh!');
+    this.showToast('Laporan Pembelian CSV berhasil diunduh!', 'success');
   },
 
   /* ==================== CHARTS ==================== */
