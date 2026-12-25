@@ -4116,16 +4116,12 @@ body {
   }
 
   
-  #modalDetailInvoice .modal-footer,
-  #modalDetailPembelian .modal-footer,
-  #modalDetailRiwayat .modal-footer {
+  #modalDetailInvoice .modal-footer{
     flex-direction: column;
     align-items: stretch;
   }
 
-  #modalDetailInvoice .modal-footer > div,
-  #modalDetailPembelian .modal-footer > div,
-  #modalDetailRiwayat .modal-footer > div {
+  #modalDetailInvoice .modal-footer > div{
     width: 100%;
     margin-left: 0 !important;
     justify-content: flex-end;
@@ -5183,44 +5179,165 @@ body {
 }
 
 /* =========================================
-   PRODUK CARD: GARIS PEMBATAS & HARGA SEJAJAR
+   PRODUK CARD: GRID & LAYOUT RESPONSIF
    ========================================= */
+#produkGridContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 0;
+  --bs-gutter-x: 0;
+  --bs-gutter-y: 0;
+}
+
+#produkGridContainer > [class*="col-"] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
 #produkGridContainer .product-grid-card {
   height: 100%;
   display: flex;
   flex-direction: column;
+  border-radius: 18px;
+}
+
+#produkGridContainer .product-card-media {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+}
+
+#produkGridContainer .product-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.28s ease;
+}
+
+#produkGridContainer .product-card-media .fallback-big-icon {
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+}
+
+#produkGridContainer .product-card-sku {
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  max-width: calc(48% - 10px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.68rem;
+  padding: 3px 8px;
+}
+
+#produkGridContainer .product-card-status {
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  max-width: calc(52% - 8px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+#produkGridContainer .product-card-status .badge,
+#produkGridContainer .product-card-status .kpi-growth {
+  font-size: 0.66rem;
+  line-height: 1.2;
+  padding: 3px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 #produkGridContainer .product-card-body {
   flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-direction: column;
+  padding: 13px 14px 14px;
+}
+
+#produkGridContainer .product-card-cat {
+  font-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#produkGridContainer .product-card-title {
+  font-size: clamp(0.84rem, 1.1vw, 0.94rem);
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 #produkGridContainer .product-card-note {
-  margin-bottom: 0.65rem;
+  font-size: clamp(0.7rem, 0.95vw, 0.75rem);
+  line-height: 1.35;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 #produkGridContainer .product-card-footer {
   margin-top: auto;
+  padding-top: 10px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.45rem;
+  gap: 8px;
 }
 
-#produkGridContainer .product-card-price,
-#produkGridContainer .product-card-stock {
+#produkGridContainer .product-card-footer > .min-w-0 {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#produkGridContainer .product-card-price {
+  font-size: clamp(0.86rem, 1.15vw, 0.96rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Di dalam card jadi ikon aja biar harga nggak kejepit */
-#produkGridContainer .btn-edit-produk {
+#produkGridContainer .product-card-stock {
+  font-size: clamp(0.7rem, 0.95vw, 0.75rem);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#produkGridContainer .product-card-footer > div:last-child {
+  margin-left: auto;
+}
+
+#produkGridContainer .btn-edit-produk,
+#produkGridContainer .btn-delete-row {
   width: 32px;
   height: 32px;
   min-height: 32px;
   padding: 0;
   border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
@@ -5228,15 +5345,113 @@ body {
   display: none !important;
 }
 
+#produkGridContainer .btn-delete-row {
+  border: 1px solid #FECACA;
+  background-color: #FEF2F2;
+  color: #DC2626;
+}
+
+#produkGridContainer .btn-delete-row:hover {
+  background-color: #DC2626;
+  border-color: #DC2626;
+  color: #FFFFFF;
+}
+
+@media (hover: hover) {
+  #produkGridContainer .product-grid-card:hover .product-card-media img {
+    transform: scale(1.04);
+  }
+}
+
+@media (hover: none) {
+  #produkGridContainer .product-grid-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@media (max-width: 991.98px) {
+  #produkGridContainer {
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 14px;
+  }
+}
+
 @media (max-width: 575.98px) {
-  #produkGridContainer .product-card-price {
-    font-size: 0.88rem;
+  #produkGridContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
-  #produkGridContainer .btn-edit-produk {
-    width: 28px;
-    height: 28px;
-    min-height: 28px;
+  #produkGridContainer .product-grid-card {
+    border-radius: 14px;
+  }
+
+  #produkGridContainer .product-card-sku {
+    top: 7px;
+    left: 7px;
+    font-size: 0.62rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  #produkGridContainer .product-card-status {
+    top: 7px;
+    right: 7px;
+  }
+
+  #produkGridContainer .product-card-status .badge,
+  #produkGridContainer .product-card-status .kpi-growth {
+    font-size: 0.6rem;
+    padding: 2px 6px;
+  }
+
+  #produkGridContainer .product-card-body {
+    padding: 10px 10px 11px;
+  }
+
+ #produkGridContainer .product-card-note {
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    margin-bottom: 8px;
+  }
+
+  #produkGridContainer .product-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  #produkGridContainer .product-card-footer > div:last-child {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-end;
+    gap: 6px !important;
+  }
+
+  #produkGridContainer .btn-edit-produk,
+  #produkGridContainer .btn-delete-row {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  #produkGridContainer {
+    grid-template-columns: 1fr;
+  }
+
+  #produkGridContainer .product-card-footer {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  #produkGridContainer .product-card-footer > div:last-child {
+    width: auto;
+    margin-left: auto;
   }
 }
 
@@ -5396,4 +5611,490 @@ body {
   .heatmap-time-label:nth-last-child(1) {
     visibility: hidden;
   }
+}
+
+/* === Detail Pembelian (PO): Footer Tombol Seimbang (langsung cocok HTML lama) === */
+
+#modalDetailPembelian .modal-footer {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+
+#modalDetailPembelian .modal-footer > * {
+  margin: 0 !important;
+}
+
+/* Grup atas & tengah: Terima, Salin PO, Kirim, Lunasi */
+#modalDetailPembelian .modal-footer > div {
+  order: 1;
+  width: 100%;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+
+/* Tombol utama full-width di baris paling atas */
+#modalDetailPembelian #btnPoReceiveGoods {
+  order: 1;
+  flex: 1 0 100%;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 16px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+/* Tombol sekunder otomatis rata lebar (1, 2, atau 3 tombol) */
+#modalDetailPembelian #btnPoCopyWhatsapp,
+#modalDetailPembelian #btnPoMarkShipped,
+#modalDetailPembelian #btnPoMarkPaid {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+#modalDetailPembelian #btnPoCopyWhatsapp { order: 2; }
+#modalDetailPembelian #btnPoMarkShipped  { order: 3; }
+#modalDetailPembelian #btnPoMarkPaid     { order: 4; }
+
+/* Batalkan PO pindah ke paling bawah, outline merah kalem (nggak blok merah penuh) */
+#modalDetailPembelian #btnPoCancelOrder {
+  order: 2;
+  width: 100%;
+  height: 40px;
+  padding: 0 16px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #FCA5A5;
+  color: #DC2626;
+  transition: all 0.2s ease;
+}
+
+#modalDetailPembelian #btnPoCancelOrder:hover,
+#modalDetailPembelian #btnPoCancelOrder:focus-visible {
+  background: #FEF2F2;
+  border-color: #F87171;
+  color: #B91C1C;
+}
+
+/* Reset me-1 bawaan HTML supaya jarak ikon semua tombol sama rata */
+#modalDetailPembelian .modal-footer button i {
+  margin-right: 0 !important;
+  line-height: 1;
+}
+
+@media (max-width: 575.98px) {
+  #modalDetailPembelian .modal-footer {
+    padding: 12px 14px !important;
+  }
+
+  #modalDetailPembelian #btnPoReceiveGoods,
+  #modalDetailPembelian #btnPoCopyWhatsapp,
+  #modalDetailPembelian #btnPoMarkShipped,
+  #modalDetailPembelian #btnPoMarkPaid,
+  #modalDetailPembelian #btnPoCancelOrder {
+    font-size: 0.8rem;
+    padding: 0 10px !important;
+  }
+
+  /* Di HP saat 3 tombol sekunder muncul: Salin PO full-width, Kirim & Lunasi 50:50 */
+  #modalDetailPembelian .modal-footer > div:has(#btnPoMarkShipped:not(.d-none)):has(#btnPoMarkPaid:not(.d-none)) #btnPoCopyWhatsapp {
+    flex: 1 0 100%;
+  }
+}
+
+/* === Halaman Stok: Anti-Geser & Rapihin Tabel, Grid, KPI, Banner === */
+
+/* 1. Rapihin input stepper secara umum (termasuk hide panah di Firefox) */
+.stock-step-input {
+  appearance: textfield;
+  -moz-appearance: textfield;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Kartu KPI & badge filter di header halaman stok */
+#page-stok .stok-kpi-filter {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#page-stok .stok-kpi-filter .kpi-label {
+  min-width: 0;
+  line-height: 1.25;
+}
+
+#page-stok .stok-kpi-filter .kpi-icon-badge,
+#page-stok .stok-filter-pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+#page-stok .stok-filter-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 9px;
+}
+
+#page-stok .stok-kpi-filter .kpi-number {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* 3. Chip Prioritas Restock lebih rata */
+#stokUrgentList .urgent-chip-card .btn-set-ideal {
+  height: 30px;
+  min-width: 56px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4. Pembungkus tabel + scrollbar tipis */
+#stokListContainer .orion-card {
+  overflow: hidden;
+}
+
+#stokListContainer .table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+#stokListContainer .table-responsive::-webkit-scrollbar {
+  height: 6px;
+}
+
+#stokListContainer .table-responsive::-webkit-scrollbar-thumb {
+  background: #D8DCE6;
+  border-radius: 999px;
+}
+
+/* 5. Kunci lebar kolom tabel biar nggak geser pas angka/status berubah */
+#stokListContainer .orion-table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 930px;
+}
+
+#stokListContainer .orion-table thead th {
+  padding: 0 10px 12px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+#stokListContainer .orion-table tbody td {
+  padding: 12px 10px;
+  vertical-align: middle;
+}
+
+#stokListContainer .orion-table th:nth-child(1),
+#stokListContainer .orion-table td:nth-child(1) {
+  width: auto;
+}
+
+#stokListContainer .orion-table th:nth-child(2),
+#stokListContainer .orion-table td:nth-child(2) {
+  width: 144px;
+}
+
+#stokListContainer .orion-table th:nth-child(3),
+#stokListContainer .orion-table td:nth-child(3) {
+  width: 188px;
+}
+
+#stokListContainer .orion-table th:nth-child(4),
+#stokListContainer .orion-table td:nth-child(4) {
+  width: 120px;
+  text-align: center;
+}
+
+#stokListContainer .orion-table th:nth-child(5),
+#stokListContainer .orion-table td:nth-child(5) {
+  width: 232px;
+  text-align: right;
+}
+
+/* Kolom 1: nama & SKU rapi pakai ellipsis */
+#stokListContainer .orion-table tbody td:nth-child(1) > .d-flex {
+  min-width: 0;
+}
+
+#stokListContainer .orion-table tbody td:nth-child(1) > .d-flex > div {
+  min-width: 0;
+  flex: 1;
+}
+
+#stokListContainer .orion-table tbody td:nth-child(1) > .d-flex > div > div,
+#stokListContainer .orion-table tbody td:nth-child(1) > .d-flex > div > small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Kolom 2: kapasitas stok + angka tabular */
+#stokListContainer .orion-table tbody td:nth-child(2) > .d-flex {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#stokListContainer .orion-table tbody td:nth-child(2) .progress,
+#stokListContainer .compact-stock-card .progress {
+  background: #EEF0F6;
+}
+
+/* Kolom 3: pill saran ideal lebar seragam */
+#stokListContainer .compact-advice-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kolom 4 & badge grid: lebar seragam (Perlu Restock / Ideal / Berlebih) */
+#stokListContainer .orion-table tbody td:nth-child(4) > span,
+#stokListContainer .compact-stock-card > div:first-child > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 98px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Kolom 5: wrapper stepper + tombol cepat terkunci di posisi tetap */
+#stokListContainer .orion-table tbody td:nth-child(5) > .d-inline-flex {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+/* Ukuran stepper terkunci (tabel & grid) */
+#stokListContainer .stock-stepper {
+  flex: 0 0 120px;
+  width: 120px;
+  height: 34px;
+  display: inline-flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+#stokListContainer .stock-step-btn {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 100%;
+  padding: 0;
+  font-size: 0.96rem;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#stokListContainer .stock-step-btn:active {
+  background: #FFE5D9;
+  color: #E0531F;
+}
+
+#stokListContainer .stock-step-input {
+  flex: 1 1 54px;
+  width: 54px;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px;
+}
+
+#stokListContainer .stock-step-input:focus {
+  background: #FFF9F6;
+  box-shadow: inset 0 0 0 1.5px var(--accent-orange);
+}
+
+/* Slot tombol cepat tabel: lebar "Set 112" dan pill "Pas" persis sama */
+#stokListContainer .orion-table tbody td:nth-child(5) .btn-set-ideal,
+#stokListContainer .orion-table tbody td:nth-child(5) .text-success {
+  flex: 0 0 78px;
+  width: 78px;
+  height: 34px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  border-radius: 999px;
+}
+
+/* Tampilan mode grid kartu ringkas */
+#stokListContainer .compact-stock-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 14px;
+}
+
+#stokListContainer .compact-stock-card > div:first-child {
+  min-width: 0;
+}
+
+#stokListContainer .compact-stock-card > div:first-child > .text-truncate {
+  min-width: 0;
+  flex: 1;
+}
+
+#stokListContainer .compact-stock-card > div:last-child {
+  margin-top: auto;
+  flex-wrap: nowrap;
+}
+
+#stokListContainer .compact-stock-card > div:last-child .btn-set-ideal,
+#stokListContainer .compact-stock-card > div:last-child .text-success {
+  flex: 0 0 94px;
+  width: 94px;
+  height: 34px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  border-radius: 999px;
+}
+
+/* Samain gaya status "Pas" biar seimbang sama tombol Set Ideal */
+#stokListContainer .orion-table tbody td:nth-child(5) .text-success,
+#stokListContainer .compact-stock-card > div:last-child .text-success {
+  background: #E8F9EF;
+  border: 1px solid #BBF7D0;
+  color: #15803D !important;
+}
+
+/* 6. Responsif HP */
+@media (max-width: 575.98px) {
+  #page-stok .stok-kpi-filter {
+    padding: 12px;
+  }
+
+  #page-stok .stok-kpi-filter .kpi-label {
+    font-size: 0.74rem;
+  }
+
+  #page-stok .stok-kpi-filter .kpi-icon-badge {
+    width: 28px;
+    height: 28px;
+    font-size: 0.82rem;
+  }
+
+  #page-stok .stok-kpi-filter .kpi-number {
+    font-size: clamp(1.05rem, 4.4vw, 1.25rem);
+  }
+
+  #page-stok .stok-kpi-filter .kpi-footer-text {
+    font-size: 0.7rem;
+  }
+
+  #stokListContainer .orion-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  #stokListContainer .compact-stock-card {
+    padding: 12px;
+  }
+
+  #stokListContainer .compact-stock-card .stock-stepper {
+    flex: 0 0 112px;
+    width: 112px;
+    height: 30px;
+  }
+
+  #stokListContainer .compact-stock-card .stock-step-btn {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 100%;
+  }
+
+  #stokListContainer .compact-stock-card .stock-step-input {
+    flex: 1 1 50px;
+    width: 50px;
+    height: 100%;
+    font-size: 0.82rem;
+  }
+
+  #stokListContainer .compact-stock-card > div:last-child .btn-set-ideal,
+  #stokListContainer .compact-stock-card > div:last-child .text-success {
+    flex: 0 0 86px;
+    width: 86px;
+    height: 30px;
+    font-size: 0.72rem;
+    padding: 0 8px;
+  }
+}/* === Tombol Isi Otomatis Stok Menipis: Hijau Saat Stok Sudah Cukup === */
+#btnPoFillLowStock.is-all-safe {
+  border-color: #86EFAC;
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+#btnPoFillLowStock.is-all-safe:hover,
+#btnPoFillLowStock.is-all-safe:focus-visible {
+  background: #16A34A;
+  border-color: #16A34A;
+  color: #FFFFFF;
 }
