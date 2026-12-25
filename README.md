@@ -130,8 +130,8 @@ orion-inventory-dashboard/
 
 - **Website yang sudah di-deploy:** https://orion-website-ku.vercel.app/
 - **Repository source code:** https://github.com/agungsyhig-UR/orion-inventory-dashboard
-- **Video demo (maksimal 3 menit):** https://youtu.be/FYGLmaHfREs?si=blpZ4H9fQuziD9_4
-- **Dokumen ringkasan PDF (3 sampai 5 halaman):** https://drive.google.com/file/d/1LSW1g9gOQklyCaH6vIuTqgM65NNrezCz/view?usp=sharing
+- **Video demo (maksimal 3 menit):** https://youtu.be/Y9zFPLdIxm4?si=U5JAe8UwCjt6_zhk
+- **Dokumen ringkasan PDF (3 sampai 5 halaman):** https://drive.google.com/file/d/1r0sk4aq-R0kYw9BiBM2GdRZrITrzLbfS/view?usp=drive_link
    
 ## 9. Akun Demonstrasi untuk Juri
 
