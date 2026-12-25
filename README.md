@@ -83,7 +83,7 @@ Aplikasi ini dibangun menggunakan arsitektur *client-side* murni tanpa proses *b
 2. **Menjalankan Secara Lokal:**
    - Kloning repositori ini:
      ```bash
-     git clone [https://github.com/agungsyhig-UR/orion-inventory-dashboard.git](https://github.com/agungsyhig-UR/orion-inventory-dashboard.git)
+     git clone https://github.com/agungsyhig-UR/orion-inventory-dashboard.git
      ```
    - Masuk ke folder proyek (`cd orion-inventory-dashboard`), lalu buka berkas `index.html` langsung di peramban, atau jalankan peladen lokal statis seperti ekstensi **Live Server** di Visual Studio Code maupun perintah `npx serve .` (Node.js v18+ opsional).
 
