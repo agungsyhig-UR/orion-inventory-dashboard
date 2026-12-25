@@ -6,16 +6,16 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Orion — Dashboard &amp; Manajemen Inventori</title>
 
-  <!-- Fonts -->
+  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Bootstrap 5 & Icons -->
+  
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
 
-  <!-- Custom Style & Leaflet -->
+  
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
@@ -24,7 +24,7 @@
 
   <div class="orion-app" id="orionApp">
 
-    <!-- SIDEBAR -->
+    
     <aside class="orion-sidebar" id="orionSidebar">
       <div class="sidebar-header">
         <a href="#" class="brand-logo" data-nav="dashboard">
@@ -100,10 +100,10 @@
       </div>
     </aside>
 
-    <!-- MAIN -->
+    
     <div class="orion-main">
 
-      <!-- TOPBAR -->
+      
       <header class="orion-topbar">
         <div class="d-flex align-items-center gap-2 d-lg-none flex-shrink-0">
           <button
@@ -157,7 +157,7 @@
         </div>
 
         <div class="topbar-actions">
-          <!-- Pesan -->
+          
           <div class="dropdown">
             <button
               type="button"
@@ -190,7 +190,7 @@
             </div>
           </div>
 
-          <!-- Notifikasi -->
+          
           <div class="dropdown">
             <button
               type="button"
@@ -223,7 +223,7 @@
             </div>
           </div>
 
-          <!-- Bahasa -->
+          
           <div class="dropdown">
             <button
               class="lang-selector-btn dropdown-toggle"
@@ -281,7 +281,7 @@
             </ul>
           </div>
 
-          <!-- Profil & Backup -->
+          
           <div class="dropdown">
             <button
               type="button"
@@ -353,10 +353,10 @@
         </div>
       </header>
 
-      <!-- CONTENT -->
+      
       <main class="orion-content">
 
-        <!-- PAGE: DASHBOARD -->
+        
         <section class="spa-page active" id="page-dashboard">
           <div class="page-header-row">
             <div>
@@ -411,7 +411,7 @@
                   <span class="kpi-icon-badge badge-green"><i class="bi bi-eye-fill"></i></span>
                 </div>
                 <div class="kpi-value-row">
-                  <span class="kpi-number" data-target="1.8" data-format="million">0</span>
+                 <span class="kpi-number" data-target="1800000" data-format="compact">0</span>
                   <span class="kpi-growth positive">+12 %</span>
                 </div>
                 <div class="kpi-footer-text">dari bulan lalu</div>
@@ -425,7 +425,7 @@
                   <span class="kpi-icon-badge badge-coral"><i class="bi bi-box2-heart-fill"></i></span>
                 </div>
                 <div class="kpi-value-row">
-                  <span class="kpi-number" data-target="3.2" data-format="million">0</span>
+                  <span class="kpi-number" data-target="142800" data-format="compact">0</span>
                   <span class="kpi-growth positive">+8 %</span>
                 </div>
                 <div class="kpi-footer-text">dari bulan lalu</div>
@@ -558,7 +558,7 @@
           </div>
         </section>
 
-        <!-- PAGE: PRODUK -->
+        
         <section class="spa-page" id="page-produk">
           <div class="page-header-row">
             <div>
@@ -627,7 +627,7 @@
           </div>
         </section>
 
-        <!-- PAGE: PENJUALAN -->
+        
         <section class="spa-page" id="page-penjualan">
           <div class="page-header-row">
             <div>
@@ -792,7 +792,7 @@
           </div>
         </section>
 
-        <!-- PAGE: PEMBELIAN -->
+        
         <section class="spa-page" id="page-pembelian">
           <div class="page-header-row">
             <div>
@@ -984,7 +984,7 @@
           </div>
         </section>
 
-        <!-- PAGE: STOK -->
+        
         <section class="spa-page" id="page-stok">
           <div class="page-header-row">
             <div>
@@ -1073,7 +1073,7 @@
           <div id="stokListContainer"></div>
         </section>
 
-        <!-- PAGE: RIWAYAT TRANSAKSI -->
+        
         <section class="spa-page" id="page-riwayat-transaksi">
           <div class="page-header-row">
             <div>
@@ -1259,7 +1259,7 @@
           </div>
         </section>
 
-        <!-- PAGE: STOCK OPNAME -->
+        
         <section class="spa-page" id="page-stock-opname">
           <div class="page-header-row">
             <div>
@@ -1414,7 +1414,7 @@
       </main>
     </div>
 
-    <!-- BOTTOM NAV MOBILE -->
+    
     <nav class="orion-bottom-nav d-lg-none" id="orionBottomNav" aria-label="Navigasi Bawah HP">
       <button class="bottom-nav-item active" data-nav="dashboard">
         <i class="bi bi-speedometer2"></i>
@@ -1440,7 +1440,7 @@
     </nav>
   </div>
 
-  <!-- MOBILE MENU DRAWER -->
+  
   <div class="offcanvas offcanvas-start orion-mobile-drawer d-lg-none" tabindex="-1" id="mobileMenuDrawer" aria-labelledby="mobileMenuDrawerLabel">
     <div class="offcanvas-header border-bottom">
       <div class="d-flex align-items-center gap-2">
@@ -1501,7 +1501,7 @@
     </div>
   </div>
 
-  <!-- MODAL: TAMBAH / EDIT PRODUK -->
+  
 <div class="modal fade orion-modal" id="modalTambahProduk" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -1521,7 +1521,7 @@
       </div>
 
       <form id="formTambahProduk">
-        <!-- Penanda tersembunyi: kosong = mode Tambah, terisi = mode Edit -->
+        
         <input type="hidden" id="inputProdukEditId" value="" />
 
         <div class="modal-body p-4">
@@ -1584,7 +1584,7 @@
   </div>
 </div>
 
-  <!-- MODAL: BUAT PENJUALAN -->
+  
   <div class="modal fade orion-modal" id="modalBuatPenjualan" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -1696,7 +1696,7 @@
     </div>
   </div>
 
-  <!-- MODAL: DETAIL STRUK PENJUALAN -->
+  
   <div class="modal fade orion-modal" id="modalDetailInvoice" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -1738,7 +1738,7 @@
     </div>
   </div>
 
-  <!-- MODAL: BUAT PURCHASE ORDER -->
+  
   <div class="modal fade orion-modal" id="modalBuatPembelian" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -1883,7 +1883,7 @@
     </div>
   </div>
 
-  <!-- MODAL: DETAIL PURCHASE ORDER -->
+  
   <div class="modal fade orion-modal" id="modalDetailPembelian" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -1935,7 +1935,7 @@
     </div>
   </div>
 
-  <!-- MODAL: CATAT MUTASI MANUAL -->
+  
   <div class="modal fade orion-modal" id="modalCatatMutasi" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -2007,7 +2007,7 @@
     </div>
   </div>
 
-  <!-- MODAL: DETAIL RIWAYAT -->
+  
   <div class="modal fade orion-modal" id="modalDetailRiwayat" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -2048,7 +2048,7 @@
     </div>
   </div>
 
-  <!-- MODAL: DETAIL STOCK OPNAME -->
+  
   <div class="modal fade orion-modal" id="modalDetailOpname" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -2084,7 +2084,7 @@
     </div>
   </div>
 
-  <!-- MODAL: KONFIRMASI SIMPAN STOCK OPNAME -->
+  
 <div class="modal fade orion-modal" id="modalKonfirmasiOpname" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -2138,7 +2138,7 @@
   </div>
 </div>
 
-  <!-- TOMBOL FLOATING TANYA ORION -->
+  
   <button class="btn-tanya-orion" id="btnTanyaOrion" title="Tanya Orion Asisten" aria-label="Tanya Orion Asisten">
     <svg class="sparkle-icon" width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
       <path d="M10 2L11.8 7.2L17 9L11.8 10.8L10 16L8.2 10.8L3 9L8.2 7.2L10 2Z"/>
@@ -2148,7 +2148,7 @@
     <span class="tanya-orion-text">Tanya Orion</span>
   </button>
 
-  <!-- MODAL: TANYA ORION ASISTEN AI (SHORTCUT STICKY DI ATAS INPUT) -->
+  
   <div class="modal fade orion-modal" id="orionAssistantModal" tabindex="-1" aria-labelledby="orionModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -2170,14 +2170,14 @@
           </button>
         </div>
 
-        <!-- Hanya area pesan ini yang ikut ter-scroll -->
+        
         <div class="modal-body assistant-modal-body" id="assistantChatBody">
           <div class="chat-bubble bot">
             Halo! Saya <strong>Orion Asisten</strong>. Saya sudah terhubung dengan data stok, kasir, PO, dan stock opname toko Anda. Silakan tanya apa saja atau pilih pintasan di bawah:
           </div>
         </div>
 
-        <!-- Dock bawah tetap menempel: Shortcut 1 baris + Input Chat -->
+        
         <div class="modal-footer assistant-modal-footer assistant-sticky-dock">
           <div class="quick-prompts quick-prompts-dock" id="assistantQuickPrompts" role="toolbar" aria-label="Pintasan cepat Orion">
             <button type="button" class="quick-chip" data-prompt="Cek stok produk yang menipis dan saran restock-nya">
@@ -2209,7 +2209,7 @@
     </div>
   </div>
 
-  <!-- MODAL: RESTORE DATA -->
+  
   <div class="modal fade orion-modal" id="modalRestoreData" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -2268,7 +2268,7 @@
     </div>
   </div>
 
-  <!-- MODAL: RESET DATA -->
+  
   <div class="modal fade orion-modal" id="modalResetData" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -2324,13 +2324,13 @@
     </div>
   </div>
 
-  <!-- TOAST -->
+  
   <div class="orion-toast" id="orionToast">
     <i class="bi bi-check-circle-fill text-success"></i>
     <span id="orionToastMsg">Berhasil!</span>
   </div>
 
-  <!-- SCRIPTS -->
+  
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
